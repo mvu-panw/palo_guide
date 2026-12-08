@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced Threat Prevention · PANW Portfolio Guide</title>
+  <meta name="description" content="Inline IPS, anti-malware and command-and-control prevention, using deep learning to stop unknown attacks.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html" aria-current="page">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../network-security.html">Network Security</a></p>
+      <h1>Advanced Threat Prevention</h1>
+      <p class="lede">Inline IPS, anti-malware and command-and-control prevention, using deep learning to stop unknown attacks.</p>
+      <div class="chips"><span class="chip">CDSS</span><span class="chip">IPS</span><span class="chip">Inline deep learning</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Advanced Threat Prevention (ATP) is the intrusion prevention service for NGFWs and Prisma Access. It includes the classic
+signature-based protections (vulnerability protection, antivirus, anti-spyware and command-and-control blocking) and adds
+cloud-based machine learning and deep learning that inspect traffic inline. That lets it block zero-day exploits and evasive
+command-and-control on the first attempt, not after a sandbox verdict.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Vulnerability protection, antivirus, anti-spyware, and C2 blocking using known-bad IPs and domains.</li>
+  <li>Inline deep learning against zero-day exploits, including obfuscated SQL and command injection.</li>
+  <li>Detection of evasive C2 (custom protocols, tunneling) from traffic patterns, not just signatures.</li>
+  <li><strong>ATP Plus:</strong> Frontier Virtual Patching, which uses frontier AI models to protect against vulnerabilities that haven't been disclosed or patched yet. Signatures are kept in the cloud so they can't be reverse-engineered.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Signature-based IPS is a <strong>wanted-poster wall</strong>: it catches known faces. Advanced Threat Prevention adds a
+<strong>behavioral profiler</strong> at the door who spots someone acting like a burglar even if they've never been caught before.
+ATP Plus adds a team that finds the <em>unlocked windows</em> in your software before the burglars do, and quietly boards them up.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>ATP is part of every datasheet's Threat Prevention throughput figure, so size the firewall with it enabled.</li>
+  <li>Without decryption, it can't see inside encrypted traffic, so pair it with a decryption policy.</li>
+  <li>Inline cloud analysis requires the device certificate and outbound connectivity to the Palo Alto Networks cloud.</li>
+  <li>Required for DNS Security (both tiers rely on the threat prevention subsystem).</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Per-firewall subscription (or included with Prisma Access), in ATP and ATP Plus tiers; also part of the Precision AI Pro Bundle.</p>
+<ul>
+  <li>The standard <strong>Threat Prevention</strong> license is end-of-sale for new customers; everything it did is included in ATP.</li>
+  <li><strong>ATP Plus</strong> can be bought as an upgrade from ATP, with credit for the ATP time remaining. It is also a Prisma Access add-on.</li>
+  <li>Bought individually or in bundles such as the Precision AI Pro Bundle.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="advanced-wildfire.html">Advanced WildFire</a><a class="chip" href="advanced-dns-security.html">Advanced DNS Security</a><a class="chip" href="advanced-url-filtering.html">Advanced URL Filtering</a><a class="chip" href="ngfw-hardware.html">Hardware NGFWs (PA-Series)</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://docs.paloaltonetworks.com/advanced-threat-prevention/activation-and-onboarding/threat-prevention-license-options" target="_blank" rel="noopener"><span class="title">Advanced Threat Prevention License Options</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><span class="item"><span class="title">Precision AI Pro Bundle datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="strata-logging-service.html"><span class="dir">← Previous</span>Strata Logging Service</a><a class="next" href="advanced-wildfire.html"><span class="dir">Next →</span>Advanced WildFire</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cortex Xpanse · PANW Portfolio Guide</title>
+  <meta name="description" content="Attack surface management: continuously discovers what an organization exposes to the internet, and fixes it.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html" aria-current="page">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../security-operations.html">Security Operations</a></p>
+      <h1>Cortex Xpanse</h1>
+      <p class="lede">Attack surface management: continuously discovers what an organization exposes to the internet, and fixes it.</p>
+      <div class="chips"><span class="chip">ASM</span><span class="chip">Outside-in</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Cortex Xpanse scans the whole internet continuously and attributes what it finds to the customer: forgotten cloud
+instances, exposed RDP, expired certificates, shadow IT, and acquired companies' assets. Organizations can't protect what they
+don't know they own, and attackers scan for these exposures within minutes of a new vulnerability. <strong>Expander</strong> is
+the core ASM product. Add-ons validate and remediate what it finds.</p>
+<h3>Key capabilities</h3><ul>
+  <li><strong>Expander:</strong> SaaS and APIs that discover and monitor on-premises and cloud assets across the internet.</li>
+  <li><strong>Active Response:</strong> playbooks that find the owner, open tickets, and remediate through cloud integrations, firewall block rules or endpoint isolation.</li>
+  <li><strong>Attack Surface Testing:</strong> with approval, runs benign exploits daily to confirm whether inferred CVEs are real.</li>
+  <li><strong>Link</strong> and <strong>Third Party Assess:</strong> continuous or point-in-time views of suppliers' and M&amp;A targets' exposure.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Xpanse is <strong>a burglar's-eye survey of your property, taken every day from the street</strong>. It finds the side gate
+nobody remembered building and the window someone left open, then (with Active Response) sends someone to close it.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Size by the customer's network and internet footprint (registered IP space, domains, cloud accounts).</li>
+  <li>Connect it to ticketing, SOAR and the firewall so findings lead to fixes.</li>
+  <li>Inside XSIAM or XDR, ASM is available as a module (included in XSIAM Premium, an add-on elsewhere), with no separate Xpanse console.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Expander is a base platform SKU plus a SKU sized to the network; Active Response and Attack Surface Testing are add-ons. Within XSIAM or XDR, ASM is an add-on or (XSIAM Premium) included.</p>
+<ul>
+  <li>Expander requires the base platform SKU plus a size-based SKU.</li>
+  <li>Active Response and Attack Surface Testing are add-on modules for Expander.</li>
+  <li>Link and Third Party Assess are separate SaaS products for third-party risk.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="cortex-exposure-management.html">Cortex Exposure Management</a><a class="chip" href="cortex-xsiam.html">Cortex XSIAM</a><a class="chip" href="cortex-agentix.html">Cortex AgentiX (and XSOAR)</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xpanse/readme/cortex-xpanse-licenses" target="_blank" rel="noopener"><span class="title">Cortex Xpanse licenses</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses" target="_blank" rel="noopener"><span class="title">Cortex XSIAM license tiers and product licenses</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="cortex-aes.html"><span class="dir">← Previous</span>Agentic Endpoint Security (AES)</a><a class="next" href="cortex-exposure-management.html"><span class="dir">Next →</span>Cortex Exposure Management</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

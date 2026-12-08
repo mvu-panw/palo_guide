@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Idira Identity Governance and Administration · PANW Portfolio Guide</title>
+  <meta name="description" content="Automates the identity lifecycle and access reviews, with privileged access governed in the same process.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html" aria-current="page">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../identity-security.html">Identity Security</a></p>
+      <h1>Idira Identity Governance and Administration</h1>
+      <p class="lede">Automates the identity lifecycle and access reviews, with privileged access governed in the same process.</p>
+      <div class="chips"><span class="chip">IGA</span><span class="chip">Access reviews</span><span class="chip">Lifecycle</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Identity Governance and Administration answers "who has access to what, why, and should they still?" Idira IGA discovers
+every identity, application and entitlement into one system of record. It automates joiner, mover and leaver provisioning with
+AI-based recommendations, and turns periodic access reviews into an automated control. Unlike stand-alone IGA tools, it governs
+<em>privileged</em> access (from Idira PAM) in the same reviews and policies.</p>
+<h3>Key capabilities</h3><ul>
+  <li>A unified inventory of identities, applications and entitlements, flagging toxic combinations and orphan accounts.</li>
+  <li>Automated user access reviews with AI pre-approvals and auditor-ready evidence.</li>
+  <li>AI-assisted lifecycle automation from onboarding to deprovisioning.</li>
+  <li>Governance of standing and just-in-time privileged access alongside standard access.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>IGA is the company's <strong>HR file for access</strong>. Every badge, key and system login is recorded against a person,
+reviewed on schedule by their manager, updated when they change teams, and taken back on their last day.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Connect authoritative sources (HR system, directories) first. Governance is only as good as the identity data.</li>
+  <li>Prioritize the applications that compliance audits care about, then expand.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> A SaaS subscription on the Idira platform; metrics aren't in the public sources, so confirm them with the specialist.</p>
+<ul>
+  <li>The public datasheets and docs used for this guide don't publish Idira license metrics. Confirm SKUs and metrics with the identity specialist or the price list before quoting.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="idira-pam.html">Idira Privileged Access Management</a><a class="chip" href="idira-epm.html">Idira Endpoint Privilege Manager</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><span class="item"><span class="title">Idira Identity Governance and Administration At a Glance</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://www.paloaltonetworks.com/idira" target="_blank" rel="noopener"><span class="title">Idira: The Identity Security Platform</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="idira-epm.html"><span class="dir">← Previous</span>Idira Endpoint Privilege Manager</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

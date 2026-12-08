@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prisma AIRS · PANW Portfolio Guide</title>
+  <meta name="description" content="The AI security platform for apps, models and agents the business builds: runtime protection, supply chain, red teaming and inventory.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html" aria-current="page">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../ai-security.html">AI Security</a></p>
+      <h1>Prisma AIRS</h1>
+      <p class="lede">The AI security platform for apps, models and agents the business builds: runtime protection, supply chain, red teaming and inventory.</p>
+      <div class="chips"><span class="chip">AI runtime security</span><span class="chip">AI agents</span><span class="chip">Software NGFW credits</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Prisma AIRS protects the AI systems an organization <em>builds and runs</em>: AI applications, the models
+behind them, the data they reach (RAG stores, plugins, tools), and AI agents. AI apps are compound systems (models, vector databases,
+plugins, web search), and each part is something an attacker can target with prompt injection, data leakage, malicious URLs in model
+output, poisoned models or rogue tool calls.</p>
+<p>The platform has several modules. <strong>AI Runtime Security</strong> inspects prompts and responses either on the network
+(<em>network intercept</em>, a purpose-built NGFW for AI traffic) or from inside application code (<em>API intercept</em>).
+<strong>AI Supply Chain Security</strong> (model security) scans models before you deploy them. <strong>AI Red Teaming</strong> attacks your AI
+apps to find weaknesses. Discovery, inventory and posture modules, plus agent identity and AI gateway capabilities, round it out.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Detection of prompt injection, sensitive data leakage, malicious URLs, toxic content and agent threats in prompts and responses.</li>
+  <li>Network intercept: application-layer inspection and segmentation of AI traffic across Google Cloud, AWS, Azure and calls to public model APIs, plus the full CDSS stack.</li>
+  <li>API intercept: model-agnostic scanning from app code or low-code agent platforms, with no decryption; returns custom errors on detection.</li>
+  <li>Discovery of AI apps, models, datasets and their connections (the "neuron" view), onboarded with Terraform templates.</li>
+  <li>Model scanning (AI supply chain) and automated AI red teaming.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>If an AI app is a <strong>new employee who reads everything and talks to everyone</strong>, Prisma AIRS is the combination of
+a <strong>background check</strong> before hiring (model scanning), a <strong>supervisor listening to every conversation</strong> who stops
+them from leaking secrets or following a stranger's instructions (runtime security), and a <strong>mystery shopper</strong> who keeps
+trying to trick them into misbehaving (red teaming).</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li><strong>Network intercept vs. API intercept:</strong> network intercept protects AI traffic without code changes and adds network segmentation (VMs and containers, east-west). API intercept suits developers who want protection inside the app, any model, or SaaS and low-code agents. Many customers use both.</li>
+  <li>Network intercept is sized like a software NGFW: vCPUs per instance times the number of instances in the deployment profile.</li>
+  <li>API intercept is sized by monthly tokens, in billions; one token equals four characters of scanned text.</li>
+  <li>Start with discovery to map which apps call which models and data, then place intercepts where the risk is.</li>
+  <li>Securing <em>employee use</em> of public GenAI apps is a different problem; that's <a href="ai-access-security.html">AI Access Security</a>. AI coding agents on laptops are covered by <a href="cortex-aes.html">Agentic Endpoint Security</a>.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Bring-your-own license funded by Software NGFW credits: deployment profiles for network intercept (vCPUs × instances) and monthly token quotas for API intercept.</p>
+<ul>
+  <li>All Prisma AIRS capabilities (AI Runtime Security, AI Supply Chain Security, AI Red Teaming) are funded from a <strong>Software NGFW credit pool</strong>. Create a deployment profile; all deployments from that profile share one auth code.</li>
+  <li><strong>API intercept:</strong> credits buy monthly tokens (in billions; 1 token = 4 characters), and the quota resets each calendar month.</li>
+  <li>Per the activation guide, the network intercept instance license bundles CDSS (Advanced Threat Prevention, Advanced URL Filtering, Advanced WildFire, Advanced DNS Security, Enterprise DLP), Cloud Identity Engine and Strata Cloud Manager Pro. The API license includes SCM Pro, Enterprise DLP and Strata Logging Service.</li>
+  <li>Existing CN-Series credits can be moved to a Prisma AIRS deployment profile; there's a documented migration path.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="ai-access-security.html">AI Access Security</a><a class="chip" href="cortex-aes.html">Agentic Endpoint Security (AES)</a><a class="chip" href="vm-series.html">VM-Series</a><a class="chip" href="cn-series.html">CN-Series</a><a class="chip" href="cortex-cloud.html">Cortex Cloud</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://docs.paloaltonetworks.com/cn-series/activation-and-onboarding/license-the-cn-series-firewall/migrate-cn-series-firewall-to-prisma-airs" target="_blank" rel="noopener"><span class="title">Migrate Your CN-Series Firewall to Prisma AIRS Network Intercept</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><span class="item"><span class="title">Prisma AIRS AI Runtime Security datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/prisma-airs-licenses" target="_blank" rel="noopener"><span class="title">Prisma AIRS Licenses</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="next" href="ai-access-security.html"><span class="dir">Next →</span>AI Access Security</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

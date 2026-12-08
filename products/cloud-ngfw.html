@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud NGFW for AWS and Azure · PANW Portfolio Guide</title>
+  <meta name="description" content="The NGFW as a managed cloud service: no instances to patch, scale or keep highly available.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html" aria-current="page">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../network-security.html">Network Security</a></p>
+      <h1>Cloud NGFW for AWS and Azure</h1>
+      <p class="lede">The NGFW as a managed cloud service: no instances to patch, scale or keep highly available.</p>
+      <div class="chips"><span class="chip">Managed service</span><span class="chip">Marketplace PAYG</span><span class="chip">Credits</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Cloud NGFW is a managed firewall service sold through the AWS and Azure marketplaces. You create an NGFW resource and
+attach it to your cloud network. Palo Alto Networks runs, scales, patches and keeps the firewall highly available. You still
+get App-ID, threat prevention and URL filtering, managed through the Cloud NGFW console, Panorama, or Strata Cloud Manager.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Built-in high availability and autoscaling run by Palo Alto Networks.</li>
+  <li>Security add-ons: Threat Prevention, Advanced URL Filtering, Advanced DNS Security, Advanced WildFire.</li>
+  <li>Optional central management by Panorama or Strata Cloud Manager, with logs in Strata Logging Service.</li>
+  <li>Networking add-ons such as Egress NAT (on AWS it can replace AWS NAT gateway charges).</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>VM-Series is buying a car and maintaining it yourself. Cloud NGFW is <strong>a ride-hailing service</strong>: you say where
+you need protection and pay by the hour and by the distance (gigabytes). Someone else handles the oil changes, spare tires and
+extra cars at rush hour.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Choose it when the customer is cloud-first and wants the firewall to behave like a native cloud service. Choose VM-Series when they need full control of instances, custom routing, or a feature only VM-Series has.</li>
+  <li>Deploy either centrally (one inspection point for many VPCs/VNets) or distributed (per VPC/VNet). The cloud's networking design drives the choice.</li>
+  <li>Estimate cost with the official AWS and Azure <strong>pricing estimators</strong>. Cost is driven by resource-hours, gigabytes processed, and which add-ons are on.</li>
+  <li>Logging to Strata Logging Service scales automatically with Cloud NGFW on AWS; there's no storage to size.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Pay-as-you-go through the AWS or Azure marketplace (resource-hours plus per-GB traffic, plus add-ons), or prepaid Software NGFW credits with PAYG for overage.</p>
+<ul>
+  <li><strong>PAYG:</strong> an hourly rate per NGFW resource plus a per-GB rate for traffic processed. Each security add-on and the central-management add-on are also metered by hour and traffic, with tiered traffic pricing based on the month's total.</li>
+  <li><strong>Credits:</strong> prepay a 1–3 year contract on AWS (1–5 years on Azure, also available at a private price through Palo Alto Networks or partners). Monthly usage above the credits is billed at PAYG rates, and the tenant reverts to PAYG when credits expire.</li>
+  <li>Marketplace benefits apply: consolidated billing, AWS EDP, and Azure MACC commitment drawdown.</li>
+  <li>Managing Cloud NGFW from Panorama does <strong>not</strong> consume Panorama device licenses, and logs go to Strata Logging Service with no extra storage charge.</li>
+  <li><strong>Cloud NGFW for AWS change:</strong> from September 1, 2026, standard DNS Security and WildFire can't be bought for new deployments. Advanced WildFire and Advanced DNS Security are billed as integrated add-ons at 30% of the base firewall credits.</li>
+  <li>Advanced URL Filtering capabilities are included with Cloud NGFW for AWS; on Azure it's a subscription.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="vm-series.html">VM-Series</a><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a><a class="chip" href="panorama.html">Panorama</a><a class="chip" href="advanced-wildfire.html">Advanced WildFire</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://docs.paloaltonetworks.com/advanced-url-filtering/administration/configuring-url-filtering/activate-url-filtering-license" target="_blank" rel="noopener"><span class="title">Activate Advanced URL Filtering License</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/cloud-ngfw-aws/reference/pricing" target="_blank" rel="noopener"><span class="title">Cloud NGFW for AWS Pricing</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/cloud-ngfw-azure/reference/cloud-ngfw-for-azure-pricing" target="_blank" rel="noopener"><span class="title">Cloud NGFW for Azure Pricing</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/cloud-ngfw-aws/reference/credit-distribution/cloud-ngfw-procurement-and-management-with-software-ngfw-credits" target="_blank" rel="noopener"><span class="title">Cloud NGFW Procurement and Management with Software NGFW Credits</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="cn-series.html"><span class="dir">← Previous</span>CN-Series</a><a class="next" href="panorama.html"><span class="dir">Next →</span>Panorama</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

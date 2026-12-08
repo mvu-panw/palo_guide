@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PANW Portfolio Guide</title>
+  <meta name="description" content="Plain-language study guide to the Palo Alto Networks portfolio.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="network-security.html">Network Security</a>
+      <a href="sase.html">SASE</a>
+      <a href="ai-security.html">AI Security</a>
+      <a href="cloud-security.html">Cloud Security</a>
+      <a href="security-operations.html">Security Operations</a>
+      <a href="identity-security.html">Identity Security</a>
+      <a href="unit-42.html">Unit 42</a>
+      <a href="licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Palo Alto Networks portfolio</p>
+      <h1>The whole portfolio, condensed</h1>
+      <p class="lede">35 products across 7 areas, from firewalls to Unit 42. Each page gives the same four things:
+      what the product does, an analogy that makes it stick, design and sizing considerations, and how it is licensed.
+      The <a href="licensing.html">licensing page</a> compares every licensing model side by side.</p>
+    </section>
+    <section>
+      <div class="cat-head"><h2>Network Security <span class="count">15</span></h2><a href="network-security.html">Area overview →</a></div>
+      <p class="note">Strata: next-generation firewalls in every form factor, the cloud-delivered security services that run on them, and the tools that manage them.</p>
+      <div class="cards">
+<a class="card" href="products/ngfw-hardware.html"><span class="card-title">Hardware NGFWs (PA-Series)</span><span class="card-text">Physical next-generation firewalls running PAN-OS, from rugged branch boxes to data center platforms.</span><span class="card-meta">Buy the appliance, then add a support contract and per-firewall security subscriptions (sold individually or bundled).</span></a>
+<a class="card" href="products/vm-series.html"><span class="card-title">VM-Series</span><span class="card-text">The NGFW as a virtual machine for private clouds, hypervisors and public clouds.</span><span class="card-meta">Software NGFW credits: a prepaid pool of credits spent on vCPUs and security services through deployment profiles. Fixed-model licenses and cloud marketplace pay-as-you-go are also available.</span></a>
+<a class="card" href="products/cn-series.html"><span class="card-title">CN-Series</span><span class="card-text">The NGFW as containers, for Layer 7 security inside Kubernetes clusters.</span><span class="card-meta">Software NGFW credits: one token for each vCPU used by CN-NGFW pods, assigned through a deployment profile.</span></a>
+<a class="card" href="products/cloud-ngfw.html"><span class="card-title">Cloud NGFW for AWS and Azure</span><span class="card-text">The NGFW as a managed cloud service: no instances to patch, scale or keep highly available.</span><span class="card-meta">Pay-as-you-go through the AWS or Azure marketplace (resource-hours plus per-GB traffic, plus add-ons), or prepaid Software NGFW credits with PAYG for overage.</span></a>
+<a class="card" href="products/panorama.html"><span class="card-title">Panorama</span><span class="card-text">Centralized management and log collection for fleets of firewalls, on premises or in your own cloud.</span><span class="card-meta">A device-management license sized by number of firewalls (25 / 100 / 1,000, up to 5,000), plus support. M-Series hardware is bought separately.</span></a>
+<a class="card" href="products/strata-cloud-manager.html"><span class="card-title">Strata Cloud Manager</span><span class="card-text">Cloud-delivered, AI-powered management and operations for NGFWs and Prisma Access in one console.</span><span class="card-meta">Essentials is free with NGFW and Prisma Access; Pro is a paid upgrade that adds AIOps, ADEM and Strata Logging Service with 1-year retention.</span></a>
+<a class="card" href="products/strata-logging-service.html"><span class="card-title">Strata Logging Service</span><span class="card-text">Cloud log storage that most Strata analytics, AIOps and Prisma Access features depend on.</span><span class="card-meta">Included in Strata Cloud Manager Pro (unlimited storage, 1-year retention); otherwise a standalone license or an add-on to SCM Essentials.</span></a>
+<a class="card" href="products/advanced-threat-prevention.html"><span class="card-title">Advanced Threat Prevention</span><span class="card-text">Inline IPS, anti-malware and command-and-control prevention, using deep learning to stop unknown attacks.</span><span class="card-meta">Per-firewall subscription (or included with Prisma Access), in ATP and ATP Plus tiers; also part of the Precision AI Pro Bundle.</span></a>
+<a class="card" href="products/advanced-wildfire.html"><span class="card-title">Advanced WildFire</span><span class="card-text">Cloud malware analysis: sandboxing plus machine learning that turns unknown files into protections.</span><span class="card-meta">Per-firewall subscription (included with Prisma Access); part of the Precision AI Pro Bundle. Cloud NGFW bills it as an add-on.</span></a>
+<a class="card" href="products/advanced-url-filtering.html"><span class="card-title">Advanced URL Filtering</span><span class="card-text">Web filtering with the PAN-DB database plus real-time analysis of new and malicious URLs.</span><span class="card-meta">Per-firewall subscription for NGFWs and Cloud NGFW for Azure; included in every Prisma Access and Cloud NGFW for AWS license.</span></a>
+<a class="card" href="products/advanced-dns-security.html"><span class="card-title">Advanced DNS Security</span><span class="card-text">Stops attacks that use DNS: malicious domains, tunneling, C2 and DNS hijacking.</span><span class="card-meta">Per-firewall subscription (requires Threat Prevention or ATP). The Resolver is licensed per user per year.</span></a>
+<a class="card" href="products/device-security.html"><span class="card-title">Device Security (IoT/OT)</span><span class="card-text">Finds and profiles every connected device, including unmanaged IoT, medical and OT, and turns that into firewall policy.</span><span class="card-meta">Per firewall (Enterprise, Medical, OT editions), or per device learned (Device Security X).</span></a>
+<a class="card" href="products/enterprise-dlp.html"><span class="card-title">Enterprise DLP</span><span class="card-text">One cloud DLP engine and one set of data profiles across firewalls, SASE, SaaS, email, endpoints and GenAI.</span><span class="card-meta">An add-on subscription per channel (enforcement point), or through bundles such as CASB-X, CASB-PA, Data Security and Prisma Pro.</span></a>
+<a class="card" href="products/saas-security.html"><span class="card-title">SaaS Security (CASB)</span><span class="card-text">Next-generation CASB: discover shadow SaaS inline, and secure data at rest in sanctioned apps through their APIs.</span><span class="card-meta">Data Security is per user (1- or 3-year terms); Public Cloud Storage is by volume; Inline comes in bundles (CASB-X, CASB-PA) or as a standalone add-on.</span></a>
+<a class="card" href="products/next-gen-trust-security.html"><span class="card-title">Next-Generation Trust Security</span><span class="card-text">Certificate lifecycle automation and cloud private PKI, built into Strata Cloud Manager.</span><span class="card-meta">Delivered as an extension of Strata Cloud Manager. The public materials don't list license metrics, so confirm SKUs with the account team.</span></a>
+      </div>
+    </section>
+    <section>
+      <div class="cat-head"><h2>SASE <span class="count">5</span></h2><a href="sase.html">Area overview →</a></div>
+      <p class="note">Prisma SASE: cloud-delivered security for users and branches, SD-WAN, the secure browser, remote access and digital experience monitoring.</p>
+      <div class="cards">
+<a class="card" href="products/prisma-access.html"><span class="card-title">Prisma Access</span><span class="card-text">The NGFW security stack delivered as a cloud service for mobile users, branches and private apps (SSE/SASE).</span><span class="card-meta">Units: 1 mobile user or 1 Mbps of remote-network bandwidth, in editions (SWG, ZTNA, Enterprise) and tiers (Core, Pro, Platinum), plus add-ons.</span></a>
+<a class="card" href="products/prisma-sd-wan.html"><span class="card-title">Prisma SD-WAN</span><span class="card-text">App-defined SD-WAN on ION appliances: path selection by application, with cloud management and Prisma Access integration.</span><span class="card-meta">A subscription per ION device (data center or branch). Branch subscriptions can be per device, per site, or aggregate bandwidth; terms run 1–5 years.</span></a>
+<a class="card" href="products/prisma-browser.html"><span class="card-title">Prisma Browser</span><span class="card-text">A secure enterprise browser (Prisma Access Browser) that puts SASE controls inside a Chromium browser, for managed and unmanaged devices.</span><span class="card-meta">A standalone Prisma Browser license, or included in Prisma Access bundles (cloud-managed or Panorama-managed).</span></a>
+<a class="card" href="products/globalprotect.html"><span class="card-title">GlobalProtect</span><span class="card-text">Remote access VPN and endpoint posture, on the NGFW or as the client for Prisma Access.</span><span class="card-meta">Basic remote-access VPN on the NGFW needs no license. A GlobalProtect subscription per gateway firewall unlocks advanced features. With Prisma Access it's covered by the mobile-user license.</span></a>
+<a class="card" href="products/adem.html"><span class="card-title">Autonomous DEM (ADEM)</span><span class="card-text">Digital experience monitoring: find out whether a slow app is the user's Wi-Fi, their ISP, Prisma Access or the app itself.</span><span class="card-meta">Included with Strata Cloud Manager Pro (for Prisma Access bought from October 2024). Older Prisma Access customers buy AI-Powered ADEM or ADEM Observability add-ons.</span></a>
+      </div>
+    </section>
+    <section>
+      <div class="cat-head"><h2>AI Security <span class="count">2</span></h2><a href="ai-security.html">Area overview →</a></div>
+      <p class="note">Securing how employees use AI apps, and securing the AI apps, models and agents the business builds.</p>
+      <div class="cards">
+<a class="card" href="products/prisma-airs.html"><span class="card-title">Prisma AIRS</span><span class="card-text">The AI security platform for apps, models and agents the business builds: runtime protection, supply chain, red teaming and inventory.</span><span class="card-meta">Bring-your-own license funded by Software NGFW credits: deployment profiles for network intercept (vCPUs × instances) and monthly token quotas for API intercept.</span></a>
+<a class="card" href="products/ai-access-security.html"><span class="card-title">AI Access Security</span><span class="card-text">Visibility and control over the GenAI apps employees use, with inline DLP so sensitive data doesn't end up in a prompt.</span><span class="card-meta">A standalone license (production, eval and lab versions), or included in CASB-PA, CASB-X, Prisma Pro and Prisma Browser (browser-only dashboard).</span></a>
+      </div>
+    </section>
+    <section>
+      <div class="cat-head"><h2>Cloud Security <span class="count">1</span></h2><a href="cloud-security.html">Area overview →</a></div>
+      <p class="note">Cortex Cloud: posture, runtime protection and application security for cloud workloads.</p>
+      <div class="cards">
+<a class="card" href="products/cortex-cloud.html"><span class="card-title">Cortex Cloud</span><span class="card-text">The CNAPP on the Cortex platform: cloud posture, data and AI posture, workload runtime protection, and application security.</span><span class="card-meta">An annual subscription sized by protected workloads, measured on a 90-day average, for Cloud Posture Management and/or Cloud Runtime Security, plus add-ons.</span></a>
+      </div>
+    </section>
+    <section>
+      <div class="cat-head"><h2>Security Operations <span class="count">6</span></h2><a href="security-operations.html">Area overview →</a></div>
+      <p class="note">Cortex: endpoint protection, the AI-driven SOC platform, automation, attack surface and exposure management.</p>
+      <div class="cards">
+<a class="card" href="products/cortex-xdr.html"><span class="card-title">Cortex XDR</span><span class="card-text">Prevention-first endpoint protection plus extended detection and response, using one agent and one data lake.</span><span class="card-meta">Per endpoint or host: XDR Prevent, XDR Pro (Pro EP for on-premises, EP Cloud for cloud and containers), or XDR ONE (Pro plus AES). Add-ons are sold separately.</span></a>
+<a class="card" href="products/cortex-xsiam.html"><span class="card-title">Cortex XSIAM</span><span class="card-text">The AI-driven SOC platform: SIEM, SOAR, XDR, cloud, identity and exposure management on one data lake.</span><span class="card-meta">A tier (NG-SIEM, Enterprise or Premium) plus Analytics-tier ingestion in GB/day (minimum 100), plus endpoint and workload counts, plus add-ons.</span></a>
+<a class="card" href="products/cortex-agentix.html"><span class="card-title">Cortex AgentiX (and XSOAR)</span><span class="card-text">Security automation and orchestration, evolved into a platform where AI agents and playbooks work cases alongside analysts.</span><span class="card-meta">A yearly license per user, in Base (2 users included) and Enterprise (4 users included) editions; extra users and compute units can be added.</span></a>
+<a class="card" href="products/cortex-aes.html"><span class="card-title">Agentic Endpoint Security (AES)</span><span class="card-text">Visibility, governance and runtime protection for the AI agents, MCP servers, extensions and packages on endpoints.</span><span class="card-meta">Standalone PAN-CORTEX-AES (its own AES tenant, can be paid with Flex Credits), or included in Cortex XDR ONE.</span></a>
+<a class="card" href="products/cortex-xpanse.html"><span class="card-title">Cortex Xpanse</span><span class="card-text">Attack surface management: continuously discovers what an organization exposes to the internet, and fixes it.</span><span class="card-meta">Expander is a base platform SKU plus a SKU sized to the network; Active Response and Attack Surface Testing are add-ons. Within XSIAM or XDR, ASM is an add-on or (XSIAM Premium) included.</span></a>
+<a class="card" href="products/cortex-exposure-management.html"><span class="card-title">Cortex Exposure Management</span><span class="card-text">Consolidates vulnerabilities from every scanner, prioritizes what's actually exploitable, and automates the fix.</span><span class="card-meta">An add-on to Cortex XDR, every XSIAM tier, and Cortex Cloud.</span></a>
+      </div>
+    </section>
+    <section>
+      <div class="cat-head"><h2>Identity Security <span class="count">3</span></h2><a href="identity-security.html">Area overview →</a></div>
+      <p class="note">Idira: privileged access, endpoint privilege and identity governance.</p>
+      <div class="cards">
+<a class="card" href="products/idira-pam.html"><span class="card-title">Idira Privileged Access Management</span><span class="card-text">Vaulting, rotation, just-in-time access and session control for every privileged identity, human or machine.</span><span class="card-meta">A SaaS subscription on the Idira platform; metrics aren't in the public sources, so confirm them with the specialist.</span></a>
+<a class="card" href="products/idira-epm.html"><span class="card-title">Idira Endpoint Privilege Manager</span><span class="card-text">Removes local admin rights from workstations and servers, elevating specific approved processes instead of users.</span><span class="card-meta">A SaaS subscription on the Idira platform; metrics aren't in the public sources, so confirm them with the specialist.</span></a>
+<a class="card" href="products/idira-iga.html"><span class="card-title">Idira Identity Governance and Administration</span><span class="card-text">Automates the identity lifecycle and access reviews, with privileged access governed in the same process.</span><span class="card-meta">A SaaS subscription on the Idira platform; metrics aren't in the public sources, so confirm them with the specialist.</span></a>
+      </div>
+    </section>
+    <section>
+      <div class="cat-head"><h2>Unit 42 <span class="count">3</span></h2><a href="unit-42.html">Area overview →</a></div>
+      <p class="note">The threat intelligence and services team: incident response, managed detection and response, and threat intel.</p>
+      <div class="cards">
+<a class="card" href="products/unit42-incident-response.html"><span class="card-title">Unit 42 Incident Response and Retainer</span><span class="card-text">Breach response from Unit 42's responders, with a prepaid retainer that also funds proactive assessments.</span><span class="card-meta">Services, not software. The retainer is bought as prepaid credits with a chosen SLA; one-off engagements are scoped individually.</span></a>
+<a class="card" href="products/unit42-managed-services.html"><span class="card-title">Unit 42 Managed Services (MDR and Managed XSIAM)</span><span class="card-text">Unit 42 experts run detection, hunting and response 24/7 on the customer's Cortex platform.</span><span class="card-meta">A managed-service subscription bought alongside the Cortex XDR or XSIAM license (MDR is an XDR add-on; Managed XSIAM has Pro and Premium tiers).</span></a>
+<a class="card" href="products/unit42-threat-intel.html"><span class="card-title">Unit 42 Threat Intel Services</span><span class="card-text">Direct access to Unit 42 analysts for threat context and guidance tailored to the customer.</span><span class="card-meta">A services subscription; the designated analyst and dark-web monitoring are premium add-on services.</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

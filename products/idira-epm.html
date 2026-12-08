@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Idira Endpoint Privilege Manager · PANW Portfolio Guide</title>
+  <meta name="description" content="Removes local admin rights from workstations and servers, elevating specific approved processes instead of users.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html" aria-current="page">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../identity-security.html">Identity Security</a></p>
+      <h1>Idira Endpoint Privilege Manager</h1>
+      <p class="lede">Removes local admin rights from workstations and servers, elevating specific approved processes instead of users.</p>
+      <div class="chips"><span class="chip">EPM / PEDM</span><span class="chip">Least privilege</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Unmanaged local admin rights are how attackers disable security tools, harvest credentials and move laterally. Idira
+Endpoint Privilege Manager removes standing admin rights across Windows, macOS and Linux and replaces them with <strong>policy-based
+elevation of specific, approved processes</strong>, not the user. It adds application control and ring-fencing, so even allowed apps
+can't do things they shouldn't, which now includes AI agents running on the endpoint.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Removal of local admin rights, with just-in-time, policy-driven elevation of specific processes.</li>
+  <li>Application control and ring-fencing of allowed applications.</li>
+  <li>Credential theft protection and controls for agentic AI on the endpoint.</li>
+  <li>Datasheet-reported outcomes: about 40% fewer helpdesk tickets for permissions and software requests; a 74% reduction in over-privileged accounts.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Instead of giving every employee the <strong>building manager's master key</strong> in case they need to change a light bulb,
+EPM keeps a <strong>maintenance kiosk</strong>: tell it which approved job you need done, and it does exactly that job for you, and nothing else.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Roll out in phases: monitor first to learn which elevations users actually need, then build policies, then remove admin rights.</li>
+  <li>Pair it with an EDR (Cortex XDR) because the two cover different halves of the attack: privilege versus malicious behavior.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> A SaaS subscription on the Idira platform; metrics aren't in the public sources, so confirm them with the specialist.</p>
+<ul>
+  <li>The public datasheets and docs used for this guide don't publish Idira license metrics. Confirm SKUs and metrics with the identity specialist or the price list before quoting.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="idira-pam.html">Idira Privileged Access Management</a><a class="chip" href="cortex-xdr.html">Cortex XDR</a><a class="chip" href="cortex-aes.html">Agentic Endpoint Security (AES)</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><span class="item"><span class="title">Idira Endpoint Privilege Manager datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://www.paloaltonetworks.com/idira" target="_blank" rel="noopener"><span class="title">Idira: The Identity Security Platform</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="idira-pam.html"><span class="dir">← Previous</span>Idira Privileged Access Management</a><a class="next" href="idira-iga.html"><span class="dir">Next →</span>Idira Identity Governance and Administration</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

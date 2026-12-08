@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS Security (CASB) · PANW Portfolio Guide</title>
+  <meta name="description" content="Next-generation CASB: discover shadow SaaS inline, and secure data at rest in sanctioned apps through their APIs.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html" aria-current="page">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../network-security.html">Network Security</a></p>
+      <h1>SaaS Security (CASB)</h1>
+      <p class="lede">Next-generation CASB: discover shadow SaaS inline, and secure data at rest in sanctioned apps through their APIs.</p>
+      <div class="chips"><span class="chip">CASB</span><span class="chip">SSPM</span><span class="chip">API + inline</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>SaaS Security is the cloud access security broker (CASB). <strong>SaaS Security Inline</strong> uses firewall and
+Prisma Access traffic to discover thousands of SaaS apps (shadow IT), who uses them and how, and enforces policy recommendations.
+<strong>Data Security (SaaS API)</strong> connects to sanctioned apps such as Microsoft 365, Google Workspace and Box through their
+APIs to find exposed files, malware and risky sharing in data at rest. SaaS Security Posture Management (SSPM) checks the apps'
+configuration.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Inline: shadow IT discovery, app risk scoring, and policy rule recommendations for NGFW and Prisma Access.</li>
+  <li>API: scanning of data at rest, user activity monitoring, sharing controls, and malware detection with Advanced WildFire.</li>
+  <li>DLP with Enterprise DLP; optional coverage for public cloud storage (S3, Azure Storage, GCS).</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Inline SaaS Security is a <strong>doorman logging every outside service employees visit</strong>. The API side is a
+<strong>building inspector with keys to the company's rented storage units</strong> (the SaaS apps), checking what is stored there,
+who has copies of the keys, and whether any unit's door was left open to the public.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Inline discovery needs traffic logs in Strata Logging Service.</li>
+  <li>API coverage depends on each SaaS app's API, so check the supported-apps list for the customer's apps.</li>
+  <li>Use both together: inline controls data <em>in motion</em>, and the API secures data <em>at rest</em>.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Data Security is per user (1- or 3-year terms); Public Cloud Storage is by volume; Inline comes in bundles (CASB-X, CASB-PA) or as a standalone add-on.</p>
+<ul>
+  <li><strong>Data Security All Apps:</strong> a user-based license covering sanctioned SaaS apps (not public cloud storage), with premium support included.</li>
+  <li><strong>Public Cloud Storage add-on:</strong> volume-based visibility and control for S3, Azure Storage and Google Cloud Storage.</li>
+  <li><strong>SaaS Security Inline:</strong> through CASB-X (Prisma Access + NGFW; VM-Series needs additional credits), CASB-PA, or a standalone add-on per enforcement point.</li>
+  <li>SSPM and SaaS Security Inline are included in Prisma Pro.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="enterprise-dlp.html">Enterprise DLP</a><a class="chip" href="ai-access-security.html">AI Access Security</a><a class="chip" href="prisma-access.html">Prisma Access</a><a class="chip" href="strata-logging-service.html">Strata Logging Service</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://docs.paloaltonetworks.com/ai-access-security/activation-and-onboarding/ai-access-security-licenses" target="_blank" rel="noopener"><span class="title">AI Access Security Licenses (Prisma Pro contents)</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/saas-security/activation-and-onboarding/license-types" target="_blank" rel="noopener"><span class="title">SaaS Security License Types</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="enterprise-dlp.html"><span class="dir">← Previous</span>Enterprise DLP</a><a class="next" href="next-gen-trust-security.html"><span class="dir">Next →</span>Next-Generation Trust Security</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

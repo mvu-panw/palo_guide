@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cortex Cloud · PANW Portfolio Guide</title>
+  <meta name="description" content="The CNAPP on the Cortex platform: cloud posture, data and AI posture, workload runtime protection, and application security.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html" aria-current="page">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../cloud-security.html">Cloud Security</a></p>
+      <h1>Cortex Cloud</h1>
+      <p class="lede">The CNAPP on the Cortex platform: cloud posture, data and AI posture, workload runtime protection, and application security.</p>
+      <div class="chips"><span class="chip">CNAPP</span><span class="chip">CSPM / CWP / CDR</span><span class="chip">Per workload</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Cortex Cloud is the cloud-native application protection platform (CNAPP), the successor to Prisma Cloud, rebuilt on the
+Cortex data platform shared with XDR and XSIAM. It has two main licenses. <strong>Cloud Posture Management</strong> is agentless:
+it scans cloud accounts for misconfigurations, excessive permissions, exposed data, AI risk and attack surface.
+<strong>Cloud Runtime Security</strong> adds the agent and runtime protection: workload protection, web app and API
+security, and cloud detection and response, so the customer can stop attacks as well as find risk.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Posture: CSPM, CIEM, ASPM, DSPM, AI-SPM, cloud attack surface management and Kubernetes posture.</li>
+  <li>Runtime: Cloud Workload Protection (CWP), Web Application and API Security (WAAS), and cloud detection and response.</li>
+  <li>Application security add-on: IaC scanning, software composition analysis (SCA) and secrets scanning.</li>
+  <li>Same agent, data lake, analytics and automation as Cortex XDR and XSIAM, so cloud incidents land in the same SOC workflow.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Posture management is a <strong>building inspector</strong> who walks every floor of your cloud looking for unlocked doors,
+over-issued master keys and valuables left in the lobby. Runtime security is the <strong>security guard who's on duty all night</strong>
+and tackles anyone who actually breaks in. Cortex Cloud gives you both, and they report to the same control room as your endpoints (XSIAM).</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Count workloads by type using the billable-unit table (below). Cloud estates are ephemeral, so look at averages, not peaks.</li>
+  <li>Onboard cloud accounts with the CSP onboarding wizard. Comprehensive onboarding (CSPM, CIEM, agentless disk scanning, AI-SPM, DSPM) needs Posture, Runtime or XSIAM Premium.</li>
+  <li>Put the agent on workloads that need runtime prevention; leave the rest agentless for posture only.</li>
+  <li>For XSIAM customers, the Premium tier already includes Cloud Posture and Cloud Runtime Security.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> An annual subscription sized by protected workloads, measured on a 90-day average, for Cloud Posture Management and/or Cloud Runtime Security, plus add-ons.</p>
+<div class="table-wrap"><table><thead><tr><th>Workload type</th><th>Counts as 1 billable workload</th></tr></thead><tbody>
+<tr><td>VM (with or without containers)</td><td>1 VM</td></tr>
+<tr><td>Endpoint</td><td>1 endpoint</td></tr>
+<tr><td>Container as a service (CaaS)</td><td>10 agent-protected managed containers</td></tr>
+<tr><td>Cloud storage buckets</td><td>10 buckets</td></tr>
+<tr><td>Managed cloud databases (PaaS)</td><td>2 databases</td></tr>
+<tr><td>Database-as-a-service storage</td><td>1 TB stored</td></tr>
+<tr><td>SaaS users</td><td>10 users</td></tr>
+<tr><td>On-premises data assets</td><td>1 connection</td></tr>
+<tr><td>Cloud ASM (service)</td><td>4 unmanaged assets</td></tr>
+<tr><td>Container images in registries</td><td>10 image scans per deployed workload are free; beyond that, 10 scans</td></tr>
+</tbody></table></div><p class="note">From the Cortex Cloud "Understand license plans" page.</p>
+<ul>
+  <li><strong>Fair-usage metering:</strong> usage is a 90-day average, which smooths out spikes from ephemeral workloads. Buy capacity for the total you intend to protect.</li>
+  <li><strong>Cloud Runtime</strong> includes posture scanning and runtime protection on the same asset, with no double counting.</li>
+  <li><strong>Spillover only goes from Posture to Runtime:</strong> extra posture workloads use spare runtime capacity, never the reverse.</li>
+  <li><strong>Security add-ons:</strong> data ingestion, Application Security (IaC, SCA, secrets), Enterprise Runtime Security (XDR), ITDR, forensics, Host Insights, XTH, Advanced Email Security, DLP.</li>
+  <li><strong>Capacity add-ons:</strong> data retention per dataset, and compute units for queries.</li>
+  <li>License status is under <em>Settings → Cortex License</em>.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="cortex-xsiam.html">Cortex XSIAM</a><a class="chip" href="cortex-xdr.html">Cortex XDR</a><a class="chip" href="cortex-exposure-management.html">Cortex Exposure Management</a><a class="chip" href="prisma-airs.html">Prisma AIRS</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses" target="_blank" rel="noopener"><span class="title">Cortex XSIAM license tiers and product licenses</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/cortex-xsiam-data-sources/cloud-service-provider-csp-onboarding/understand-csp-onboarding-tiers-and-licensing" target="_blank" rel="noopener"><span class="title">Understand CSP onboarding tiers and licensing</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/get-started/understand-license-plans" target="_blank" rel="noopener"><span class="title">Understand license plans (Cortex Cloud)</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

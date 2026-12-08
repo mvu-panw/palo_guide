@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced URL Filtering · PANW Portfolio Guide</title>
+  <meta name="description" content="Web filtering with the PAN-DB database plus real-time analysis of new and malicious URLs.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html" aria-current="page">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../network-security.html">Network Security</a></p>
+      <h1>Advanced URL Filtering</h1>
+      <p class="lede">Web filtering with the PAN-DB database plus real-time analysis of new and malicious URLs.</p>
+      <div class="chips"><span class="chip">CDSS</span><span class="chip">PAN-DB</span><span class="chip">Inline analysis</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Advanced URL Filtering classifies web traffic into categories using PAN-DB, Palo Alto Networks' URL database, for
+fast lookups. It adds real-time, inline analysis of URLs and pages that aren't in the database yet, which matters because most
+phishing and malware sites are brand new. It is also how policy blocks credential phishing and controls risky website categories.</p>
+<h3>Key capabilities</h3><ul>
+  <li>PAN-DB categorization and URL category-based policy and decryption rules.</li>
+  <li>Inline, real-time analysis of unknown URLs and malicious pages.</li>
+  <li>Protection against malicious URLs and IP addresses.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>PAN-DB is a <strong>city map with every known neighborhood labeled</strong> (news, banking, gambling, malware). Advanced URL
+Filtering adds a <strong>scout who visits any brand-new street the moment someone asks for directions</strong>, and labels it
+before your user arrives.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>URL categories drive decryption policy (for example, don't decrypt health or finance categories), so design both together.</li>
+  <li>Available on NGFWs (hardware and virtual), Prisma Access, and Cloud NGFW for AWS and Azure.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Per-firewall subscription for NGFWs and Cloud NGFW for Azure; included in every Prisma Access and Cloud NGFW for AWS license.</p>
+<ul>
+  <li>NGFWs and Cloud NGFW for Azure require the Advanced URL Filtering subscription.</li>
+  <li>All Prisma Access licenses and Cloud NGFW for AWS include Advanced URL Filtering capabilities.</li>
+  <li>Commit after activation to start enforcement. It's also part of the Precision AI Pro Bundle.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="advanced-dns-security.html">Advanced DNS Security</a><a class="chip" href="advanced-threat-prevention.html">Advanced Threat Prevention</a><a class="chip" href="prisma-access.html">Prisma Access</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://docs.paloaltonetworks.com/advanced-url-filtering/administration/configuring-url-filtering/activate-url-filtering-license" target="_blank" rel="noopener"><span class="title">Activate Advanced URL Filtering License</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="advanced-wildfire.html"><span class="dir">← Previous</span>Advanced WildFire</a><a class="next" href="advanced-dns-security.html"><span class="dir">Next →</span>Advanced DNS Security</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cortex XSIAM · PANW Portfolio Guide</title>
+  <meta name="description" content="The AI-driven SOC platform: SIEM, SOAR, XDR, cloud, identity and exposure management on one data lake.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html" aria-current="page">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../security-operations.html">Security Operations</a></p>
+      <h1>Cortex XSIAM</h1>
+      <p class="lede">The AI-driven SOC platform: SIEM, SOAR, XDR, cloud, identity and exposure management on one data lake.</p>
+      <div class="chips"><span class="chip">SOC platform</span><span class="chip">SIEM replacement</span><span class="chip">GB/day + endpoints</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Cortex XSIAM replaces the stack of separate SOC tools (SIEM, SOAR, EDR/XDR, UEBA, TIP, attack surface management) with one
+platform built on one data lake. It ingests from 1,100+ integrations, normalizes and stitches the data together, runs 13,300+
+detectors (2,900 of them ML models), groups alerts into scored cases, and resolves as much as possible automatically with
+playbooks and AI agents. That way analysts work on a handful of real incidents, not thousands of alerts.</p>
+<h3>Key capabilities</h3><ul>
+  <li>SIEM, SOAR, XDR/EDR, CDR, NDR, ITDR, exposure management, email security, ASM and threat intel management.</li>
+  <li>1,300+ out-of-the-box playbooks; agentic playbooks with LLM tasks; the Cortex Agentic Assistant built on AgentiX.</li>
+  <li>Federated search beyond the data lake; Chronosphere telemetry pipeline integration for routing and retention control.</li>
+  <li>Customer results (vendor-reported): CBTS 13-second median time to resolution; a Fortune 500 bank cut 19,000+ issues to 17 cases; 244% ROI in a Forrester TEI study.</li>
+  <li>Managed XSIAM from Unit 42 for teams without SOC capacity.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>A traditional SOC is <strong>a dozen security guards, each watching a different set of monitors and writing in a different
+logbook</strong>. XSIAM is <strong>one control room with every camera feed, one logbook, and a team of robot assistants</strong> who
+investigate the routine alarms themselves and only wake the humans for the break-ins.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Size <strong>daily ingestion</strong> (GB/day) for the Analytics tier, with a 100 GB/day minimum. Send high-volume, low-value logs to the cheaper Data Lake tier (minimum 50 GB/day) or filter them with Data Pipeline.</li>
+  <li>Count endpoints (1:1 agents) and cloud workloads separately; the pools can't borrow from each other.</li>
+  <li>Plan retention beyond the defaults (31 days of ingested data, 186 days of cases and issues) and compute units if analysts will hunt in cold storage (1 CU per 35 GB queried).</li>
+  <li>Pick the tier from the customer's scope: SIEM modernization only (NG-SIEM), plus endpoints (Enterprise), or plus cloud and threat intel (Premium).</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> A tier (NG-SIEM, Enterprise or Premium) plus Analytics-tier ingestion in GB/day (minimum 100), plus endpoint and workload counts, plus add-ons.</p>
+<div class="table-wrap"><table><thead><tr><th>Tier</th><th>Adds</th></tr></thead><tbody>
+<tr><td>NG-SIEM</td><td>Analytics, data collection, automation, UEBA. For improving the SOC without replacing the SIEM and EDR on day one.</td></tr>
+<tr><td>Enterprise</td><td>One XDR agent per endpoint, Host Insights and Extended Threat Hunting data.</td></tr>
+<tr><td>Premium</td><td>Cloud Posture Security, Cloud Runtime Security (minimum 200 workloads), XTI, Threat Intel Management and ASM.</td></tr>
+</tbody></table></div>
+<ul>
+  <li>Only <strong>Analytics-tier</strong> ingestion counts toward the daily quota; Data Lake-tier data, XDR agent data and some PANW logs are counted separately or are free.</li>
+  <li>Endpoint and workload pools can't borrow from each other. Over-count assets keep basic protection after a 14-day grace period. Extra posture workloads spill into spare runtime capacity, not the reverse.</li>
+  <li>NG-SIEM agents don't include Host Insights or XTH, so buy those add-ons with the agents.</li>
+  <li>Add-ons on every tier: ITDR, Forensics, Advanced Email Security, Exposure Management, DLP, Application Security, retention, compute units, and event forwarding.</li>
+  <li>Agentic Endpoint Security isn't in any tier; buy it standalone and pair it with the XSIAM tenant.</li>
+  <li><strong>Expiration:</strong> 48 hours of access, 31 days of protection and retention, then decommission.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="cortex-xdr.html">Cortex XDR</a><a class="chip" href="cortex-agentix.html">Cortex AgentiX (and XSOAR)</a><a class="chip" href="cortex-cloud.html">Cortex Cloud</a><a class="chip" href="cortex-exposure-management.html">Cortex Exposure Management</a><a class="chip" href="unit42-managed-services.html">Unit 42 Managed Services (MDR and Managed XSIAM)</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><span class="item"><span class="title">Cortex XSIAM datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses" target="_blank" rel="noopener"><span class="title">Cortex XSIAM license tiers and product licenses</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/manage-compute-units" target="_blank" rel="noopener"><span class="title">Manage compute units</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses/license-allocation" target="_blank" rel="noopener"><span class="title">XSIAM license allocation</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="cortex-xdr.html"><span class="dir">← Previous</span>Cortex XDR</a><a class="next" href="cortex-agentix.html"><span class="dir">Next →</span>Cortex AgentiX (and XSOAR)</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced WildFire · PANW Portfolio Guide</title>
+  <meta name="description" content="Cloud malware analysis: sandboxing plus machine learning that turns unknown files into protections.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html" aria-current="page">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../network-security.html">Network Security</a></p>
+      <h1>Advanced WildFire</h1>
+      <p class="lede">Cloud malware analysis: sandboxing plus machine learning that turns unknown files into protections.</p>
+      <div class="chips"><span class="chip">CDSS</span><span class="chip">Sandbox</span><span class="chip">Inline ML</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Advanced WildFire analyzes files that firewalls, Prisma Access and other products send it, using static analysis,
+dynamic sandboxing and machine learning. When it finds new malware, it creates protections and shares them across the global
+customer base. Inline ML on the firewall can also block many malicious files before analysis finishes.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Analysis of executables, documents, scripts, archives, Mach-O and email (EML) files, among others.</li>
+  <li>Inline ML models on the firewall for real-time prevention of variants.</li>
+  <li>Regional clouds, plus US Government and Public Sector clouds for regulated customers.</li>
+  <li><strong>WF-500B appliance</strong> for a private, on-premises WildFire cloud when files can't leave the network.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>WildFire is a <strong>bomb-disposal lab</strong>. Suspicious packages go to the lab, get detonated safely, and once one
+turns out to be a bomb, every checkpoint in the world gets its description within minutes. Inline ML is the
+sniffer dog at the checkpoint that catches many bombs before they ever need to go to the lab.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Choose the WildFire cloud region to meet data-residency needs; macOS samples can now be routed regionally too.</li>
+  <li>Air-gapped or highly regulated? The WF-500B appliance analyzes up to about 14,000 samples a day across 52 VM instances (on supported PAN-OS releases).</li>
+  <li>Use decryption so files inside TLS sessions can be forwarded.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Per-firewall subscription (included with Prisma Access); part of the Precision AI Pro Bundle. Cloud NGFW bills it as an add-on.</p>
+<ul>
+  <li>Activate on the firewall, then <strong>commit</strong> to start forwarding and enforcement.</li>
+  <li>On Cloud NGFW for AWS, standard WildFire is no longer sold for new deployments from September 1, 2026. Advanced WildFire is the integrated add-on.</li>
+  <li>The WF-500B is a separately purchased appliance.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="advanced-threat-prevention.html">Advanced Threat Prevention</a><a class="chip" href="advanced-url-filtering.html">Advanced URL Filtering</a><a class="chip" href="cloud-ngfw.html">Cloud NGFW for AWS and Azure</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://docs.paloaltonetworks.com/advanced-wildfire/wildfire-appliance/wildfire-appliance-overview/about-the-wildfire-appliance" target="_blank" rel="noopener"><span class="title">About the WildFire Appliance</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/ngfw/getting-started/ngfw-compatible-subscriptions/activate-subscription-licenses" target="_blank" rel="noopener"><span class="title">Activate Subscription Licenses</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/advanced-wildfire/administration" target="_blank" rel="noopener"><span class="title">Advanced WildFire Powered by Precision AI</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="advanced-threat-prevention.html"><span class="dir">← Previous</span>Advanced Threat Prevention</a><a class="next" href="advanced-url-filtering.html"><span class="dir">Next →</span>Advanced URL Filtering</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

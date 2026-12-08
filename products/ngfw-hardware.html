@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware NGFWs (PA-Series) · PANW Portfolio Guide</title>
+  <meta name="description" content="Physical next-generation firewalls running PAN-OS, from rugged branch boxes to data center platforms.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html" aria-current="page">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../network-security.html">Network Security</a></p>
+      <h1>Hardware NGFWs (PA-Series)</h1>
+      <p class="lede">Physical next-generation firewalls running PAN-OS, from rugged branch boxes to data center platforms.</p>
+      <div class="chips"><span class="chip">PAN-OS</span><span class="chip">Single-pass architecture</span><span class="chip">Precision AI</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>The PA-Series firewalls are the physical form of the Palo Alto Networks next-generation firewall (NGFW).
+They all run the same operating system, <strong>PAN-OS</strong>, so policy and features look the same whether the box sits in a
+substation, a branch, or a data center core. PAN-OS classifies traffic by application (App-ID), user (User-ID), device (Device-ID)
+and content (Content-ID), not just by port and IP address, and it does this in a <em>single pass</em>: each packet is
+parsed once, and all the security functions run against that one parse.</p>
+<p>On their own, the firewalls do stateful application-aware filtering, NAT, VPN, routing and decryption. Most of the threat
+prevention comes from the <a href="advanced-threat-prevention.html">cloud-delivered security services</a> (CDSS) you subscribe to.</p>
+<h3>Key capabilities</h3><ul>
+  <li>App-ID, User-ID, Device-ID and Content-ID classification in one single-pass engine.</li>
+  <li>SSL/TLS decryption and inspection; the PA-5500 Series is post-quantum-cryptography ready.</li>
+  <li>Site-to-site IPsec VPN and GlobalProtect remote access (gateways and portals).</li>
+  <li>Optional CDSS subscriptions: Advanced Threat Prevention, Advanced WildFire, Advanced URL Filtering, Advanced DNS Security, Device Security, Enterprise DLP, SaaS Security, AI Access Security.</li>
+  <li>High availability (active/passive, active/active) and, on the largest models, NGFW clustering.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>A hardware NGFW is a <strong>customs checkpoint</strong> at the border of a network. An old firewall is a gate guard who
+only checks the address on the envelope. A next-generation firewall opens the package, asks who sent it and what application it
+belongs to, and checks it against a watch list. It does all of that in one pass through the X-ray machine, not five separate inspections.</p>
+<p class="map">Checkpoint = firewall · inspection lanes = throughput · watch-list subscriptions = CDSS · head office = Panorama / Strata Cloud Manager.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<div class="table-wrap"><table><thead><tr><th>Series</th><th>Models</th><th>Firewall (appmix)</th><th>Threat Prevention</th><th>IPsec VPN</th><th>Max sessions</th><th>Typical fit</th></tr></thead><tbody>
+<tr><td>PA-400R</td><td>410R, 450R, 455R (some with 5G)</td><td>1.4–3.2 Gbps</td><td>0.65–1.8 Gbps</td><td>0.65–1.3 Gbps</td><td>64K–200K</td><td>Ruggedized: utilities, OT, harsh sites</td></tr>
+<tr><td>PA-1400</td><td>1410, 1420</td><td>8.5–9.5 Gbps</td><td>4.5–6.2 Gbps</td><td>4.1–5.6 Gbps</td><td>945K–1.4M</td><td>Branch and mid-size campus</td></tr>
+<tr><td>PA-3400</td><td>3410, 3420, 3430, 3440</td><td>14–35 Gbps</td><td>7.5–20 Gbps</td><td>6.6–14.5 Gbps</td><td>1.4M–3M</td><td>Internet edge, large branch, campus</td></tr>
+<tr><td>PA-5400</td><td>5410, 5420, 5430, 5440, 5445</td><td>52–90 Gbps</td><td>35–76 Gbps</td><td>20–64 Gbps</td><td>5M–48M</td><td>Data center and service provider edge</td></tr>
+<tr><td>PA-5500</td><td>5540, 5550, 5560, 5570, 5580</td><td>150–375 Gbps</td><td>90–300 Gbps</td><td>80–170 Gbps</td><td>39M–99M</td><td>Hyperscale data center; PQC-ready; clustering</td></tr>
+</tbody></table></div><p class="note">Ranges from the current series datasheets. Firewall throughput is App-ID with logging on (appmix). Threat Prevention throughput adds IPS, antivirus, anti-spyware, WildFire, file blocking and logging. Other families (the PA-400 desktop series and the PA-7500 chassis) have their own datasheets.</p>
+<ul>
+  <li><strong>Size on Threat Prevention throughput, not firewall throughput.</strong> Customers turn the security profiles on, so the threat number is the realistic ceiling. Then factor in how much traffic will be decrypted, because decryption costs extra capacity.</li>
+  <li>Check <strong>max sessions</strong> and <strong>new sessions per second</strong> for data center and service-provider designs. Connection rate, not bandwidth, is often the limit.</li>
+  <li>Pick the interface mix (1/10/25/40/100/400G, copper vs. fiber) and the power and redundancy needs, not just the throughput.</li>
+  <li><strong>High availability:</strong> active/passive is the default design; active/active suits asymmetric routing. <strong>NGFW clustering</strong> (PA-7500 from PAN-OS 11.1.3, and PA-5540 to PA-5580 from PAN-OS 12.1.2) joins two firewalls over one High Speed Chassis Interconnect link with sub-second failover. The pair's capacity is one node, not two.</li>
+  <li>Need more <strong>virtual systems</strong> (VSYS) than the base quantity? That's a separately purchased license.</li>
+  <li>Plan logging and management at the same time: <a href="panorama.html">Panorama</a> or <a href="strata-cloud-manager.html">Strata Cloud Manager</a>, plus log storage (<a href="strata-logging-service.html">Strata Logging Service</a> or Panorama Log Collectors).</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Buy the appliance, then add a support contract and per-firewall security subscriptions (sold individually or bundled).</p>
+<ul>
+  <li><strong>Hardware plus support.</strong> A valid support license is required to download PAN-OS updates.</li>
+  <li><strong>Security subscriptions are per firewall:</strong> Advanced Threat Prevention, Advanced WildFire, Advanced URL Filtering, Advanced DNS Security, Device Security, Enterprise DLP, SaaS Security Inline, AI Access Security, GlobalProtect, Advanced SD-WAN. Each one is activated with an auth code on the firewall or through the Customer Support Portal.</li>
+  <li><strong>Precision AI Pro Bundle:</strong> one SKU combining Advanced Threat Prevention, Advanced WildFire, Advanced URL Filtering, Advanced DNS Security, Advanced SD-WAN and Device Security. It costs less than buying them separately.</li>
+  <li>The firewall needs a <strong>device certificate</strong> to reach the cloud services. After activating WildFire, URL Filtering or DNS Security, commit to start enforcement.</li>
+  <li>Management is licensed separately: a Panorama device-management license or Strata Cloud Manager (Essentials is free; Pro is paid).</li>
+  <li>Large enterprises can add some services through an <strong>Enterprise License Agreement (ELA)</strong>, which assigns subscriptions in bulk.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="advanced-threat-prevention.html">Advanced Threat Prevention</a><a class="chip" href="panorama.html">Panorama</a><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a><a class="chip" href="vm-series.html">VM-Series</a><a class="chip" href="globalprotect.html">GlobalProtect</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://docs.paloaltonetworks.com/ngfw/getting-started/ngfw-compatible-subscriptions/activate-subscription-licenses" target="_blank" rel="noopener"><span class="title">Activate Subscription Licenses</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/common-services/subscription-and-tenant-management/enterprise-license-agreement-add-on-activation" target="_blank" rel="noopener"><span class="title">Enterprise License Agreement Add-on Activation</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/ngfw/administration/ngfw-clustering" target="_blank" rel="noopener"><span class="title">NGFW Clustering</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><span class="item"><span class="title">PA-400R, PA-1400, PA-3400, PA-5400 and PA-5500 Series datasheets</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><span class="item"><span class="title">Precision AI Pro Bundle datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="next" href="vm-series.html"><span class="dir">Next →</span>VM-Series</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prisma Access · PANW Portfolio Guide</title>
+  <meta name="description" content="The NGFW security stack delivered as a cloud service for mobile users, branches and private apps (SSE/SASE).">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html">Network Security</a>
+      <a href="../sase.html" aria-current="page">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../sase.html">SASE</a></p>
+      <h1>Prisma Access</h1>
+      <p class="lede">The NGFW security stack delivered as a cloud service for mobile users, branches and private apps (SSE/SASE).</p>
+      <div class="chips"><span class="chip">SSE / SASE</span><span class="chip">SWG + ZTNA + FWaaS</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Prisma Access delivers the same security that runs on the NGFW as a globally distributed cloud service.
+<strong>Mobile users</strong> connect with the GlobalProtect app, the Prisma Access Agent, or an explicit proxy;
+<strong>remote networks</strong> (branches) connect over IPsec from any router or SD-WAN device; and <strong>service connections</strong>
+or ZTNA connectors link the cloud to data centers and private apps. Every connection gets App-ID, threat prevention, URL filtering,
+DNS security and DLP, without hardware at the branch.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Secure Web Gateway (internet access), ZTNA (private apps) and firewall-as-a-service in one platform.</li>
+  <li>Advanced URL Filtering included; ATP, WildFire and DNS Security per edition; ATP Plus as an add-on.</li>
+  <li>Add-ons: Remote Browser Isolation, Colo-Connect, Interconnect, Private App Access, Secure Agentless Access, AI Access Security, Data Security.</li>
+  <li>Managed by Strata Cloud Manager or by Panorama with the Cloud Services plugin.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Instead of building a security checkpoint at every branch and in every employee's home, Prisma Access is a
+<strong>network of airport security lanes around the world</strong>. Everyone, wherever they are, goes through the nearest lane, and
+every lane runs the same screening rules. The branches only need a road (IPsec tunnel) to the nearest airport.</p>
+<p class="map">Lanes = compute locations · travelers = mobile users · bus routes = remote-network tunnels · private terminal = service connection to the data center.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Choose <strong>compute locations</strong> close to users and branches. For remote networks, bandwidth is allocated per compute location from the licensed pool.</li>
+  <li>Plan the <strong>infrastructure IP subnet</strong>, the mobile-user IP pools, and routing between service connections and data centers early. Overlaps are the common deployment blocker.</li>
+  <li>Pick the connection method per user population: GlobalProtect or Prisma Access Agent for full-tunnel managed devices, explicit proxy for web-only, <a href="prisma-browser.html">Prisma Browser</a> for unmanaged devices.</li>
+  <li>Decide the management plane first: Strata Cloud Manager (the modern default) or Panorama (Cloud Services plugin). Switching later is a project.</li>
+  <li>Add <a href="prisma-sd-wan.html">Prisma SD-WAN</a> at branches for path selection and simplified onboarding, and <a href="adem.html">ADEM</a> for end-to-end experience monitoring.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Units: 1 mobile user or 1 Mbps of remote-network bandwidth, in editions (SWG, ZTNA, Enterprise) and tiers (Core, Pro, Platinum), plus add-ons.</p>
+<div class="table-wrap"><table><thead><tr><th>Edition</th><th>Secures</th><th>Tier choices</th></tr></thead><tbody>
+<tr><td>Secure Web Gateway</td><td>Internet and SaaS access</td><td>Prisma Access Core</td></tr>
+<tr><td>ZTNA</td><td>Private applications</td><td>Prisma Access Core</td></tr>
+<tr><td>Enterprise</td><td>All applications (internet, SaaS and private)</td><td>Prisma Access Core, Pro or Platinum</td></tr>
+</tbody></table></div><p class="note">Prisma Pro bundles, for example, Prisma Access with AI Access Security, Enterprise DLP, SaaS Security Inline, SSPM, ADEM and Strata Cloud Manager Pro. The Prisma Access Licensing Guide has the full feature matrix.</p>
+<ul>
+  <li><strong>Units:</strong> one mobile user (GlobalProtect, explicit proxy, or both; Clientless VPN users count too) or 1 Mbps for remote networks.</li>
+  <li><strong>Mobile-user enforcement:</strong> not strictly policed, but unique users over the last 30 days are tracked, and continued overage can lead to stricter enforcement.</li>
+  <li><strong>Required alongside:</strong> Strata Logging Service, and either Strata Cloud Manager (Essentials is free; Pro is an add-on) or a Panorama with valid support. For Panorama-managed Prisma Access, the auth code is tied to the Panorama serial number.</li>
+  <li><strong>Expiration:</strong> service and logging continue for 15 days without config changes; instances shut down at day 15 and tenants are deleted at day 30.</li>
+  <li>Multi-tenant deployments need a minimum of 200 units (users or Mbps) per tenant.</li>
+  <li>Features outside your edition are removed from configuration and not enforced until the license supports them.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="prisma-sd-wan.html">Prisma SD-WAN</a><a class="chip" href="prisma-browser.html">Prisma Browser</a><a class="chip" href="globalprotect.html">GlobalProtect</a><a class="chip" href="adem.html">Autonomous DEM (ADEM)</a><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a><a class="chip" href="enterprise-dlp.html">Enterprise DLP</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://docs.paloaltonetworks.com/ai-access-security/activation-and-onboarding/ai-access-security-licenses" target="_blank" rel="noopener"><span class="title">AI Access Security Licenses (Prisma Core / Pro contents)</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/globalprotect/activation-and-onboarding/your-globalprotect-license" target="_blank" rel="noopener"><span class="title">Your GlobalProtect License (Prisma Access)</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/prisma-access/activation-and-onboarding/your-prisma-access-license" target="_blank" rel="noopener"><span class="title">Your Prisma Access License</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="next" href="prisma-sd-wan.html"><span class="dir">Next →</span>Prisma SD-WAN</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

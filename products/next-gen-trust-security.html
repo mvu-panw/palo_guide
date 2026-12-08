@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next-Generation Trust Security · PANW Portfolio Guide</title>
+  <meta name="description" content="Certificate lifecycle automation and cloud private PKI, built into Strata Cloud Manager.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html" aria-current="page">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../network-security.html">Network Security</a></p>
+      <h1>Next-Generation Trust Security</h1>
+      <p class="lede">Certificate lifecycle automation and cloud private PKI, built into Strata Cloud Manager.</p>
+      <div class="chips"><span class="chip">Certificates / PKI</span><span class="chip">SCM extension</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Public TLS certificate lifetimes keep shrinking, so certificate renewals now happen constantly, and one missed
+renewal can take a firewall decryption policy, a VPN or an application offline. Next-Generation Trust Security (NGTS) extends
+Strata Cloud Manager to discover every certificate across the network and infrastructure, automate issuance, renewal and
+deployment, and replace hardware-based internal certificate authorities with a SaaS private PKI.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Continuous discovery of public and private certificates across servers, Kubernetes, endpoints and network appliances.</li>
+  <li>Policy-driven automated issuance, renewal, deployment, rotation and validation.</li>
+  <li>Works with any CA (multiple public and private CAs) and coordinates reissuance when a CA is distrusted.</li>
+  <li>SaaS private PKI backed by HSMs; ACME, EST and SCEP enrollment; Microsoft auto-enrollment.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Certificates are <strong>passports for machines</strong>, and passports now expire every few weeks instead of every ten
+years. NGTS is the <strong>passport office that tracks every passport's expiry date and renews it automatically</strong>, so no machine
+is ever turned away at the border for an expired document.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Start with discovery to measure how many certificates there are and how close they are to expiring, then prioritize the ones that firewall decryption, GlobalProtect and SASE depend on.</li>
+  <li>Map out the existing CAs. NGTS can manage them where they are and migrate private issuance to the SaaS PKI over time.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Delivered as an extension of Strata Cloud Manager. The public materials don't list license metrics, so confirm SKUs with the account team.</p>
+<ul>
+  <li>The datasheet positions NGTS as extending Strata Cloud Manager; check current packaging and metrics (such as certificates or devices) on the price list before quoting.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a><a class="chip" href="ngfw-hardware.html">Hardware NGFWs (PA-Series)</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><span class="item"><span class="title">Next-Generation Trust Security datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://docs.paloaltonetworks.com/next-gen-trust-security" target="_blank" rel="noopener"><span class="title">Next-Generation Trust Security documentation</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><span class="item"><span class="title">Prevent Certificate-Driven Outages</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="saas-security.html"><span class="dir">← Previous</span>SaaS Security (CASB)</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

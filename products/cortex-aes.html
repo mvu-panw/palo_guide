@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Endpoint Security (AES) · PANW Portfolio Guide</title>
+  <meta name="description" content="Visibility, governance and runtime protection for the AI agents, MCP servers, extensions and packages on endpoints.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html" aria-current="page">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../security-operations.html">Security Operations</a></p>
+      <h1>Agentic Endpoint Security (AES)</h1>
+      <p class="lede">Visibility, governance and runtime protection for the AI agents, MCP servers, extensions and packages on endpoints.</p>
+      <div class="chips"><span class="chip">AI agents on endpoints</span><span class="chip">Shadow AI</span><span class="chip">Supply chain</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>The endpoint attack surface now includes the <em>modern software stack</em>: AI coding agents (Claude Code, Cursor,
+Windsurf), MCP servers, IDE and browser extensions, npm and PyPI packages, models, skills and plugins. These components often have
+broad access to credentials, SSH keys and source code, update themselves, and aren't watched by traditional EDR, which focuses
+on binaries. Cortex AES inventories all of it, rates its risk, enforces policy, and intercepts dangerous agent actions in real time.</p>
+<h3>Key capabilities</h3><ul>
+  <li><strong>AI-native visibility:</strong> a live inventory of apps, packages, extensions, MCP servers, models and skills, with what each can access and do.</li>
+  <li><strong>Context-aware risk:</strong> an LLM-driven risk engine, enriched by NVD, OSV and OpenSSF Scorecard.</li>
+  <li><strong>Governance:</strong> guardrails and policies, one-click remediation, and request-approval workflows integrated with Jira and ServiceNow.</li>
+  <li><strong>Real-time prevention:</strong> synchronous hooks in the agent's execution path block prompt injection, unauthorized tool calls and exfiltration.</li>
+  <li>Native Application Control (allow, block or alert at program start) and an AI detection and response audit trail.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>EDR watches who comes through the building's doors. AI agents are <strong>contractors who were handed master keys and
+can hire their own subcontractors</strong> (packages, MCP servers) without asking. AES is the <strong>site manager who keeps the
+contractor roster, checks every subcontractor's references, and stops anyone who tries to carry the safe out</strong>.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Runs on Windows, macOS and Linux. Turn it on with <em>AES run-mode: Enabled</em> in the Agent Settings profile.</li>
+  <li>An existing XDR customer can upgrade to XDR ONE (simplest: one tenant, Standard agents) or buy standalone AES and <strong>pair</strong> it.</li>
+  <li>Pair <em>before</em> setting up the standalone AES tenant. Pairing transfers no configuration or data, and agents installed from the AES tenant stop running AES.</li>
+  <li>Pairing needs the same Customer Support Portal account, the same region, and Instance Administrator on both tenants. It can be done only once.</li>
+  <li>XSIAM customers pair standalone AES with an XSIAM tenant that includes XDR.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Standalone PAN-CORTEX-AES (its own AES tenant, can be paid with Flex Credits), or included in Cortex XDR ONE.</p>
+<ul>
+  <li><strong>XDR ONE:</strong> XDR Pro plus AES in the XDR tenant. Upgrade from XDR Pro or from an AES tenant (settings and data carry over). Not available with Flex Credits.</li>
+  <li><strong>Standalone AES:</strong> a separate AES tenant that supports only the <em>Targeted</em> agent type. With Flex Credits, the tenant and region are set up in the Customer Support Portal.</li>
+  <li>Runtime Protection and AI Detection &amp; Response needs the AES license; Native Application Control needs XDR ONE or AES.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="cortex-xdr.html">Cortex XDR</a><a class="chip" href="cortex-xsiam.html">Cortex XSIAM</a><a class="chip" href="prisma-airs.html">Prisma AIRS</a><a class="chip" href="ai-access-security.html">AI Access Security</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://cortex-docs.paloaltonetworks.com/gateway-guide/activate-a-tenant/activate-cortex-aes-tenant" target="_blank" rel="noopener"><span class="title">Activate Cortex AES tenant</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/cortex-aes-tenants" target="_blank" rel="noopener"><span class="title">Cortex AES tenants</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><span class="item"><span class="title">Cortex Agentic Endpoint Security solution brief</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/cortex-aes-tenants/pair-cortex-aes-for-existing-cortex-xdr-customers" target="_blank" rel="noopener"><span class="title">Pair Cortex AES for existing Cortex XDR customers</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="cortex-agentix.html"><span class="dir">← Previous</span>Cortex AgentiX (and XSOAR)</a><a class="next" href="cortex-xpanse.html"><span class="dir">Next →</span>Cortex Xpanse</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

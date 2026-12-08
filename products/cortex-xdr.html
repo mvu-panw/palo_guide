@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cortex XDR · PANW Portfolio Guide</title>
+  <meta name="description" content="Prevention-first endpoint protection plus extended detection and response, using one agent and one data lake.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html" aria-current="page">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../security-operations.html">Security Operations</a></p>
+      <h1>Cortex XDR</h1>
+      <p class="lede">Prevention-first endpoint protection plus extended detection and response, using one agent and one data lake.</p>
+      <div class="chips"><span class="chip">EPP + EDR + XDR</span><span class="chip">Per endpoint</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Cortex XDR puts one lightweight agent on Windows, macOS, Linux and cloud workloads (including Kubernetes). The agent
+<strong>prevents</strong> attacks with behavioral threat protection, ML malware analysis (20,000+ file characteristics) and exploit
+prevention. Its telemetry goes to the Cortex data lake, where it's stitched together with network, cloud, identity and email data
+to <strong>detect</strong> what prevention missed. Thousands of alerts are grouped into a few scored <strong>cases</strong>, and
+the analyst can <strong>respond</strong> through Live Terminal, playbooks, AI agents or Unit 42 MDR.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Behavioral threat protection, ML anti-malware and exploit prevention, plus device control, host firewall and disk-encryption management.</li>
+  <li>100% technique-level detection in MITRE ATT&amp;CK Round 6, with no configuration changes (vendor claim).</li>
+  <li>Case grouping with risk scoring (cuts triage by up to 98%); the Cortex Agentic Assistant for AI-driven triage and response.</li>
+  <li>75+ integrations, Live Terminal, 100+ playbooks and quick actions (Pro).</li>
+  <li>Agent types: Standard (full XDR), Cloud Optimized (lightweight eBPF sensor for Linux and Kubernetes), Targeted (Agentic Endpoint Security).</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Traditional antivirus is a <strong>bouncer with a list of banned faces</strong>. Cortex XDR is a bouncer who also watches
+behavior, plus <strong>CCTV in every room recording to one control room</strong> (the data lake), where software pieces the footage
+together into one story per incident, so the night manager reads three incident reports, not 3,000 motion alerts.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Count endpoints by <em>where they run</em>: on-premises physical and non-container VMs are Pro EP; cloud VMs and <em>any</em> container are EP Cloud.</li>
+  <li>Choose the agent type per workload: Standard for full XDR, Cloud Optimized for lightweight Linux and Kubernetes coverage, Targeted for AES only.</li>
+  <li>Plan data retention: ingested data is kept 31 days, and cases, issues and query data 186 days by default.</li>
+  <li>Third-party log ingestion and SIEM-style use cases point toward <a href="cortex-xsiam.html">XSIAM</a>. The same agent and data carry over, so there's nothing to rip and replace.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Per endpoint or host: XDR Prevent, XDR Pro (Pro EP for on-premises, EP Cloud for cloud and containers), or XDR ONE (Pro plus AES). Add-ons are sold separately.</p>
+<div class="table-wrap"><table><thead><tr><th>Variant</th><th>Use it for</th><th>Notes</th></tr></thead><tbody>
+<tr><td>XDR Prevent</td><td>Prevention (NGAV) plus endpoint controls</td><td>Falls back to this policy when Pro seats run out</td></tr>
+<tr><td>XDR Pro EP</td><td>On-premises physical hosts and non-container VMs (ESXi, Hyper-V)</td><td>Full detection, response, cases, Agentic Assistant</td></tr>
+<tr><td>XDR EP Cloud</td><td>Cloud VMs (EC2, Azure VM, GCE) and all containers</td><td>Containers always count as EP Cloud, even on premises</td></tr>
+<tr><td>XDR ONE</td><td>Everything in Pro, plus Agentic Endpoint Security</td><td>Can't be bought with Flex Credits</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Enforcement:</strong> Pro features are capped at the number of licensed agents. Beyond that, extra agents get a Prevent policy after a 14-day grace period.</li>
+  <li><strong>License return:</strong> standard and mobile endpoints release their license after 30 days offline and are removed after 186 days. Non-persistent VDI releases it at log-off.</li>
+  <li><strong>Expiration:</strong> 48 hours of tenant access, then endpoints stay protected and data is kept for 31 days before the tenant is decommissioned.</li>
+  <li><strong>Add-ons:</strong> Cloud Runtime Security, ITDR, Advanced Email Security, Host Insights, Forensics, Endpoint DLP, Exposure Management, ASM, XTH data, Managed Threat Hunting and MDR; capacity add-ons for retention and event forwarding.</li>
+  <li>30-day trials of most add-ons are available from <em>Settings → Cortex License</em>.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="cortex-xsiam.html">Cortex XSIAM</a><a class="chip" href="cortex-aes.html">Agentic Endpoint Security (AES)</a><a class="chip" href="cortex-exposure-management.html">Cortex Exposure Management</a><a class="chip" href="unit42-managed-services.html">Unit 42 Managed Services (MDR and Managed XSIAM)</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><span class="item"><span class="title">Cortex XDR datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/learn-about-cortex-xdr/cortex-xdr-license-plan" target="_blank" rel="noopener"><span class="title">Cortex XDR license plan</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/learn-about-cortex-xdr/cortex-xdr-license-plan/data-retention-in-cortex-xdr" target="_blank" rel="noopener"><span class="title">Data retention in Cortex XDR</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="next" href="cortex-xsiam.html"><span class="dir">Next →</span>Cortex XSIAM</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

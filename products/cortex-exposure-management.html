@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cortex Exposure Management · PANW Portfolio Guide</title>
+  <meta name="description" content="Consolidates vulnerabilities from every scanner, prioritizes what&#x27;s actually exploitable, and automates the fix.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html" aria-current="page">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../security-operations.html">Security Operations</a></p>
+      <h1>Cortex Exposure Management</h1>
+      <p class="lede">Consolidates vulnerabilities from every scanner, prioritizes what's actually exploitable, and automates the fix.</p>
+      <div class="chips"><span class="chip">Vulnerability management</span><span class="chip">Add-on</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Vulnerability scanners produce long lists; security and IT teams can fix only a fraction of them. Cortex Exposure
+Management pulls in vulnerability and asset data from Cortex sensors (agent, ASM, Attack Surface Testing, cloud agentless,
+container registry, serverless and network scanners) and third-party tools such as CrowdStrike and Qualys VMDR, deduplicates it,
+and prioritizes it, taking into account compensating controls. It groups work by <em>fix</em>, so one patch closes the most risk, and
+automates notifications, tickets and remediation.</p>
+<h3>Key capabilities</h3><ul>
+  <li>A normalized, deduplicated view of exposures across sources.</li>
+  <li>Precision filtering and detection of compensating controls; the Exposure Management Command Center.</li>
+  <li>Fix-oriented case grouping and AI-assisted owner discovery.</li>
+  <li>Automated remediation through available control surfaces.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Scanners hand you a <strong>to-do list of 50,000 chores</strong>. Exposure Management is the <strong>planner who
+crosses off the ones the alarm system already covers, groups the rest by which single trip to the hardware store fixes the most</strong>, and
+books the handyman automatically.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>List the scanners and sensors already in place; the value comes from consolidating them.</li>
+  <li>Agree priority criteria with IT (exploitability, exposure, asset criticality) before turning on automation.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> An add-on to Cortex XDR, every XSIAM tier, and Cortex Cloud.</p>
+<ul>
+  <li>Requires the Exposure Management add-on; it isn't included in any base tier.</li>
+  <li>Available as a security add-on for XDR, XSIAM (NG-SIEM, Enterprise and Premium) and Cortex Cloud.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="cortex-xpanse.html">Cortex Xpanse</a><a class="chip" href="cortex-xsiam.html">Cortex XSIAM</a><a class="chip" href="cortex-cloud.html">Cortex Cloud</a><a class="chip" href="cortex-xdr.html">Cortex XDR</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses" target="_blank" rel="noopener"><span class="title">Cortex XSIAM license tiers and product licenses</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/exposure-management/exposure-management/exposure-management" target="_blank" rel="noopener"><span class="title">Learn about Exposure Management</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="cortex-xpanse.html"><span class="dir">← Previous</span>Cortex Xpanse</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

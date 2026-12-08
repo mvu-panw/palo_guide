@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strata Cloud Manager · PANW Portfolio Guide</title>
+  <meta name="description" content="Cloud-delivered, AI-powered management and operations for NGFWs and Prisma Access in one console.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html" aria-current="page">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../network-security.html">Network Security</a></p>
+      <h1>Strata Cloud Manager</h1>
+      <p class="lede">Cloud-delivered, AI-powered management and operations for NGFWs and Prisma Access in one console.</p>
+      <div class="chips"><span class="chip">SaaS management</span><span class="chip">Essentials free / Pro paid</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Strata Cloud Manager (SCM) is the cloud-delivered management and operations console for the network security
+portfolio. One interface configures and monitors NGFWs (every model and form factor) and Prisma Access. It pulls in telemetry from
+every enforcement point, and it includes AIOps (health, best practices, upgrade planning), ADEM (digital experience monitoring)
+and an AI copilot.</p>
+<p>It succeeds the separate AIOps for NGFW, ADEM and Strata Logging Service products. Customers with those licenses are
+migrated to SCM licenses automatically.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Configuration and policy management for NGFW and SASE, with Command Center dashboards and Activity Insights.</li>
+  <li>Best Practices reporting, plus (Pro) real-time inline best-practice checks as you configure.</li>
+  <li>Health insights and alerts; Pro adds forecasting, anomaly detection, root-cause analysis and Capacity Analyzer.</li>
+  <li>Pro: AI-powered policy analysis, Software Upgrade Planner, ADEM, and Strata Logging Service with 1-year retention.</li>
+  <li>Extensions such as Next-Generation Trust Security (certificate lifecycle) run inside SCM.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Panorama is a head office you build and run yourself. Strata Cloud Manager is <strong>head office as a service, with a
+built-in operations analyst</strong>: someone who notices a store's freezer is about to fail (health forecasting), points out
+policies that break best practice, and tells you which software version each branch should upgrade to.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>SCM works per tenant (tenant service group). Choose the <strong>region</strong> for logs and data at activation.</li>
+  <li>It can manage firewalls directly, or give AIOps visibility to firewalls that are still managed by Panorama, so the move from Panorama can be gradual.</li>
+  <li>Prisma Access managed by SCM <em>requires</em> SCM (Essentials at minimum) and Strata Logging Service.</li>
+  <li>Some features (Command Center visibility, many analytics) need firewall logs in Strata Logging Service. That's included with Pro and a paid add-on with Essentials.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> Essentials is free with NGFW and Prisma Access; Pro is a paid upgrade that adds AIOps, ADEM and Strata Logging Service with 1-year retention.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Essentials</th><th>Pro</th></tr></thead><tbody>
+<tr><td>Price</td><td>Free with NGFW, VM-Series (credits) and Prisma Access</td><td>Paid upgrade (NGFW, VM-Series, Prisma Access, Cloud NGFW)</td></tr>
+<tr><td>Config and policy management, Command Center, best-practice reports, basic health alerts</td><td>Included</td><td>Included</td></tr>
+<tr><td>Strata Logging Service</td><td>Optional paid add-on</td><td>Included: unlimited storage, 1-year retention</td></tr>
+<tr><td>ADEM, AI policy analysis, inline best practices, predictive health, Upgrade Planner</td><td>—</td><td>Included</td></tr>
+</tbody></table></div>
+<ul>
+  <li>AIOps for NGFW Premium, AI-Powered ADEM and Strata Logging Service with sized storage reached end-of-sale on May 8, 2025. Existing customers migrate automatically, at no cost, with the same terms.</li>
+  <li>Activating Device Security automatically creates an SCM Essentials instance if the tenant doesn't have one.</li>
+  <li>VM-Series funded by Software NGFW credits can be licensed for SCM through the credit pool.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="panorama.html">Panorama</a><a class="chip" href="strata-logging-service.html">Strata Logging Service</a><a class="chip" href="adem.html">Autonomous DEM (ADEM)</a><a class="chip" href="next-gen-trust-security.html">Next-Generation Trust Security</a><a class="chip" href="prisma-access.html">Prisma Access</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><span class="item"><span class="title">Strata Cloud Manager datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/activation-and-onboarding/strata-cloud-manager-licenses-and-support" target="_blank" rel="noopener"><span class="title">Strata Cloud Manager Licenses</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="panorama.html"><span class="dir">← Previous</span>Panorama</a><a class="next" href="strata-logging-service.html"><span class="dir">Next →</span>Strata Logging Service</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>

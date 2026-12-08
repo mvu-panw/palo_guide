@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cortex AgentiX (and XSOAR) · PANW Portfolio Guide</title>
+  <meta name="description" content="Security automation and orchestration, evolved into a platform where AI agents and playbooks work cases alongside analysts.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html" aria-label="PANW Portfolio Guide home">
+        <span class="mark" aria-hidden="true">P</span>
+        <span class="brand-text">PANW Portfolio Guide <span class="brand-sub">· unofficial study notes</span></span>
+      </a>
+    </div>
+    <nav class="topics" aria-label="Portfolio areas">
+      <a href="../network-security.html">Network Security</a>
+      <a href="../sase.html">SASE</a>
+      <a href="../ai-security.html">AI Security</a>
+      <a href="../cloud-security.html">Cloud Security</a>
+      <a href="../security-operations.html" aria-current="page">Security Operations</a>
+      <a href="../identity-security.html">Identity Security</a>
+      <a href="../unit-42.html">Unit 42</a>
+      <a href="../licensing.html">Licensing</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><a href="../security-operations.html">Security Operations</a></p>
+      <h1>Cortex AgentiX (and XSOAR)</h1>
+      <p class="lede">Security automation and orchestration, evolved into a platform where AI agents and playbooks work cases alongside analysts.</p>
+      <div class="chips"><span class="chip">SOAR</span><span class="chip">Agentic AI</span><span class="chip">Per user</span></div>
+    </section>
+    <div class="layout">
+      <div>
+<section id="summary"><h2>What it does</h2><div class="prose"><p>Cortex AgentiX is the platform for agentic AI in security operations, and the evolution of Cortex XSOAR (security orchestration,
+automation and response). It provides case management, a marketplace of integrations and playbooks, threat intel management, and
+AI agents that investigate, enrich and act, with humans in the loop where policy requires it. The same AgentiX engine powers the
+Cortex Agentic Assistant inside XDR and XSIAM.</p>
+<p>Cortex XSOAR is still documented (SaaS and on-premises 8.x, plus the 6.x FAQ) for existing deployments.</p>
+<h3>Key capabilities</h3><ul>
+  <li>Case and incident management with collaboration (War Room).</li>
+  <li>Unlimited integrations and automations; playbooks triggered by incidents or on schedules.</li>
+  <li>AI agents with enterprise knowledge (SOPs, Confluence, SharePoint) working alongside analysts.</li>
+  <li>Threat intel: feeds and indicators (TIM), and Extended Threat Intelligence (XTI) in Enterprise.</li>
+</ul>
+</div></section>
+<section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Playbooks are <strong>recipes</strong> a kitchen follows step by step. AgentiX adds <strong>sous-chefs who can read the recipes,
+improvise when an ingredient is missing, and ask the head chef before doing anything risky</strong>. Integrations are the
+appliances they can operate.</p></div></section>
+<section id="design"><h2>Design and sizing</h2><div class="prose">
+<ul>
+  <li>Count <strong>full users</strong> (read-write analysts and engineers); audit users are read-only.</li>
+  <li>Estimate compute-unit consumption for heavy automation or querying, and buy extra CUs if needed.</li>
+  <li>Use a development tenant (separate license) to build and test content before promoting it to production.</li>
+  <li>Customers who mainly need case management plus playbooks fit Base; those who also need threat intel management fit Enterprise.</li>
+</ul></div></section>
+<section id="licensing"><h2>How it's licensed</h2><div class="prose">
+<p class="callout"><strong>In one line:</strong> A yearly license per user, in Base (2 users included) and Enterprise (4 users included) editions; extra users and compute units can be added.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>AgentiX Base</th><th>AgentiX Enterprise</th></tr></thead><tbody>
+<tr><td>Included users</td><td>2 (add more)</td><td>4 (add more)</td></tr>
+<tr><td>Compute units per year</td><td>400</td><td>800</td></tr>
+<tr><td>Incident history</td><td>180 days</td><td>180 days</td></tr>
+<tr><td>Integrations and automations</td><td>Unlimited</td><td>Unlimited</td></tr>
+<tr><td>Intel feeds</td><td>5 active feeds, 100 indicators per fetch</td><td>Unlimited, plus XTI</td></tr>
+</tbody></table></div>
+<ul>
+  <li>Multi-year terms are available; the license is downloaded from Cortex Gateway.</li>
+  <li>Incident retention can be extended with an add-on.</li>
+  <li>Legacy XSOAR licenses: Threat Intel Management (2 users), Starter (2 users, case management for SOAR), and full XSOAR (4 users, SOAR plus TIM), plus MSSP and perpetual variants.</li>
+</ul></div></section>
+<section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="cortex-xsiam.html">Cortex XSIAM</a><a class="chip" href="cortex-xdr.html">Cortex XDR</a><a class="chip" href="unit42-threat-intel.html">Unit 42 Threat Intel Services</a></div></section>
+<section id="sources"><h2>Sources</h2><ul class="links">
+  <li><span class="item"><span class="title">Cortex AgentiX and Agentic Assistant datasheets</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-agentix/learn-about-cortex-agentix/understand-cortex-agentix-licenses" target="_blank" rel="noopener"><span class="title">Understand Cortex AgentiX licenses</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsoar-8-saas/learn-about-cortex-xsoar/understand-cortex-xsoar-licenses" target="_blank" rel="noopener"><span class="title">Understand Cortex XSOAR licenses</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+</ul></section>
+<nav class="pager" aria-label="More in this area"><a class="prev" href="cortex-xsiam.html"><span class="dir">← Previous</span>Cortex XSIAM</a><a class="next" href="cortex-aes.html"><span class="dir">Next →</span>Agentic Endpoint Security (AES)</a></nav>
+      </div>
+      <aside class="toc"><p>On this page</p><ol><li><a href="#summary">What it does</a></li>
+<li><a href="#analogy">The analogy</a></li>
+<li><a href="#design">Design and sizing</a></li>
+<li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#related">Related products</a></li>
+<li><a href="#sources">Sources</a></li></ol></aside>
+    </div>
+  </main>
+  <footer>
+    <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
+    Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    Product names and trademarks belong to Palo Alto Networks.</p>
+  </footer>
+  <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
+</body>
+</html>
