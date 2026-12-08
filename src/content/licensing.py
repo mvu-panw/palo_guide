@@ -34,9 +34,10 @@ LICENSING_PAGE = {
 <section id="free">
 <h2>Things that are free (or included)</h2>
 <ul>
-<li>Strata Cloud Manager <strong>Essentials</strong>, with NGFW and Prisma Access.</li>
-<li>GlobalProtect <strong>basic remote-access VPN</strong> on the NGFW (advanced features need the subscription).</li>
+<li>Strata Cloud Manager <strong>Essentials</strong>, with NGFW, VM-Series on credits, Prisma Access and Prisma Agent or ELA SKUs.</li>
+<li>GlobalProtect <strong>basic remote-access VPN</strong> on the NGFW (advanced features need the gateway license, now sold as the Prisma Agent license).</li>
 <li><strong>Cloud Identity Engine</strong> (directory sync) for Prisma Access.</li>
+<li>The <strong>HSF subscription</strong> for Prisma AIRS clusters (the instances still draw credits).</li>
 <li>Advanced URL Filtering in <strong>every Prisma Access license</strong> and in Cloud NGFW for AWS.</li>
 <li>Managing Cloud NGFW from Panorama doesn't use Panorama device licenses.</li>
 </ul>
@@ -48,23 +49,30 @@ LICENSING_PAGE = {
 <li><strong>Where licenses live:</strong> Strata products are activated in the Customer Support Portal (auth codes, deployment profiles, credit pools) and the Common Services hub (tenants or tenant service groups, regions). Cortex products are activated in <strong>Cortex Gateway</strong>, and status is shown under <em>Settings → Cortex License</em>.</li>
 <li><strong>Enterprise License Agreements (ELA)</strong> assign subscriptions in bulk, for example AIOps/SCM, Device Security and Enterprise DLP.</li>
 <li><strong>Flex Credits</strong> can buy some Cortex products, such as standalone Agentic Endpoint Security, but not Cortex XDR ONE.</li>
-<li><strong>End-of-sale moves to "Advanced" tiers:</strong> standard Threat Prevention and DNS Security are end-of-sale; the Advanced versions replace them.</li>
+<li><strong>End-of-sale moves to "Advanced" tiers:</strong> standard Threat Prevention and DNS Security are end-of-sale; the Advanced versions replace them. On Cloud NGFW for AWS, standard DNS and WildFire stop selling for new deployments on September 1, 2026.</li>
 </ul>
 </section>
 
 <section id="grace">
 <h2>Grace periods and expiry</h2>
 <div class="table-wrap"><table><thead><tr><th>Product</th><th>Rule</th></tr></thead><tbody>
+<tr><td>NGFW subscriptions</td><td>Daily system-log warnings from 30 days out; a license ends at 00:00 GMT the day after its end date. Panorama without support keeps managing and logging but gets no updates</td></tr>
 <tr><td>CN-Series</td><td>Over-allocation: 30 days (Kubernetes Service mode) or 4 hours (DaemonSet) to add vCPUs</td></tr>
 <tr><td>Cortex XDR / XSIAM</td><td>14-day grace before over-count enforcement. On expiry: 48 hours of tenant access, then 31 days of protection and retention, then decommission</td></tr>
 <tr><td>Cortex Cloud</td><td>Usage measured on a 90-day average (fair usage)</td></tr>
-<tr><td>Device Security</td><td>The term starts at activation or 90 days after purchase, whichever comes first</td></tr>
+<tr><td>Device Security</td><td>The term starts at activation or 90 days after purchase, whichever comes first. Trials run 60 days, extendable in 30-day steps</td></tr>
+<tr><td>Prisma Agent (NGFW)</td><td>Evaluation for up to 90 days, extendable</td></tr>
 <tr><td>Prisma Access</td><td>After expiry: 15 days of service with no config changes, instances shut down at day 15, tenant deleted at day 30</td></tr>
 <tr><td>Cloud NGFW</td><td>When credits expire, the tenant reverts to marketplace PAYG; overage is always billed at PAYG</td></tr>
 </tbody></table></div>
 </section>
 """,
     "sources": [
+        ("What Happens When Licenses Expire?", D + "ngfw/getting-started/ngfw-compatible-subscriptions/what-happens-when-licenses-expire"),
+        ("Your Prisma Agent License for NGFW Deployments", D + "prisma-agent/administration/license-and-activation/ngfw-support-for-prisma-agent/your-prisma-agent-license-for-ngfw-deployments"),
+        ("Licensing of an HSF Cluster", D + "prisma-airs/ai-runtime-security/airs-vm-firewall/licensing-of-a-hsf-cluster"),
+        ("Licenses and Activation for Device Security", D + "iot/activation-and-onboarding/licenses-and-activation-for-iot-security"),
+        ("Cloud NGFW for AWS Pricing (EOS notice)", D + "cloud-ngfw-aws/reference/pricing"),
         ("Software NGFW Credits Activation", D + "common-services/subscription-and-tenant-management/software-ngfw-credits-activation"),
         ("Enterprise License Agreement Add-on Activation", D + "common-services/subscription-and-tenant-management/enterprise-license-agreement-add-on-activation"),
         ("Strata Cloud Manager Licenses", D + "strata-cloud-manager/activation-and-onboarding/strata-cloud-manager-licenses-and-support"),

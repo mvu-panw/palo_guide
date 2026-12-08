@@ -65,9 +65,10 @@
 <section id="free">
 <h2>Things that are free (or included)</h2>
 <ul>
-<li>Strata Cloud Manager <strong>Essentials</strong>, with NGFW and Prisma Access.</li>
-<li>GlobalProtect <strong>basic remote-access VPN</strong> on the NGFW (advanced features need the subscription).</li>
+<li>Strata Cloud Manager <strong>Essentials</strong>, with NGFW, VM-Series on credits, Prisma Access and Prisma Agent or ELA SKUs.</li>
+<li>GlobalProtect <strong>basic remote-access VPN</strong> on the NGFW (advanced features need the gateway license, now sold as the Prisma Agent license).</li>
 <li><strong>Cloud Identity Engine</strong> (directory sync) for Prisma Access.</li>
+<li>The <strong>HSF subscription</strong> for Prisma AIRS clusters (the instances still draw credits).</li>
 <li>Advanced URL Filtering in <strong>every Prisma Access license</strong> and in Cloud NGFW for AWS.</li>
 <li>Managing Cloud NGFW from Panorama doesn't use Panorama device licenses.</li>
 </ul>
@@ -79,17 +80,19 @@
 <li><strong>Where licenses live:</strong> Strata products are activated in the Customer Support Portal (auth codes, deployment profiles, credit pools) and the Common Services hub (tenants or tenant service groups, regions). Cortex products are activated in <strong>Cortex Gateway</strong>, and status is shown under <em>Settings → Cortex License</em>.</li>
 <li><strong>Enterprise License Agreements (ELA)</strong> assign subscriptions in bulk, for example AIOps/SCM, Device Security and Enterprise DLP.</li>
 <li><strong>Flex Credits</strong> can buy some Cortex products, such as standalone Agentic Endpoint Security, but not Cortex XDR ONE.</li>
-<li><strong>End-of-sale moves to "Advanced" tiers:</strong> standard Threat Prevention and DNS Security are end-of-sale; the Advanced versions replace them.</li>
+<li><strong>End-of-sale moves to "Advanced" tiers:</strong> standard Threat Prevention and DNS Security are end-of-sale; the Advanced versions replace them. On Cloud NGFW for AWS, standard DNS and WildFire stop selling for new deployments on September 1, 2026.</li>
 </ul>
 </section>
 
 <section id="grace">
 <h2>Grace periods and expiry</h2>
 <div class="table-wrap"><table><thead><tr><th>Product</th><th>Rule</th></tr></thead><tbody>
+<tr><td>NGFW subscriptions</td><td>Daily system-log warnings from 30 days out; a license ends at 00:00 GMT the day after its end date. Panorama without support keeps managing and logging but gets no updates</td></tr>
 <tr><td>CN-Series</td><td>Over-allocation: 30 days (Kubernetes Service mode) or 4 hours (DaemonSet) to add vCPUs</td></tr>
 <tr><td>Cortex XDR / XSIAM</td><td>14-day grace before over-count enforcement. On expiry: 48 hours of tenant access, then 31 days of protection and retention, then decommission</td></tr>
 <tr><td>Cortex Cloud</td><td>Usage measured on a 90-day average (fair usage)</td></tr>
-<tr><td>Device Security</td><td>The term starts at activation or 90 days after purchase, whichever comes first</td></tr>
+<tr><td>Device Security</td><td>The term starts at activation or 90 days after purchase, whichever comes first. Trials run 60 days, extendable in 30-day steps</td></tr>
+<tr><td>Prisma Agent (NGFW)</td><td>Evaluation for up to 90 days, extendable</td></tr>
 <tr><td>Prisma Access</td><td>After expiry: 15 days of service with no config changes, instances shut down at day 15, tenant deleted at day 30</td></tr>
 <tr><td>Cloud NGFW</td><td>When credits expire, the tenant reverts to marketplace PAYG; overage is always billed at PAYG</td></tr>
 </tbody></table></div>
@@ -103,7 +106,7 @@
 <tr><td><a href="products/vm-series.html">VM-Series</a></td><td>Network Security</td><td>Software NGFW credits: a prepaid pool of credits spent on vCPUs and security services through deployment profiles. Fixed-model licenses and cloud marketplace pay-as-you-go are also available.</td></tr>
 <tr><td><a href="products/cn-series.html">CN-Series</a></td><td>Network Security</td><td>Software NGFW credits: one token for each vCPU used by CN-NGFW pods, assigned through a deployment profile.</td></tr>
 <tr><td><a href="products/cloud-ngfw.html">Cloud NGFW for AWS and Azure</a></td><td>Network Security</td><td>Pay-as-you-go through the AWS or Azure marketplace (resource-hours plus per-GB traffic, plus add-ons), or prepaid Software NGFW credits with PAYG for overage.</td></tr>
-<tr><td><a href="products/panorama.html">Panorama</a></td><td>Network Security</td><td>A device-management license sized by number of firewalls (25 / 100 / 1,000, up to 5,000), plus support. M-Series hardware is bought separately.</td></tr>
+<tr><td><a href="products/panorama.html">Panorama</a></td><td>Network Security</td><td>A device-management license sized by number of firewalls (25, 100 or 1,000, then 1,000-firewall increments up to 5,000 on M-600, M-700 or ESXi, or 2,500 on other virtual appliances), plus support. M-Series hardware is bought separately.</td></tr>
 <tr><td><a href="products/strata-cloud-manager.html">Strata Cloud Manager</a></td><td>Network Security</td><td>Essentials is free with NGFW and Prisma Access; Pro is a paid upgrade that adds AIOps, ADEM and Strata Logging Service with 1-year retention.</td></tr>
 <tr><td><a href="products/strata-logging-service.html">Strata Logging Service</a></td><td>Network Security</td><td>Included in Strata Cloud Manager Pro (unlimited storage, 1-year retention); otherwise a standalone license or an add-on to SCM Essentials.</td></tr>
 <tr><td><a href="products/advanced-threat-prevention.html">Advanced Threat Prevention</a></td><td>Network Security</td><td>Per-firewall subscription (or included with Prisma Access), in ATP and ATP Plus tiers; also part of the Precision AI Pro Bundle.</td></tr>
@@ -113,11 +116,11 @@
 <tr><td><a href="products/device-security.html">Device Security (IoT/OT)</a></td><td>Network Security</td><td>Per firewall (Enterprise, Medical, OT editions), or per device learned (Device Security X).</td></tr>
 <tr><td><a href="products/enterprise-dlp.html">Enterprise DLP</a></td><td>Network Security</td><td>An add-on subscription per channel (enforcement point), or through bundles such as CASB-X, CASB-PA, Data Security and Prisma Pro.</td></tr>
 <tr><td><a href="products/saas-security.html">SaaS Security (CASB)</a></td><td>Network Security</td><td>Data Security is per user (1- or 3-year terms); Public Cloud Storage is by volume; Inline comes in bundles (CASB-X, CASB-PA) or as a standalone add-on.</td></tr>
-<tr><td><a href="products/next-gen-trust-security.html">Next-Generation Trust Security</a></td><td>Network Security</td><td>Delivered as an extension of Strata Cloud Manager. The public materials don't list license metrics, so confirm SKUs with the account team.</td></tr>
+<tr><td><a href="products/next-gen-trust-security.html">Next-Generation Trust Security</a></td><td>Network Security</td><td>Delivered with Strata Cloud Manager; private PKI is requested from inside NGTS and scoped by Palo Alto Networks. The public docs don't list license metrics, so confirm SKUs with the account team.</td></tr>
 <tr><td><a href="products/prisma-access.html">Prisma Access</a></td><td>SASE</td><td>Units: 1 mobile user or 1 Mbps of remote-network bandwidth, in editions (SWG, ZTNA, Enterprise) and tiers (Core, Pro, Platinum), plus add-ons.</td></tr>
 <tr><td><a href="products/prisma-sd-wan.html">Prisma SD-WAN</a></td><td>SASE</td><td>A subscription per ION device (data center or branch). Branch subscriptions can be per device, per site, or aggregate bandwidth; terms run 1–5 years.</td></tr>
 <tr><td><a href="products/prisma-browser.html">Prisma Browser</a></td><td>SASE</td><td>A standalone Prisma Browser license, or included in Prisma Access bundles (cloud-managed or Panorama-managed).</td></tr>
-<tr><td><a href="products/globalprotect.html">GlobalProtect</a></td><td>SASE</td><td>Basic remote-access VPN on the NGFW needs no license. A GlobalProtect subscription per gateway firewall unlocks advanced features. With Prisma Access it's covered by the mobile-user license.</td></tr>
+<tr><td><a href="products/globalprotect.html">GlobalProtect</a></td><td>SASE</td><td>Basic remote-access VPN on the NGFW needs no license. A per-firewall gateway license (now the Prisma Agent license, which covers the GlobalProtect app too) unlocks advanced features. With Prisma Access it's covered by the mobile-user license.</td></tr>
 <tr><td><a href="products/adem.html">Autonomous DEM (ADEM)</a></td><td>SASE</td><td>Included with Strata Cloud Manager Pro (for Prisma Access bought from October 2024). Older Prisma Access customers buy AI-Powered ADEM or ADEM Observability add-ons.</td></tr>
 <tr><td><a href="products/prisma-airs.html">Prisma AIRS</a></td><td>AI Security</td><td>Bring-your-own license funded by Software NGFW credits: deployment profiles for network intercept (vCPUs × instances) and monthly token quotas for API intercept.</td></tr>
 <tr><td><a href="products/ai-access-security.html">AI Access Security</a></td><td>AI Security</td><td>A standalone license (production, eval and lab versions), or included in CASB-PA, CASB-X, Prisma Pro and Prisma Browser (browser-only dashboard).</td></tr>
@@ -137,15 +140,20 @@
 </tbody></table></div>
     </section>
     <section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://docs.paloaltonetworks.com/cloud-ngfw-aws/reference/pricing" target="_blank" rel="noopener"><span class="title">Cloud NGFW for AWS Pricing (EOS notice)</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/learn-about-cortex-xdr/cortex-xdr-license-plan" target="_blank" rel="noopener"><span class="title">Cortex XDR license plan</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses" target="_blank" rel="noopener"><span class="title">Cortex XSIAM license tiers and product licenses</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/common-services/subscription-and-tenant-management/enterprise-license-agreement-add-on-activation" target="_blank" rel="noopener"><span class="title">Enterprise License Agreement Add-on Activation</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/cn-series/activation-and-onboarding/license-the-cn-series-firewall" target="_blank" rel="noopener"><span class="title">License the CN-Series Firewall</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/iot/activation-and-onboarding/licenses-and-activation-for-iot-security" target="_blank" rel="noopener"><span class="title">Licenses and Activation for Device Security</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/airs-vm-firewall/licensing-of-a-hsf-cluster" target="_blank" rel="noopener"><span class="title">Licensing of an HSF Cluster</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><span class="item"><span class="title">Precision AI Pro Bundle datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
   <li><a href="https://docs.paloaltonetworks.com/common-services/subscription-and-tenant-management/software-ngfw-credits-activation" target="_blank" rel="noopener"><span class="title">Software NGFW Credits Activation</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/activation-and-onboarding/strata-cloud-manager-licenses-and-support" target="_blank" rel="noopener"><span class="title">Strata Cloud Manager Licenses</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/get-started/understand-license-plans" target="_blank" rel="noopener"><span class="title">Understand license plans (Cortex Cloud)</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/ngfw/getting-started/ngfw-compatible-subscriptions/what-happens-when-licenses-expire" target="_blank" rel="noopener"><span class="title">What Happens When Licenses Expire?</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/prisma-access/activation-and-onboarding/your-prisma-access-license" target="_blank" rel="noopener"><span class="title">Your Prisma Access License</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://docs.paloaltonetworks.com/prisma-agent/administration/license-and-activation/ngfw-support-for-prisma-agent/your-prisma-agent-license-for-ngfw-deployments" target="_blank" rel="noopener"><span class="title">Your Prisma Agent License for NGFW Deployments</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
 </ul></section>
   </main>
   <footer>

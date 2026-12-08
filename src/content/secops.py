@@ -43,6 +43,8 @@ together into one story per incident, so the night manager reads three incident 
             "<strong>Expiration:</strong> 48 hours of tenant access, then endpoints stay protected and data is kept for 31 days before the tenant is decommissioned.",
             "<strong>Add-ons:</strong> Cloud Runtime Security, ITDR, Advanced Email Security, Host Insights, Forensics, Endpoint DLP, Exposure Management, ASM, XTH data, Managed Threat Hunting and MDR; capacity add-ons for retention and event forwarding.",
             "30-day trials of most add-ons are available from <em>Settings → Cortex License</em>.",
+            "<strong>Agent types follow the license:</strong> Standard works with every variant; Cloud Optimized needs XDR Pro, XDR ONE or Cloud Runtime Security; Targeted needs AES or XDR ONE, and AD security posture on Windows Targeted agents also needs ITDR.",
+            "More security add-ons on the current license page: Data Collection, Cloud Posture Management, Application Security, Extended Threat Intelligence (XTI) and Extended Compute Units.",
         ],
         "related": ["cortex-xsiam", "cortex-aes", "cortex-exposure-management", "unit42-managed-services"],
         "sources": [
@@ -92,6 +94,8 @@ investigate the routine alarms themselves and only wake the humans for the break
             "Add-ons on every tier: ITDR, Forensics, Advanced Email Security, Exposure Management, DLP, Application Security, retention, compute units, and event forwarding.",
             "Agentic Endpoint Security isn't in any tier; buy it standalone and pair it with the XSIAM tenant.",
             "<strong>Expiration:</strong> 48 hours of access, 31 days of protection and retention, then decommission.",
+            "Legacy <strong>Enterprise Plus</strong> licenses keep all Enterprise features, including cloud agents for runtime detection on Kubernetes nodes, OpenShift and cloud VMs.",
+            "<strong>Keeping usage predictable:</strong> alert on ingestion (for example at 90% of the daily quota), send high-volume data to the Data Lake tier, and watch compute units for cold-storage queries. AI agents running XQL don't consume compute units.",
         ],
         "related": ["cortex-xdr", "cortex-agentix", "cortex-cloud", "cortex-exposure-management", "unit42-managed-services"],
         "sources": [
@@ -99,6 +103,7 @@ investigate the routine alarms themselves and only wake the humans for the break
             ("XSIAM license allocation", C + "cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses/license-allocation"),
             ("Manage compute units", C + "cortex-xsiam/configure-cortex-xsiam/data-management/manage-compute-units"),
             ("Cortex XSIAM datasheet", None),
+            ("License usage and guardrails", C + "cortex-xsiam/insights-and-tips-cortex-xsiam/data-and-platform-administration/license-usage-and-guardrails"),
         ],
     },
     {
@@ -180,12 +185,14 @@ contractor roster, checks every subcontractor's references, and stops anyone who
             "<strong>XDR ONE:</strong> XDR Pro plus AES in the XDR tenant. Upgrade from XDR Pro or from an AES tenant (settings and data carry over). Not available with Flex Credits.",
             "<strong>Standalone AES:</strong> a separate AES tenant that supports only the <em>Targeted</em> agent type. With Flex Credits, the tenant and region are set up in the Customer Support Portal.",
             "Runtime Protection and AI Detection &amp; Response needs the AES license; Native Application Control needs XDR ONE or AES.",
+            "If an XDR or XSIAM tenant already exists, pair the AES tenant with it to manage AES from there.",
         ],
         "related": ["cortex-xdr", "cortex-xsiam", "prisma-airs", "ai-access-security"],
         "sources": [
             ("Cortex AES tenants", C + "cortex-xdr/onboard-cortex-xdr/cortex-aes-tenants"),
             ("Pair Cortex AES for existing Cortex XDR customers", C + "cortex-xdr/onboard-cortex-xdr/cortex-aes-tenants/pair-cortex-aes-for-existing-cortex-xdr-customers"),
             ("Activate Cortex AES tenant", C + "gateway-guide/activate-a-tenant/activate-cortex-aes-tenant"),
+            ("Cortex XSIAM license tiers and product licenses (AES pairing)", C + "cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses"),
             ("Cortex Agentic Endpoint Security solution brief", None),
         ],
     },
