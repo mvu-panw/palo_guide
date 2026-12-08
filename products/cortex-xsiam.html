@@ -24,6 +24,7 @@
       <a href="../security-operations.html" aria-current="page">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -52,12 +53,54 @@ playbooks and AI agents. That way analysts work on a handful of real incidents, 
 logbook</strong>. XSIAM is <strong>one control room with every camera feed, one logbook, and a team of robot assistants</strong> who
 investigate the routine alarms themselves and only wake the humans for the break-ins.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-xsiam">
+<svg viewBox="0 0 760 340" role="img" aria-labelledby="dg-xsiam-t dg-xsiam-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-xsiam-t">Cortex XSIAM data pipeline</title>
+<desc id="dg-xsiam-d">Endpoint agents, Palo Alto Networks network logs and API integrations stream straight into the tenant, and on-premises sources come in through a Broker VM or XDR Collector. XSIAM parses and normalizes the data, runs analytics and correlation rules, groups issues into cases, and runs playbooks to respond. The guides recommend onboarding data sources in phases and choosing the best collection method for each.</desc>
+<defs><marker id="dg-xsiam-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-zone" x="480" y="20" width="260" height="300" rx="10"/><text class="dg-zl" x="490" y="36">Cortex XSIAM tenant</text>
+<path class="dg-e dg-flow" d="M210.0,55.5 L497.0,65.9" marker-end="url(#dg-xsiam-a)"/>
+<path class="dg-e dg-flow" d="M210.0,103.9 L497.0,79.6" marker-end="url(#dg-xsiam-a)"/>
+<path class="dg-e dg-flow" d="M210.0,152.4 L510.0,90.6" marker-end="url(#dg-xsiam-a)"/>
+<path class="dg-e dg-flow" d="M182.2,210.0 L546.0,90.9" marker-end="url(#dg-xsiam-a)"/>
+<path class="dg-e dg-log" d="M210.0,285.1 L257.0,278.7" marker-end="url(#dg-xsiam-a)"/>
+<path class="dg-e dg-flow" d="M384.5,240.0 L581.1,91.8" marker-end="url(#dg-xsiam-a)"/>
+<path class="dg-e dg-flow" d="M610.0,90.0 L610.0,109.0" marker-end="url(#dg-xsiam-a)"/>
+<path class="dg-e dg-flow" d="M610.0,152.0 L610.0,171.0" marker-end="url(#dg-xsiam-a)"/>
+<path class="dg-e dg-flow" d="M610.0,214.0 L610.0,233.0" marker-end="url(#dg-xsiam-a)"/>
+<rect class="dg-n dg-pan" x="20" y="30" width="190" height="44" rx="7"/>
+<text class="dg-t" x="115.0" y="46.0">Endpoints</text><text class="dg-s" x="115.0" y="62.0">Cortex XDR agent</text>
+<rect class="dg-n dg-pan" x="20" y="90" width="190" height="44" rx="7"/>
+<text class="dg-t" x="115.0" y="106.0">NGFW, Prisma Access</text><text class="dg-s" x="115.0" y="122.0">via Strata Logging Service</text>
+<rect class="dg-n dg-ext" x="20" y="150" width="190" height="44" rx="7"/>
+<text class="dg-t" x="115.0" y="166.0">Cloud and SaaS</text><text class="dg-s" x="115.0" y="182.0">API collectors</text>
+<rect class="dg-n dg-ext" x="20" y="210" width="190" height="44" rx="7"/>
+<text class="dg-t" x="115.0" y="226.0">Identity, email, apps</text><text class="dg-s" x="115.0" y="242.0">integrations</text>
+<rect class="dg-n dg-ext" x="20" y="276" width="190" height="44" rx="7"/>
+<text class="dg-t" x="115.0" y="302.0">On-prem syslog / files</text>
+<rect class="dg-n dg-pan" x="260" y="240" width="180" height="52" rx="7"/>
+<text class="dg-t" x="350.0" y="260.0">Broker VM / XDR Collector</text><text class="dg-s" x="350.0" y="276.0">on-prem collection</text>
+<rect class="dg-n dg-pan" x="500" y="50" width="220" height="40" rx="7"/>
+<text class="dg-t" x="610.0" y="74.0">Ingest, parse, normalize</text>
+<rect class="dg-n dg-pan" x="500" y="112" width="220" height="40" rx="7"/>
+<text class="dg-t" x="610.0" y="136.0">Analytics + correlation rules</text>
+<rect class="dg-n dg-pan" x="500" y="174" width="220" height="40" rx="7"/>
+<text class="dg-t" x="610.0" y="198.0">Issues grouped into cases</text>
+<rect class="dg-n dg-pan" x="500" y="236" width="220" height="40" rx="7"/>
+<text class="dg-t" x="610.0" y="260.0">Playbooks and response</text>
+</svg>
+<figcaption><strong>Cortex XSIAM data pipeline.</strong> Endpoint agents, Palo Alto Networks network logs and API integrations stream straight into the tenant, and on-premises sources come in through a Broker VM or XDR Collector. XSIAM parses and normalizes the data, runs analytics and correlation rules, groups issues into cases, and runs playbooks to respond. The guides recommend onboarding data sources in phases and choosing the best collection method for each.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-log" d="M1,4 L25,4"/></svg>Logs and telemetry</span></span></figcaption></figure>
 <ul>
   <li>Size <strong>daily ingestion</strong> (GB/day) for the Analytics tier, with a 100 GB/day minimum. Send high-volume, low-value logs to the cheaper Data Lake tier (minimum 50 GB/day) or filter them with Data Pipeline.</li>
   <li>Count endpoints (1:1 agents) and cloud workloads separately; the pools can't borrow from each other.</li>
   <li>Plan retention beyond the defaults (31 days of ingested data, 186 days of cases and issues) and compute units if analysts will hunt in cold storage (1 CU per 35 GB queried).</li>
   <li>Pick the tier from the customer's scope: SIEM modernization only (NG-SIEM), plus endpoints (Enterprise), or plus cloud and threat intel (Premium).</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>Transform in phases: onboard data sources and pick the best collection method for each, then build detection and automation. There is also a QRadar-migration edition of the design guide.</li>
+  <li>Use the onboarding tool for direct connectors, and the XDR Collector for custom collection from servers.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> A tier (NG-SIEM, Enterprise or Premium) plus Analytics-tier ingestion in GB/day (minimum 100), plus endpoint and workload counts, plus add-ons.</p>
 <div class="table-wrap"><table><thead><tr><th>Tier</th><th>Adds</th></tr></thead><tbody>
@@ -73,11 +116,16 @@ investigate the routine alarms themselves and only wake the humans for the break
   <li>Agentic Endpoint Security isn't in any tier; buy it standalone and pair it with the XSIAM tenant.</li>
   <li><strong>Expiration:</strong> 48 hours of access, 31 days of protection and retention, then decommission.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/ai-driven-security-operations-with-cortex-xsiam-design-guide" target="_blank" rel="noopener"><span>AI-Driven Security Operations with Cortex XSIAM</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/transforming-secops-using-xsiam-design-guide" target="_blank" rel="noopener"><span>Transforming Security Operations by Using Cortex XSIAM</span><span class="gt">Overview</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/transforming-secops-using-xsiam-qradar-design-guide" target="_blank" rel="noopener"><span>Transforming Security Operations by Using Cortex XSIAM—IBM QRadar Edition</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/security-operations-platform-overview" target="_blank" rel="noopener"><span>Security Operations Platform</span><span class="gt">Overview</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="cortex-xdr.html">Cortex XDR</a><a class="chip" href="cortex-agentix.html">Cortex AgentiX (and XSOAR)</a><a class="chip" href="cortex-cloud.html">Cortex Cloud</a><a class="chip" href="cortex-exposure-management.html">Cortex Exposure Management</a><a class="chip" href="unit42-managed-services.html">Unit 42 Managed Services (MDR and Managed XSIAM)</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/ai-driven-security-operations-with-cortex-xsiam-design-guide" target="_blank" rel="noopener"><span class="title">AI-Driven Security Operations with Cortex XSIAM: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><span class="item"><span class="title">Cortex XSIAM datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
   <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses" target="_blank" rel="noopener"><span class="title">Cortex XSIAM license tiers and product licenses</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/data-management/manage-compute-units" target="_blank" rel="noopener"><span class="title">Manage compute units</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/security-operations-platform-overview" target="_blank" rel="noopener"><span class="title">Security Operations Platform: Overview</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/transforming-secops-using-xsiam-design-guide" target="_blank" rel="noopener"><span class="title">Transforming Security Operations by Using Cortex XSIAM: Overview</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/transforming-secops-using-xsiam-qradar-design-guide" target="_blank" rel="noopener"><span class="title">Transforming Security Operations by Using Cortex XSIAM—IBM QRadar Edition: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses/license-allocation" target="_blank" rel="noopener"><span class="title">XSIAM license allocation</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="cortex-xdr.html"><span class="dir">← Previous</span>Cortex XDR</a><a class="next" href="cortex-agentix.html"><span class="dir">Next →</span>Cortex AgentiX (and XSOAR)</a></nav>
@@ -86,6 +134,7 @@ investigate the routine alarms themselves and only wake the humans for the break
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -93,7 +142,8 @@ investigate the routine alarms themselves and only wake the humans for the break
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

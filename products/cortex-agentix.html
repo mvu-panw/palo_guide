@@ -24,6 +24,7 @@
       <a href="../security-operations.html" aria-current="page">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -52,12 +53,49 @@ Cortex Agentic Assistant inside XDR and XSIAM.</p>
 improvise when an ingredient is missing, and ask the head chef before doing anything risky</strong>. Integrations are the
 appliances they can operate.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-agentix">
+<svg viewBox="0 0 760 320" role="img" aria-labelledby="dg-agentix-t dg-agentix-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-agentix-t">Automation with Cortex AgentiX (XSOAR)</title>
+<desc id="dg-agentix-d">Alerts from any source become cases. Modular playbooks (triage and enrichment, investigation, containment, remediation) act through integrations with ticketing, EDR, firewall and identity tools. An engine, a proxy installed in a remote network, lets integrations reach tools that the cloud tenant can&#x27;t reach directly.</desc>
+<defs><marker id="dg-agentix-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-zone" x="430" y="16" width="310" height="200" rx="10"/><text class="dg-zl" x="440" y="32">Playbook (modular sub-playbooks)</text>
+<path class="dg-e dg-flow" d="M190.0,64.0 L227.0,64.0" marker-end="url(#dg-agentix-a)"/>
+<path class="dg-e dg-flow" d="M390.0,63.4 L447.0,63.0" marker-end="url(#dg-agentix-a)"/>
+<path class="dg-e dg-flow" d="M495.0,162.4 L393.0,180.9" marker-end="url(#dg-agentix-a)" marker-start="url(#dg-agentix-a)"/>
+<path class="dg-e dg-flow" d="M242.0,277.7 L297.0,278.5" marker-end="url(#dg-agentix-a)" marker-start="url(#dg-agentix-a)"/>
+<path class="dg-e dg-flow" d="M249.7,222.8 L191.2,248.8" marker-end="url(#dg-agentix-a)" marker-start="url(#dg-agentix-a)"/>
+<rect class="dg-n dg-ext" x="20" y="40" width="170" height="48" rx="7"/>
+<text class="dg-t" x="105.0" y="58.0">Alerts and incidents</text><text class="dg-s" x="105.0" y="74.0">SIEM, EDR, email, cloud</text>
+<rect class="dg-n dg-pan" x="230" y="40" width="160" height="48" rx="7"/>
+<text class="dg-t" x="310.0" y="68.0">Case</text>
+<rect class="dg-n dg-pan" x="450" y="46" width="270" height="32" rx="7"/>
+<text class="dg-t" x="585.0" y="66.0">1. Triage and enrichment</text>
+<rect class="dg-n dg-pan" x="450" y="88" width="270" height="32" rx="7"/>
+<text class="dg-t" x="585.0" y="108.0">2. Investigation</text>
+<rect class="dg-n dg-pan" x="450" y="130" width="270" height="32" rx="7"/>
+<text class="dg-t" x="585.0" y="150.0">3. Containment</text>
+<rect class="dg-n dg-pan" x="450" y="172" width="270" height="32" rx="7"/>
+<text class="dg-t" x="585.0" y="192.0">4. Remediation and closure</text>
+<rect class="dg-n dg-ext" x="230" y="170" width="160" height="52" rx="7"/>
+<text class="dg-t" x="310.0" y="190.0">Integrations</text><text class="dg-s" x="310.0" y="206.0">ticketing, EDR, NGFW, IAM</text>
+<rect class="dg-n dg-pan" x="20" y="250" width="220" height="52" rx="7"/>
+<text class="dg-t" x="130.0" y="270.0">Engine</text><text class="dg-s" x="130.0" y="286.0">proxy inside a remote network</text>
+<rect class="dg-n dg-ext" x="300" y="258" width="200" height="44" rx="7"/>
+<text class="dg-t" x="400.0" y="284.0">Internal tools</text>
+<rect class="dg-elb" x="420.4" y="163.6" width="47.2" height="16" rx="3"/><text class="dg-el" x="444.0" y="175.6">actions</text>
+</svg>
+<figcaption><strong>Automation with Cortex AgentiX (XSOAR).</strong> Alerts from any source become cases. Modular playbooks (triage and enrichment, investigation, containment, remediation) act through integrations with ticketing, EDR, firewall and identity tools. An engine, a proxy installed in a remote network, lets integrations reach tools that the cloud tenant can't reach directly.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span></span></figcaption></figure>
 <ul>
   <li>Count <strong>full users</strong> (read-write analysts and engineers); audit users are read-only.</li>
   <li>Estimate compute-unit consumption for heavy automation or querying, and buy extra CUs if needed.</li>
   <li>Use a development tenant (separate license) to build and test content before promoting it to production.</li>
   <li>Customers who mainly need case management plus playbooks fit Base; those who also need threat intel management fit Enterprise.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>Build modular playbooks instead of one large one. The Accelerating Incident Response guide lays out a layered playbook design.</li>
+  <li>Install an engine wherever integrations need to reach tools inside a private network.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> A yearly license per user, in Base (2 users included) and Enterprise (4 users included) editions; extra users and compute units can be added.</p>
 <div class="table-wrap"><table><thead><tr><th></th><th>AgentiX Base</th><th>AgentiX Enterprise</th></tr></thead><tbody>
@@ -72,9 +110,13 @@ appliances they can operate.</p></div></section>
   <li>Incident retention can be extended with an add-on.</li>
   <li>Legacy XSOAR licenses: Threat Intel Management (2 users), Starter (2 users, case management for SOAR), and full XSOAR (4 users, SOAR plus TIM), plus MSSP and perpetual variants.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/acc-incident-response-using-cortex" target="_blank" rel="noopener"><span>Accelerating Incident Response by Using Cortex</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/cortex-xsoar-concepts-guide" target="_blank" rel="noopener"><span>Cortex XSOAR</span><span class="gt">Design guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="cortex-xsiam.html">Cortex XSIAM</a><a class="chip" href="cortex-xdr.html">Cortex XDR</a><a class="chip" href="unit42-threat-intel.html">Unit 42 Threat Intel Services</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/acc-incident-response-using-cortex" target="_blank" rel="noopener"><span class="title">Accelerating Incident Response by Using Cortex: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><span class="item"><span class="title">Cortex AgentiX and Agentic Assistant datasheets</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-agentix/configure-cortex-agentix/engines/what-is-an-engine" target="_blank" rel="noopener"><span class="title">Cortex AgentiX: What is an engine?</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/cortex-xsoar-concepts-guide" target="_blank" rel="noopener"><span class="title">Cortex XSOAR: Concepts Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-agentix/learn-about-cortex-agentix/understand-cortex-agentix-licenses" target="_blank" rel="noopener"><span class="title">Understand Cortex AgentiX licenses</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsoar-8-saas/learn-about-cortex-xsoar/understand-cortex-xsoar-licenses" target="_blank" rel="noopener"><span class="title">Understand Cortex XSOAR licenses</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
 </ul></section>
@@ -84,6 +126,7 @@ appliances they can operate.</p></div></section>
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -91,7 +134,8 @@ appliances they can operate.</p></div></section>
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

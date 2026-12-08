@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -53,7 +54,11 @@ reputable, keeps a log of who visited which one, and politely takes away the cus
   <li>Enforcement happens where traffic is inspected (NGFW, Prisma Access or Prisma Browser), so decryption is needed to see prompts.</li>
   <li>Features available depend on the PAN-OS or Prisma Access data plane version, and on which other licenses (such as DLP) are active.</li>
   <li>For AI apps the company <em>builds</em>, use <a href="prisma-airs.html">Prisma AIRS</a>.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>The Securing Access to GenAI Applications guide applies AI Access Security through Prisma Access and NGFWs to control which GenAI apps employees use and what data they send.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> A standalone license (production, eval and lab versions), or included in CASB-PA, CASB-X, Prisma Pro and Prisma Browser (browser-only dashboard).</p>
 <ul>
@@ -62,10 +67,12 @@ reputable, keeps a log of who visited which one, and politely takes away the cus
   <li><strong>Prisma Core</strong> gives visibility only (dashboard and tagging); <strong>Prisma Pro</strong> includes it fully.</li>
   <li><strong>Prisma Browser</strong> licenses include the dashboard for browser traffic only; network-wide control needs AI Access or CASB-X.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/sase-for-securing-ai-apps-solution-guide" target="_blank" rel="noopener"><span>Securing Access to GenAI Applications</span><span class="gt">Solution guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="enterprise-dlp.html">Enterprise DLP</a><a class="chip" href="saas-security.html">SaaS Security (CASB)</a><a class="chip" href="prisma-access.html">Prisma Access</a><a class="chip" href="prisma-browser.html">Prisma Browser</a><a class="chip" href="prisma-airs.html">Prisma AIRS</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/ai-access-security/activation-and-onboarding/ai-access-security-licenses" target="_blank" rel="noopener"><span class="title">AI Access Security Licenses</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding" target="_blank" rel="noopener"><span class="title">Enterprise DLP Licenses</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sase-for-securing-ai-apps-solution-guide" target="_blank" rel="noopener"><span class="title">Securing Access to GenAI Applications: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="prisma-airs.html"><span class="dir">← Previous</span>Prisma AIRS</a></nav>
       </div>
@@ -73,6 +80,7 @@ reputable, keeps a log of who visited which one, and politely takes away the cus
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -80,7 +88,8 @@ reputable, keeps a log of who visited which one, and politely takes away the cus
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

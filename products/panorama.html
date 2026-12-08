@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -52,6 +53,34 @@ It also manages CN-Series and can manage Prisma Access through its Cloud Service
 branch, and every branch sends its receipts (logs) back. Dedicated Log Collectors are the <strong>regional warehouses</strong>
 that store the receipts when one head office can't hold them all.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-panorama">
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="dg-panorama-t dg-panorama-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-panorama-t">Panorama deployment</title>
+<desc id="dg-panorama-d">An HA pair of Panorama appliances or VMs in Management Only mode pushes device groups (policy) and template stacks (network and device settings) to firewalls everywhere. Dedicated Log Collectors in a collector group hold the logs, or firewalls can forward to Strata Logging Service instead. In public cloud, the guides put Panorama in its own management VPC or VNet.</desc>
+<defs><marker id="dg-panorama-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<path class="dg-e dg-mgmt" d="M212.0,44.0 L237.0,44.0" marker-end="url(#dg-panorama-a)" marker-start="url(#dg-panorama-a)"/>
+<path class="dg-e dg-mgmt" d="M126.7,68.0 L138.1,227.0" marker-end="url(#dg-panorama-a)"/>
+<path class="dg-e dg-mgmt" d="M154.1,68.0 L348.5,228.1" marker-end="url(#dg-panorama-a)"/>
+<path class="dg-e dg-mgmt" d="M182.7,68.0 L569.5,228.8" marker-end="url(#dg-panorama-a)"/>
+<path class="dg-e dg-log" d="M196.0,230.0 L571.2,69.2" marker-end="url(#dg-panorama-a)"/>
+<path class="dg-e dg-log" d="M408.6,230.0 L599.1,69.9" marker-end="url(#dg-panorama-a)"/>
+<path class="dg-e dg-log" d="M630.0,230.0 L630.0,71.0" marker-end="url(#dg-panorama-a)"/>
+<rect class="dg-n dg-pan" x="40" y="20" width="170" height="48" rx="7"/>
+<text class="dg-t" x="125.0" y="38.0">Panorama (active)</text><text class="dg-s" x="125.0" y="54.0">Management Only mode</text>
+<rect class="dg-n dg-pan" x="240" y="20" width="170" height="48" rx="7"/>
+<text class="dg-t" x="325.0" y="38.0">Panorama (passive)</text><text class="dg-s" x="325.0" y="54.0">HA peer</text>
+<rect class="dg-n dg-pan" x="520" y="20" width="220" height="48" rx="7"/>
+<text class="dg-t" x="630.0" y="38.0">Log Collector group</text><text class="dg-s" x="630.0" y="54.0">M-Series or Panorama VM</text>
+<rect class="dg-n dg-pan" x="40" y="230" width="200" height="48" rx="7"/>
+<text class="dg-t" x="140.0" y="248.0">Data-center firewalls</text><text class="dg-s" x="140.0" y="264.0">device group + template stack</text>
+<rect class="dg-n dg-pan" x="280" y="230" width="200" height="48" rx="7"/>
+<text class="dg-t" x="380.0" y="258.0">Branch firewalls</text>
+<rect class="dg-n dg-pan" x="520" y="230" width="220" height="48" rx="7"/>
+<text class="dg-t" x="630.0" y="258.0">VM-Series in public cloud</text>
+<rect class="dg-elb" x="200.9" y="36.0" width="47.2" height="16" rx="3"/><text class="dg-el" x="224.5" y="48.0">HA sync</text>
+<rect class="dg-elb" x="614.8" y="142.5" width="30.4" height="16" rx="3"/><text class="dg-el" x="630.0" y="154.5">logs</text>
+</svg>
+<figcaption><strong>Panorama deployment.</strong> An HA pair of Panorama appliances or VMs in Management Only mode pushes device groups (policy) and template stacks (network and device settings) to firewalls everywhere. Dedicated Log Collectors in a collector group hold the logs, or firewalls can forward to Strata Logging Service instead. In public cloud, the guides put Panorama in its own management VPC or VNet.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-log" d="M1,4 L25,4"/></svg>Logs and telemetry</span></span></figcaption></figure>
 <div class="table-wrap"><table><thead><tr><th>Platform</th><th>Firewalls managed (license sizes)</th><th>Logging notes</th></tr></thead><tbody>
 <tr><td>Panorama virtual appliance</td><td>25, 100 or 1,000; up to 2,500 in Management Only mode on a properly resourced VM</td><td>Panorama mode: 1–12 virtual logging disks of 2 TB (24 TB per appliance, 48 TB per HA pair)</td></tr>
 <tr><td>M-200 / M-300 / M-500</td><td>25, 100 or 1,000</td><td>RAID log storage; for high log rates and long retention</td></tr>
@@ -64,7 +93,12 @@ that store the receipts when one head office can't hold them all.</p></div></sec
   <li>As an alternative to on-prem logging, send logs to <a href="strata-logging-service.html">Strata Logging Service</a>.</li>
   <li>Planning a move to cloud management? <a href="strata-cloud-manager.html">Strata Cloud Manager</a> can also give Panorama-managed firewalls AI-powered operations.</li>
   <li>The legacy Panorama mode on the virtual appliance has been unsupported since September 1, 2025.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>In public cloud, deploy Panorama in its own management VPC or VNet, across availability zones, so one Panorama can manage firewalls in every account. There are deployment guides for AWS, Azure and Google Cloud.</li>
+  <li>Panorama is required to configure NGFW clustering (cluster plugin 2.0 or later).</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> A device-management license sized by number of firewalls (25 / 100 / 1,000, up to 5,000), plus support. M-Series hardware is bought separately.</p>
 <ul>
@@ -74,11 +108,16 @@ that store the receipts when one head office can't hold them all.</p></div></sec
   <li>Cloud NGFW resources managed by Panorama don't count against the device-management license.</li>
   <li>Some services need a plugin plus a license tied to the Panorama serial number, such as Prisma Access (Cloud Services plugin) and Enterprise DLP.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/panorama-on-aws-deployment-guide" target="_blank" rel="noopener"><span>Panorama on AWS</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/panorama-on-azure-deployment-guide" target="_blank" rel="noopener"><span>Panorama on Azure</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/panorama-on-gcp-deployment-guide" target="_blank" rel="noopener"><span>Panorama on Google Cloud</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/ngfw-clustering-design-guide" target="_blank" rel="noopener"><span>Scalable and Resilient Network Security Using PA-Series NGFW Clustering</span><span class="gt">Design guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a><a class="chip" href="strata-logging-service.html">Strata Logging Service</a><a class="chip" href="ngfw-hardware.html">Hardware NGFWs (PA-Series)</a><a class="chip" href="cn-series.html">CN-Series</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/cloud-ngfw-aws/reference/pricing" target="_blank" rel="noopener"><span class="title">Cloud NGFW for AWS Pricing (Panorama license note)</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/panorama/getting-started/plan-your-panorama-deployment/determine-panorama-log-storage-requirements" target="_blank" rel="noopener"><span class="title">Determine Panorama Log Storage Requirements</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/panorama/getting-started/panorama-overview/panorama-models" target="_blank" rel="noopener"><span class="title">Panorama Models</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/panorama-on-aws-deployment-guide" target="_blank" rel="noopener"><span class="title">Panorama on AWS: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/panorama-on-azure-deployment-guide" target="_blank" rel="noopener"><span class="title">Panorama on Azure: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/panorama-on-gcp-deployment-guide" target="_blank" rel="noopener"><span class="title">Panorama on Google Cloud: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/ngfw-clustering-design-guide" target="_blank" rel="noopener"><span class="title">Scalable and Resilient Network Security Using PA-Series NGFW Clustering: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="cloud-ngfw.html"><span class="dir">← Previous</span>Cloud NGFW for AWS and Azure</a><a class="next" href="strata-cloud-manager.html"><span class="dir">Next →</span>Strata Cloud Manager</a></nav>
       </div>
@@ -86,6 +125,7 @@ that store the receipts when one head office can't hold them all.</p></div></sec
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -93,7 +133,8 @@ that store the receipts when one head office can't hold them all.</p></div></sec
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

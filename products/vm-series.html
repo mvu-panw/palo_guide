@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -51,13 +52,104 @@ east-west segmentation in a private data center, an inspection hub in a cloud tr
 else's building</strong>, such as a cloud provider's data center. Same officers, same rulebook, but you rent the floor space and
 choose how many desks (vCPUs) to staff.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-aws-centralized">
+<svg viewBox="0 0 760 400" role="img" aria-labelledby="dg-aws-centralized-t dg-aws-centralized-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-aws-centralized-t">VM-Series in AWS: centralized design</title>
+<desc id="dg-aws-centralized-d">Spoke VPCs and the enterprise attach to a transit gateway. The spokes route table sends everything to the security VPC, where a Gateway Load Balancer spreads flows across VM-Series firewalls in two availability zones. Inbound, outbound and VPC-to-VPC traffic all pass a firewall. The isolated design drops the transit gateway and puts GWLB endpoints in each application VPC instead (no VPC-to-VPC path).</desc>
+<defs><marker id="dg-aws-centralized-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-zone" x="230" y="46" width="300" height="150" rx="10"/><text class="dg-zl" x="240" y="62">Security VPC</text>
+<rect class="dg-zone" x="20" y="292" width="420" height="98" rx="10"/><text class="dg-zl" x="30" y="308">Application (spoke) VPCs</text>
+<rect class="dg-zone" x="460" y="292" width="280" height="98" rx="10"/><text class="dg-zl" x="470" y="308">Management VPC (Panorama option)</text>
+<path class="dg-e dg-flow" d="M186.0,321.2 L299.7,271.2" marker-end="url(#dg-aws-centralized-a)" marker-start="url(#dg-aws-centralized-a)"/>
+<path class="dg-e dg-flow" d="M341.0,320.0 L351.2,272.9" marker-end="url(#dg-aws-centralized-a)" marker-start="url(#dg-aws-centralized-a)"/>
+<path class="dg-e dg-tunnel" d="M222.0,246.0 L259.0,246.0" marker-end="url(#dg-aws-centralized-a)" marker-start="url(#dg-aws-centralized-a)"/>
+<path class="dg-e dg-flow" d="M346.8,220.1 L314.8,138.8" marker-end="url(#dg-aws-centralized-a)" marker-start="url(#dg-aws-centralized-a)"/>
+<path class="dg-e dg-flow" d="M362.0,105.0 L397.0,99.5" marker-end="url(#dg-aws-centralized-a)" marker-start="url(#dg-aws-centralized-a)"/>
+<path class="dg-e dg-flow" d="M361.9,131.2 L397.1,141.8" marker-end="url(#dg-aws-centralized-a)" marker-start="url(#dg-aws-centralized-a)"/>
+<path class="dg-e dg-flow" d="M457.4,70.0 L457.0,22.0 L100.0,22.0 L100.0,67.0" marker-end="url(#dg-aws-centralized-a)"/>
+<path class="dg-e dg-mgmt" d="M575.0,88.8 L518.0,89.4" marker-end="url(#dg-aws-centralized-a)"/>
+<path class="dg-e dg-log" d="M515.0,160.6 L572.0,161.1" marker-end="url(#dg-aws-centralized-a)"/>
+<path class="dg-e dg-mgmt" d="M580.3,322.0 L474.5,182.4" marker-end="url(#dg-aws-centralized-a)"/>
+<rect class="dg-n dg-ext" x="30" y="70" width="140" height="44" rx="7"/>
+<text class="dg-t" x="100.0" y="96.0">Internet</text>
+<rect class="dg-n dg-ext" x="250" y="92" width="110" height="44" rx="7"/>
+<text class="dg-t" x="305.0" y="108.0">GWLB</text><text class="dg-s" x="305.0" y="124.0">+ endpoints per AZ</text>
+<rect class="dg-n dg-pan" x="400" y="70" width="115" height="40" rx="7"/>
+<text class="dg-t" x="457.5" y="84.0">VM-Series</text><text class="dg-s" x="457.5" y="100.0">AZ a</text>
+<rect class="dg-n dg-pan" x="400" y="140" width="115" height="40" rx="7"/>
+<text class="dg-t" x="457.5" y="154.0">VM-Series</text><text class="dg-s" x="457.5" y="170.0">AZ b</text>
+<rect class="dg-n dg-pan" x="575" y="64" width="165" height="48" rx="7"/>
+<text class="dg-t" x="657.5" y="82.0">Strata Cloud Manager</text><text class="dg-s" x="657.5" y="98.0">config and monitoring</text>
+<rect class="dg-n dg-pan" x="575" y="140" width="165" height="44" rx="7"/>
+<text class="dg-t" x="657.5" y="166.0">Strata Logging Service</text>
+<rect class="dg-n dg-ext" x="262" y="222" width="190" height="48" rx="7"/>
+<text class="dg-t" x="357.0" y="240.0">Transit gateway</text><text class="dg-s" x="357.0" y="256.0">route tables: spokes, security</text>
+<rect class="dg-n dg-ext" x="20" y="222" width="200" height="48" rx="7"/>
+<text class="dg-t" x="120.0" y="240.0">Prisma Access / data center</text><text class="dg-s" x="120.0" y="256.0">VPN or Direct Connect</text>
+<rect class="dg-n dg-ext" x="40" y="322" width="170" height="52" rx="7"/>
+<text class="dg-t" x="125.0" y="342.0">App VPC 1</text><text class="dg-s" x="125.0" y="358.0">workloads across AZs</text>
+<rect class="dg-n dg-ext" x="250" y="322" width="170" height="52" rx="7"/>
+<text class="dg-t" x="335.0" y="352.0">App VPC 2</text>
+<rect class="dg-n dg-pan" x="480" y="322" width="240" height="52" rx="7"/>
+<text class="dg-t" x="600.0" y="342.0">Panorama + Log Collectors</text><text class="dg-s" x="600.0" y="358.0">alternative to SCM and SLS</text>
+<rect class="dg-elb" x="290.4" y="171.5" width="80.8" height="16" rx="3"/><text class="dg-el" x="330.8" y="183.5">default route</text>
+<rect class="dg-elb" x="201.7" y="14.0" width="153.6" height="16" rx="3"/><text class="dg-el" x="278.5" y="26.0">outbound (NAT on firewall)</text>
+<rect class="dg-elb" x="528.3" y="152.9" width="30.4" height="16" rx="3"/><text class="dg-el" x="543.5" y="164.9">logs</text>
+<rect class="dg-elb" x="492.6" y="244.2" width="69.6" height="16" rx="3"/><text class="dg-el" x="527.4" y="256.2">or Panorama</text>
+</svg>
+<figcaption><strong>VM-Series in AWS: centralized design.</strong> Spoke VPCs and the enterprise attach to a transit gateway. The spokes route table sends everything to the security VPC, where a Gateway Load Balancer spreads flows across VM-Series firewalls in two availability zones. Inbound, outbound and VPC-to-VPC traffic all pass a firewall. The isolated design drops the transit gateway and puts GWLB endpoints in each application VPC instead (no VPC-to-VPC path).<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-tunnel" d="M1,4 L25,4"/></svg>Tunnel / encrypted link</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-log" d="M1,4 L25,4"/></svg>Logs and telemetry</span></span></figcaption></figure>
+<figure class="diagram" id="dg-cloud-hub-dedicated">
+<svg viewBox="0 0 760 350" role="img" aria-labelledby="dg-cloud-hub-dedicated-t dg-cloud-hub-dedicated-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-cloud-hub-dedicated-t">VM-Series in Azure, Google Cloud and OCI: hub-and-spoke, dedicated-inbound option</title>
+<desc id="dg-cloud-hub-dedicated-d">The hub (Azure transit VNet, Google Cloud security project, or OCI security VCN) holds all firewalls and no applications. One firewall set behind a public load balancer takes inbound traffic; a second set behind an internal load balancer takes outbound and east-west traffic. Spokes connect by VNet peering (Azure), VPC peering or Shared VPC (Google Cloud) or a DRG (OCI). The common-firewall option merges both sets into one, which the guides suggest only for proofs of concept and small deployments.</desc>
+<defs><marker id="dg-cloud-hub-dedicated-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-zone" x="200" y="20" width="360" height="250" rx="10"/><text class="dg-zl" x="210" y="36">Hub: transit VNet / security project / security VCN</text>
+<rect class="dg-zone" x="590" y="20" width="160" height="250" rx="10"/><text class="dg-zl" x="600" y="36">Spokes</text>
+<path class="dg-e dg-flow" d="M160.0,78.5 L212.0,75.9" marker-end="url(#dg-cloud-hub-dedicated-a)"/>
+<path class="dg-e dg-flow" d="M367.0,72.0 L397.0,72.0" marker-end="url(#dg-cloud-hub-dedicated-a)"/>
+<path class="dg-e dg-flow" d="M540.0,70.6 L602.0,69.4" marker-end="url(#dg-cloud-hub-dedicated-a)"/>
+<path class="dg-e dg-flow" d="M603.1,160.3 L556.9,171.6" marker-end="url(#dg-cloud-hub-dedicated-a)" marker-start="url(#dg-cloud-hub-dedicated-a)"/>
+<path class="dg-e dg-flow" d="M603.0,210.5 L557.0,203.9" marker-end="url(#dg-cloud-hub-dedicated-a)" marker-start="url(#dg-cloud-hub-dedicated-a)"/>
+<path class="dg-e dg-flow" d="M390.0,192.0 L373.0,192.0" marker-end="url(#dg-cloud-hub-dedicated-a)" marker-start="url(#dg-cloud-hub-dedicated-a)"/>
+<path class="dg-e dg-flow" d="M250.0,170.0 L132.6,105.4" marker-end="url(#dg-cloud-hub-dedicated-a)"/>
+<path class="dg-e dg-mgmt" d="M363.8,292.0 L308.0,216.4" marker-end="url(#dg-cloud-hub-dedicated-a)"/>
+<rect class="dg-n dg-ext" x="20" y="60" width="140" height="44" rx="7"/>
+<text class="dg-t" x="90.0" y="86.0">Internet</text>
+<rect class="dg-n dg-ext" x="215" y="50" width="152" height="44" rx="7"/>
+<text class="dg-t" x="291.0" y="76.0">Public load balancer</text>
+<rect class="dg-n dg-pan" x="400" y="50" width="140" height="44" rx="7"/>
+<text class="dg-t" x="470.0" y="66.0">Inbound VM-Series</text><text class="dg-s" x="470.0" y="82.0">firewall set 1</text>
+<rect class="dg-n dg-ext" x="392" y="170" width="162" height="44" rx="7"/>
+<text class="dg-t" x="473.0" y="196.0">Internal load balancer</text>
+<rect class="dg-n dg-pan" x="210" y="170" width="160" height="44" rx="7"/>
+<text class="dg-t" x="290.0" y="186.0">Outbound + east-west</text><text class="dg-s" x="290.0" y="202.0">firewall set 2</text>
+<rect class="dg-n dg-ext" x="605" y="46" width="130" height="44" rx="7"/>
+<text class="dg-t" x="670.0" y="62.0">Spoke 1</text><text class="dg-s" x="670.0" y="78.0">application</text>
+<rect class="dg-n dg-ext" x="605" y="122" width="130" height="44" rx="7"/>
+<text class="dg-t" x="670.0" y="138.0">Spoke 2</text><text class="dg-s" x="670.0" y="154.0">application</text>
+<rect class="dg-n dg-ext" x="605" y="198" width="130" height="44" rx="7"/>
+<text class="dg-t" x="670.0" y="214.0">Spoke 3</text><text class="dg-s" x="670.0" y="230.0">application</text>
+<rect class="dg-n dg-pan" x="220" y="292" width="320" height="44" rx="7"/>
+<text class="dg-t" x="380.0" y="308.0">SCM or Panorama</text><text class="dg-s" x="380.0" y="324.0">config, plus logs to SLS</text>
+<rect class="dg-elb" x="162.4" y="69.2" width="47.2" height="16" rx="3"/><text class="dg-el" x="186.0" y="81.2">inbound</text>
+<rect class="dg-elb" x="164.9" y="129.7" width="52.8" height="16" rx="3"/><text class="dg-el" x="191.3" y="141.7">outbound</text>
+</svg>
+<figcaption><strong>VM-Series in Azure, Google Cloud and OCI: hub-and-spoke, dedicated-inbound option.</strong> The hub (Azure transit VNet, Google Cloud security project, or OCI security VCN) holds all firewalls and no applications. One firewall set behind a public load balancer takes inbound traffic; a second set behind an internal load balancer takes outbound and east-west traffic. Spokes connect by VNet peering (Azure), VPC peering or Shared VPC (Google Cloud) or a DRG (OCI). The common-firewall option merges both sets into one, which the guides suggest only for proofs of concept and small deployments.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span></span></figcaption></figure>
 <ul>
   <li><strong>Size by vCPU.</strong> Performance scales with the vCPUs and memory you give the VM. Use the VM-Series performance and capacity data for the target cloud or hypervisor, with the security services you plan to enable.</li>
   <li><strong>Public cloud patterns:</strong> a centralized inspection hub (transit VPC/VNet behind a cloud load balancer), distributed firewalls per VPC, or autoscaling groups. The cloud's networking constructs drive the design more than the firewall does.</li>
   <li><strong>Private cloud:</strong> place VM-Series firewalls for east-west segmentation between application tiers (for example, VMware NSX service insertion).</li>
   <li>Decide early who manages it (Panorama or Strata Cloud Manager) and where logs go, because a deployment profile can include a Panorama.</li>
   <li>Would the customer rather not manage instances at all? Compare <a href="cloud-ngfw.html">Cloud NGFW</a>, which is a managed service.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li><strong>AWS:</strong> choose <em>centralized</em> (transit gateway hub; inbound, outbound and VPC-to-VPC inspection) for many VPCs, or <em>isolated</em> (GWLB endpoints per VPC; inbound and outbound only) for self-contained apps. Traffic between resources in the same VPC can't be sent to a firewall, so put tiers that need inspection in separate VPCs.</li>
+  <li>The transit gateway uses two route tables: <em>spokes</em> (default route to the security VPC only) and <em>security</em> (routes to everything). Mind the limit of 100 BGP prefixes per VPN attachment.</li>
+  <li><strong>Azure, Google Cloud, OCI:</strong> hub-and-spoke with a <em>dedicated-inbound</em> firewall set (recommended for production) or one <em>common</em> set (proof of concept or small scale). Google Cloud allows at most 25 peering connections per VPC network, so add private VPCs in the security project to grow.</li>
+  <li>Bootstrap new instances so they license themselves and join SCM (folder) or Panorama (device group) automatically. With SCM, the management interface needs secure internet reachability; with Panorama, use a dedicated management VPC or VNet.</li>
+  <li><strong>Private cloud:</strong> the vSphere, NSX and Cisco ACI guides cover inserting VM-Series for east-west segmentation in virtualized data centers.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Software NGFW credits: a prepaid pool of credits spent on vCPUs and security services through deployment profiles. Fixed-model licenses and cloud marketplace pay-as-you-go are also available.</p>
 <div class="table-wrap"><table><thead><tr><th>Option</th><th>How it works</th><th>Changes</th></tr></thead><tbody>
@@ -71,9 +163,24 @@ choose how many desks (vCPUs) to staff.</p></div></section>
   <li>The same credit pool can fund CDSS subscriptions, Device Security, Strata Cloud Manager for VM-Series, and other software firewalls such as CN-Series and Prisma AIRS.</li>
   <li>A deployment profile can include a Panorama for management or as a dedicated Log Collector.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/intelligent-architectures-aws-reference-architecture" target="_blank" rel="noopener"><span>Securing Applications in AWS</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-in-aws-centralized-scm-deployment-guide" target="_blank" rel="noopener"><span>Securing Applications in AWS—Centralized Design with Strata Cloud Manager</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-in-aws-isolated-scm-deployment-guide" target="_blank" rel="noopener"><span>Securing Applications in AWS—Isolated Design with Strata Cloud Manager</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/aws-transit-gateway-deployment-guide" target="_blank" rel="noopener"><span>Securing Applications in AWS—Centralized Design with Panorama</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/azure-architecture-guide" target="_blank" rel="noopener"><span>Securing Applications in Azure</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/azure-strata-cm-deployment-guide" target="_blank" rel="noopener"><span>Securing Applications in Azure with VM-Series Firewalls and Strata Cloud Manager</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-azure-vwan" target="_blank" rel="noopener"><span>Integrating Azure Virtual WAN with VM-Series Firewalls</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/gcp-architecture-guide" target="_blank" rel="noopener"><span>Securing Applications in Google Cloud</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/gcp-strata-cm-deployment-guide" target="_blank" rel="noopener"><span>Securing Applications in Google Cloud with VM-Series Firewalls and Strata Cloud Manager</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-oci-design" target="_blank" rel="noopener"><span>Securing Applications in OCI</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/oci-strata-cm-deployment" target="_blank" rel="noopener"><span>Securing Applications in OCI with VM-Series Firewalls and Strata Cloud Manager</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-deployed-in-a-vmware-nsx-t-data-center-design-guide" target="_blank" rel="noopener"><span>Securing Applications in VMware NSX</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-vmware-vsphere-virtualized-data-center-design-guide" target="_blank" rel="noopener"><span>Securing Applications in a VMware vSphere Virtualized Data Center</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/public-cloud-security-overview" target="_blank" rel="noopener"><span>Network Security for the Public Cloud</span><span class="gt">Overview</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="cn-series.html">CN-Series</a><a class="chip" href="cloud-ngfw.html">Cloud NGFW for AWS and Azure</a><a class="chip" href="ngfw-hardware.html">Hardware NGFWs (PA-Series)</a><a class="chip" href="prisma-airs.html">Prisma AIRS</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-azure-vwan" target="_blank" rel="noopener"><span class="title">Integrating Azure Virtual WAN with VM-Series Firewalls: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/public-cloud-security-overview" target="_blank" rel="noopener"><span class="title">Network Security for the Public Cloud: Overview</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/vm-series/activation-and-onboarding/software-ngfw/register-the-vm-series-firewall-software-ngfw-credits" target="_blank" rel="noopener"><span class="title">Register the VM-Series Firewall (Software NGFW Credits)</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-vmware-vsphere-virtualized-data-center-design-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in a VMware vSphere Virtualized Data Center: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/intelligent-architectures-aws-reference-architecture" target="_blank" rel="noopener"><span class="title">Securing Applications in AWS: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/aws-transit-gateway-deployment-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in AWS—Centralized Design with Panorama: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-in-aws-centralized-scm-deployment-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in AWS—Centralized Design with Strata Cloud Manager: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-in-aws-isolated-scm-deployment-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in AWS—Isolated Design with Strata Cloud Manager: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/azure-strata-cm-deployment-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in Azure with VM-Series Firewalls and Strata Cloud Manager: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/azure-architecture-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in Azure: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/gcp-strata-cm-deployment-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in Google Cloud with VM-Series Firewalls and Strata Cloud Manager: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/gcp-architecture-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in Google Cloud: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/oci-strata-cm-deployment" target="_blank" rel="noopener"><span class="title">Securing Applications in OCI with VM-Series Firewalls and Strata Cloud Manager: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-oci-design" target="_blank" rel="noopener"><span class="title">Securing Applications in OCI: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-deployed-in-a-vmware-nsx-t-data-center-design-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in VMware NSX: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/common-services/subscription-and-tenant-management/software-ngfw-credits-activation" target="_blank" rel="noopener"><span class="title">Software NGFW Credits Activation</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><span class="item"><span class="title">VM-Series Deployment Guide: Flexible vCPUs and Fixed Model Deployment</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
 </ul></section>
@@ -83,6 +190,7 @@ choose how many desks (vCPUs) to staff.</p></div></section>
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -90,7 +198,8 @@ choose how many desks (vCPUs) to staff.</p></div></section>
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -50,10 +51,43 @@ AI-Powered ADEM adds predictive analytics, incidents and Access Analyzer.</p>
 each leg of the trip. When a customer complains that their delivery is late, you can see instantly that it got stuck at their front
 door (Wi-Fi), not at your warehouse.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-adem">
+<svg viewBox="0 0 760 270" role="img" aria-labelledby="dg-adem-t dg-adem-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-adem-t">ADEM: measuring every segment</title>
+<desc id="dg-adem-d">The ADEM agent on the endpoint (or a Prisma SD-WAN ION at a branch) runs synthetic tests to each application and measures every hop: device, Wi-Fi or LAN, ISP, Prisma Access and the app. Strata Cloud Manager turns the results into experience scores and AI-assisted root cause.</desc>
+<defs><marker id="dg-adem-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<path class="dg-e dg-flow" d="M140.0,84.0 L162.0,84.0" marker-end="url(#dg-adem-a)"/>
+<path class="dg-e dg-flow" d="M275.0,84.0 L297.0,84.0" marker-end="url(#dg-adem-a)"/>
+<path class="dg-e dg-flow" d="M400.0,84.0 L422.0,84.0" marker-end="url(#dg-adem-a)"/>
+<path class="dg-e dg-flow" d="M565.0,84.0 L587.0,84.0" marker-end="url(#dg-adem-a)"/>
+<path class="dg-e dg-tunnel" d="M283.0,190.0 L444.3,109.3" marker-end="url(#dg-adem-a)"/>
+<path class="dg-e dg-log" d="M140.0,101.5 L440.0,189.2" marker-end="url(#dg-adem-a)"/>
+<path class="dg-e dg-log" d="M305.0,214.0 L422.0,214.0" marker-end="url(#dg-adem-a)"/>
+<rect class="dg-n dg-pan" x="20" y="60" width="120" height="48" rx="7"/>
+<text class="dg-t" x="80.0" y="78.0">Endpoint</text><text class="dg-s" x="80.0" y="94.0">ADEM agent</text>
+<rect class="dg-n dg-ext" x="165" y="60" width="110" height="48" rx="7"/>
+<text class="dg-t" x="220.0" y="88.0">Wi-Fi / LAN</text>
+<rect class="dg-n dg-ext" x="300" y="60" width="100" height="48" rx="7"/>
+<text class="dg-t" x="350.0" y="88.0">ISP</text>
+<rect class="dg-n dg-pan" x="425" y="60" width="140" height="48" rx="7"/>
+<text class="dg-t" x="495.0" y="88.0">Prisma Access</text>
+<rect class="dg-n dg-ext" x="590" y="60" width="150" height="48" rx="7"/>
+<text class="dg-t" x="665.0" y="88.0">SaaS / private app</text>
+<rect class="dg-n dg-pan" x="165" y="190" width="140" height="48" rx="7"/>
+<text class="dg-t" x="235.0" y="208.0">Branch ION</text><text class="dg-s" x="235.0" y="224.0">remote-site tests</text>
+<rect class="dg-n dg-pan" x="425" y="190" width="200" height="48" rx="7"/>
+<text class="dg-t" x="525.0" y="208.0">Strata Cloud Manager</text><text class="dg-s" x="525.0" y="224.0">scores + root cause</text>
+<rect class="dg-elb" x="252.4" y="137.3" width="75.2" height="16" rx="3"/><text class="dg-el" x="290.0" y="149.3">test results</text>
+</svg>
+<figcaption><strong>ADEM: measuring every segment.</strong> The ADEM agent on the endpoint (or a Prisma SD-WAN ION at a branch) runs synthetic tests to each application and measures every hop: device, Wi-Fi or LAN, ISP, Prisma Access and the app. Strata Cloud Manager turns the results into experience scores and AI-assisted root cause.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-tunnel" d="M1,4 L25,4"/></svg>Tunnel / encrypted link</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-log" d="M1,4 L25,4"/></svg>Logs and telemetry</span></span></figcaption></figure>
 <ul>
   <li>Keep to about 10 synthetic application tests per mobile user or remote site for best performance.</li>
   <li>ADEM for remote networks needs Prisma SD-WAN devices and aggregate bandwidth enabled on Prisma Access.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>The AI-powered ADEM solution guide covers enabling tests for mobile users and remote sites and using the AI root-cause views.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Included with Strata Cloud Manager Pro (for Prisma Access bought from October 2024). Older Prisma Access customers buy AI-Powered ADEM or ADEM Observability add-ons.</p>
 <ul>
@@ -62,9 +96,11 @@ door (Wi-Fi), not at your warehouse.</p></div></section>
   <li><strong>ADEM Observability</strong> (legacy add-on): separate Mobile User and Remote Site licenses.</li>
   <li>The standalone AI-Powered ADEM SKU reached end-of-sale on May 8, 2025, with migration to SCM licensing.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/ai-powered-adem" target="_blank" rel="noopener"><span>AI-Powered Autonomous Digital Experience Management</span><span class="gt">Solution guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a><a class="chip" href="prisma-access.html">Prisma Access</a><a class="chip" href="prisma-sd-wan.html">Prisma SD-WAN</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/autonomous-dem/administration/autonomous-dem/adem-licensing" target="_blank" rel="noopener"><span class="title">ADEM Licensing</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/ai-powered-adem" target="_blank" rel="noopener"><span class="title">AI-Powered Autonomous Digital Experience Management: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/activation-and-onboarding/strata-cloud-manager-licenses-and-support" target="_blank" rel="noopener"><span class="title">Strata Cloud Manager Licenses</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="globalprotect.html"><span class="dir">← Previous</span>GlobalProtect</a></nav>
@@ -73,6 +109,7 @@ door (Wi-Fi), not at your warehouse.</p></div></section>
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -80,7 +117,8 @@ door (Wi-Fi), not at your warehouse.</p></div></section>
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

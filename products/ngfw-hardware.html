@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -56,6 +57,40 @@ only checks the address on the envelope. A next-generation firewall opens the pa
 belongs to, and checks it against a watch list. It does all of that in one pass through the X-ray machine, not five separate inspections.</p>
 <p class="map">Checkpoint = firewall · inspection lanes = throughput · watch-list subscriptions = CDSS · head office = Panorama / Strata Cloud Manager.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-ngfw-cluster">
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="dg-ngfw-cluster-t dg-ngfw-cluster-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-ngfw-cluster-t">PA-Series NGFW clustering</title>
+<desc id="dg-ngfw-cluster-d">Two fifth-generation chassis (PA-7500, and PA-5500 in the newest guide) act as one virtual firewall: active/active in the data plane, active/passive in the control plane. A single inter-firewall link over the HSCI ports (400 Gbps recommended) replaces the legacy HA1, HA2 and HA3 links, and the management interfaces act as a backup heartbeat for split-brain detection. Neighbors attach with multi-chassis link aggregation (MC-LAG). Panorama, with the cluster plugin 2.0 or later, configures the cluster.</desc>
+<defs><marker id="dg-ngfw-cluster-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<path class="dg-e dg-flow" d="M280.0,62.0 L280.0,137.0" marker-end="url(#dg-ngfw-cluster-a)" marker-start="url(#dg-ngfw-cluster-a)"/>
+<path class="dg-e dg-flow" d="M319.3,60.9 L464.9,138.6" marker-end="url(#dg-ngfw-cluster-a)" marker-start="url(#dg-ngfw-cluster-a)"/>
+<path class="dg-e dg-flow" d="M480.7,60.9 L335.1,138.6" marker-end="url(#dg-ngfw-cluster-a)" marker-start="url(#dg-ngfw-cluster-a)"/>
+<path class="dg-e dg-flow" d="M520.0,62.0 L520.0,137.0" marker-end="url(#dg-ngfw-cluster-a)" marker-start="url(#dg-ngfw-cluster-a)"/>
+<path class="dg-e dg-tunnel" d="M362.0,168.0 L437.0,168.0" marker-end="url(#dg-ngfw-cluster-a)" marker-start="url(#dg-ngfw-cluster-a)"/>
+<path class="dg-e dg-flow" d="M280.0,198.0 L280.0,267.0" marker-end="url(#dg-ngfw-cluster-a)" marker-start="url(#dg-ngfw-cluster-a)"/>
+<path class="dg-e dg-flow" d="M336.9,196.9 L478.0,268.6" marker-end="url(#dg-ngfw-cluster-a)" marker-start="url(#dg-ngfw-cluster-a)"/>
+<path class="dg-e dg-flow" d="M463.1,196.9 L322.0,268.6" marker-end="url(#dg-ngfw-cluster-a)" marker-start="url(#dg-ngfw-cluster-a)"/>
+<path class="dg-e dg-flow" d="M520.0,198.0 L520.0,267.0" marker-end="url(#dg-ngfw-cluster-a)" marker-start="url(#dg-ngfw-cluster-a)"/>
+<path class="dg-e dg-mgmt" d="M160.0,168.0 L197.0,168.0" marker-end="url(#dg-ngfw-cluster-a)"/>
+<rect class="dg-n dg-ext" x="200" y="20" width="160" height="40" rx="7"/>
+<text class="dg-t" x="280.0" y="44.0">Core switch / router A</text>
+<rect class="dg-n dg-ext" x="440" y="20" width="160" height="40" rx="7"/>
+<text class="dg-t" x="520.0" y="44.0">Core switch / router B</text>
+<rect class="dg-n dg-pan" x="200" y="140" width="160" height="56" rx="7"/>
+<text class="dg-t" x="280.0" y="162.0">Firewall A</text><text class="dg-s" x="280.0" y="178.0">cluster leader</text>
+<rect class="dg-n dg-pan" x="440" y="140" width="160" height="56" rx="7"/>
+<text class="dg-t" x="520.0" y="162.0">Firewall B</text><text class="dg-s" x="520.0" y="178.0">cluster follower</text>
+<rect class="dg-n dg-ext" x="200" y="270" width="160" height="40" rx="7"/>
+<text class="dg-t" x="280.0" y="294.0">Distribution A</text>
+<rect class="dg-n dg-ext" x="440" y="270" width="160" height="40" rx="7"/>
+<text class="dg-t" x="520.0" y="294.0">Distribution B</text>
+<rect class="dg-n dg-pan" x="20" y="148" width="140" height="40" rx="7"/>
+<text class="dg-t" x="90.0" y="162.0">Panorama</text><text class="dg-s" x="90.0" y="178.0">cluster plugin</text>
+<rect class="dg-elb" x="259.2" y="91.5" width="41.6" height="16" rx="3"/><text class="dg-el" x="280.0" y="103.5">MC-LAG</text>
+<rect class="dg-elb" x="367.5" y="160.0" width="64.0" height="16" rx="3"/><text class="dg-el" x="399.5" y="172.0">IFL (HSCI)</text>
+<rect class="dg-elb" x="259.2" y="224.5" width="41.6" height="16" rx="3"/><text class="dg-el" x="280.0" y="236.5">MC-LAG</text>
+</svg>
+<figcaption><strong>PA-Series NGFW clustering.</strong> Two fifth-generation chassis (PA-7500, and PA-5500 in the newest guide) act as one virtual firewall: active/active in the data plane, active/passive in the control plane. A single inter-firewall link over the HSCI ports (400 Gbps recommended) replaces the legacy HA1, HA2 and HA3 links, and the management interfaces act as a backup heartbeat for split-brain detection. Neighbors attach with multi-chassis link aggregation (MC-LAG). Panorama, with the cluster plugin 2.0 or later, configures the cluster.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-tunnel" d="M1,4 L25,4"/></svg>Tunnel / encrypted link</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span></span></figcaption></figure>
 <div class="table-wrap"><table><thead><tr><th>Series</th><th>Models</th><th>Firewall (appmix)</th><th>Threat Prevention</th><th>IPsec VPN</th><th>Max sessions</th><th>Typical fit</th></tr></thead><tbody>
 <tr><td>PA-400R</td><td>410R, 450R, 455R (some with 5G)</td><td>1.4–3.2 Gbps</td><td>0.65–1.8 Gbps</td><td>0.65–1.3 Gbps</td><td>64K–200K</td><td>Ruggedized: utilities, OT, harsh sites</td></tr>
 <tr><td>PA-1400</td><td>1410, 1420</td><td>8.5–9.5 Gbps</td><td>4.5–6.2 Gbps</td><td>4.1–5.6 Gbps</td><td>945K–1.4M</td><td>Branch and mid-size campus</td></tr>
@@ -70,7 +105,14 @@ belongs to, and checks it against a watch list. It does all of that in one pass 
   <li><strong>High availability:</strong> active/passive is the default design; active/active suits asymmetric routing. <strong>NGFW clustering</strong> (PA-7500 from PAN-OS 11.1.3, and PA-5540 to PA-5580 from PAN-OS 12.1.2) joins two firewalls over one High Speed Chassis Interconnect link with sub-second failover. The pair's capacity is one node, not two.</li>
   <li>Need more <strong>virtual systems</strong> (VSYS) than the base quantity? That's a separately purchased license.</li>
   <li>Plan logging and management at the same time: <a href="panorama.html">Panorama</a> or <a href="strata-cloud-manager.html">Strata Cloud Manager</a>, plus log storage (<a href="strata-logging-service.html">Strata Logging Service</a> or Panorama Log Collectors).</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li><strong>Clustering vs. legacy HA:</strong> on fifth-generation hardware (PA-7500, and now PA-5500), NGFW clustering merges active/active and active/passive into one design. Earlier hardware keeps the classic active/passive or active/active HA pairs.</li>
+  <li>Clustering needs PAN-OS and Panorama 11.1.9 or later (the guides' recommended release) and Panorama's cluster plugin 2.0 or later. Panorama needs separate templates, template stacks and device groups for cluster members, because interface names gain the chassis node ID.</li>
+  <li>Use MC-LAG to neighboring switches or routers so no single link or chassis is a failure point. PAN-OS allows up to 16 members in one MC-LAG and 32 MC-LAG AE interfaces per system.</li>
+  <li><strong>Branch:</strong> the branch guides pair an on-premises NGFW with Strata Cloud Manager and SD-WAN for small sites. The on-premises web-proxy, private 5G and quantum-safe designs also run on PA-Series; see the <a href="../reference-architectures.html">reference architectures page</a>.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Buy the appliance, then add a support contract and per-firewall security subscriptions (sold individually or bundled).</p>
 <ul>
@@ -81,13 +123,23 @@ belongs to, and checks it against a watch list. It does all of that in one pass 
   <li>Management is licensed separately: a Panorama device-management license or Strata Cloud Manager (Essentials is free; Pro is paid).</li>
   <li>Large enterprises can add some services through an <strong>Enterprise License Agreement (ELA)</strong>, which assigns subscriptions in bulk.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/ngfw-clustering-design-guide" target="_blank" rel="noopener"><span>Scalable and Resilient Network Security Using PA-Series NGFW Clustering</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/ngfw-clustering-deployment-guide" target="_blank" rel="noopener"><span>Scalable and Resilient Network Security Using PA-Series NGFW Clustering</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-branch-ons-security-design-guide" target="_blank" rel="noopener"><span>Securing the Branch with On-Premises Network Security</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/branch-network-security-overview-guide" target="_blank" rel="noopener"><span>On-Premises Network Security for the Branch</span><span class="gt">Overview</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/cisco-aci-reference-architecture-guide" target="_blank" rel="noopener"><span>Securing Applications in a Cisco ACI Data Center</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-vmware-vsphere-virtualized-data-center-design-guide" target="_blank" rel="noopener"><span>Securing Applications in a VMware vSphere Virtualized Data Center</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-internet-access-with-on-prem-pan-os-web-proxy" target="_blank" rel="noopener"><span>Securing Internet Access with On-Premises PAN-OS Web Proxy</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-on-premises-private-5g-design" target="_blank" rel="noopener"><span>Securing On-Premises Private 5G Networks</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/using-quantum-safe-security-ent-data-design-guide" target="_blank" rel="noopener"><span>Using Quantum-Safe Security to Protect Your Enterprise Data</span><span class="gt">Design guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="advanced-threat-prevention.html">Advanced Threat Prevention</a><a class="chip" href="panorama.html">Panorama</a><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a><a class="chip" href="vm-series.html">VM-Series</a><a class="chip" href="globalprotect.html">GlobalProtect</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/ngfw/getting-started/ngfw-compatible-subscriptions/activate-subscription-licenses" target="_blank" rel="noopener"><span class="title">Activate Subscription Licenses</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/common-services/subscription-and-tenant-management/enterprise-license-agreement-add-on-activation" target="_blank" rel="noopener"><span class="title">Enterprise License Agreement Add-on Activation</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/ngfw/administration/ngfw-clustering" target="_blank" rel="noopener"><span class="title">NGFW Clustering</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/branch-network-security-overview-guide" target="_blank" rel="noopener"><span class="title">On-Premises Network Security for the Branch: Overview</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><span class="item"><span class="title">PA-400R, PA-1400, PA-3400, PA-5400 and PA-5500 Series datasheets</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
   <li><span class="item"><span class="title">Precision AI Pro Bundle datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/ngfw-clustering-deployment-guide" target="_blank" rel="noopener"><span class="title">Scalable and Resilient Network Security Using PA-Series NGFW Clustering: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/ngfw-clustering-design-guide" target="_blank" rel="noopener"><span class="title">Scalable and Resilient Network Security Using PA-Series NGFW Clustering: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/cisco-aci-reference-architecture-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in a Cisco ACI Data Center: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-vmware-vsphere-virtualized-data-center-design-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in a VMware vSphere Virtualized Data Center: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-internet-access-with-on-prem-pan-os-web-proxy" target="_blank" rel="noopener"><span class="title">Securing Internet Access with On-Premises PAN-OS Web Proxy: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-on-premises-private-5g-design" target="_blank" rel="noopener"><span class="title">Securing On-Premises Private 5G Networks: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-branch-ons-security-design-guide" target="_blank" rel="noopener"><span class="title">Securing the Branch with On-Premises Network Security: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/using-quantum-safe-security-ent-data-design-guide" target="_blank" rel="noopener"><span class="title">Using Quantum-Safe Security to Protect Your Enterprise Data: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="next" href="vm-series.html"><span class="dir">Next →</span>VM-Series</a></nav>
       </div>
@@ -95,6 +147,7 @@ belongs to, and checks it against a watch list. It does all of that in one pass 
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -102,7 +155,8 @@ belongs to, and checks it against a watch list. It does all of that in one pass 
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

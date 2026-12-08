@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -52,7 +53,11 @@ before your user arrives.</p></div></section>
 <ul>
   <li>URL categories drive decryption policy (for example, don't decrypt health or finance categories), so design both together.</li>
   <li>Available on NGFWs (hardware and virtual), Prisma Access, and Cloud NGFW for AWS and Azure.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>The Secure Internet Policy Design and SSL forward-proxy decryption guides give a layered internet policy that combines URL categories, decryption and threat profiles.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Per-firewall subscription for NGFWs and Cloud NGFW for Azure; included in every Prisma Access and Cloud NGFW for AWS license.</p>
 <ul>
@@ -60,9 +65,12 @@ before your user arrives.</p></div></section>
   <li>All Prisma Access licenses and Cloud NGFW for AWS include Advanced URL Filtering capabilities.</li>
   <li>Commit after activation to start enforcement. It's also part of the Precision AI Pro Bundle.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/secure-internet-policy-design" target="_blank" rel="noopener"><span>Secure Internet Policy Design</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/enhanced-internet-security-ssl-forward-proxy-decryption" target="_blank" rel="noopener"><span>Enhancing Internet Security with SSL Forward-Proxy Decryption</span><span class="gt">Solution guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="advanced-dns-security.html">Advanced DNS Security</a><a class="chip" href="advanced-threat-prevention.html">Advanced Threat Prevention</a><a class="chip" href="prisma-access.html">Prisma Access</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/advanced-url-filtering/administration/configuring-url-filtering/activate-url-filtering-license" target="_blank" rel="noopener"><span class="title">Activate Advanced URL Filtering License</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/enhanced-internet-security-ssl-forward-proxy-decryption" target="_blank" rel="noopener"><span class="title">Enhancing Internet Security with SSL Forward-Proxy Decryption: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/secure-internet-policy-design" target="_blank" rel="noopener"><span class="title">Secure Internet Policy Design: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="advanced-wildfire.html"><span class="dir">← Previous</span>Advanced WildFire</a><a class="next" href="advanced-dns-security.html"><span class="dir">Next →</span>Advanced DNS Security</a></nav>
       </div>
@@ -70,6 +78,7 @@ before your user arrives.</p></div></section>
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -77,7 +86,8 @@ before your user arrives.</p></div></section>
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

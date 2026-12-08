@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -50,12 +51,59 @@ decisions per application and session, not per packet or subnet. A zone-based fi
 highway onto the clear back road the moment a jam starts, while bulk file transfers stay on the cheap road. Prisma Access is the
 security checkpoint the GPS routes everyone through.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-sdwan">
+<svg viewBox="0 0 760 340" role="img" aria-labelledby="dg-sdwan-t dg-sdwan-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-sdwan-t">Prisma SD-WAN with Prisma Access</title>
+<desc id="dg-sdwan-d">Branch ION devices build overlay VPNs across every WAN transport to data-center ION clusters (the hubs) and connect to Prisma Access remote networks automatically for internet and SaaS. A branch gateway site is a spoke that also acts as a regional hub for the branches near it. Strata Cloud Manager is the controller.</desc>
+<defs><marker id="dg-sdwan-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-zone" x="230" y="20" width="140" height="280" rx="10"/><text class="dg-zl" x="240" y="36">WAN transports</text>
+<path class="dg-e dg-flow" d="M192.0,66.7 L242.0,72.9" marker-end="url(#dg-sdwan-a)" marker-start="url(#dg-sdwan-a)"/>
+<path class="dg-e dg-flow" d="M139.5,83.2 L272.3,188.1" marker-end="url(#dg-sdwan-a)" marker-start="url(#dg-sdwan-a)"/>
+<path class="dg-e dg-flow" d="M173.6,129.3 L245.9,101.1" marker-end="url(#dg-sdwan-a)" marker-start="url(#dg-sdwan-a)"/>
+<path class="dg-e dg-flow" d="M191.9,180.1 L242.1,194.0" marker-end="url(#dg-sdwan-a)" marker-start="url(#dg-sdwan-a)"/>
+<path class="dg-e dg-flow" d="M191.9,241.0 L242.1,226.6" marker-end="url(#dg-sdwan-a)" marker-start="url(#dg-sdwan-a)"/>
+<path class="dg-e dg-tunnel" d="M357.0,73.3 L417.0,66.3" marker-end="url(#dg-sdwan-a)" marker-start="url(#dg-sdwan-a)"/>
+<path class="dg-e dg-tunnel" d="M328.2,188.8 L468.0,83.8" marker-end="url(#dg-sdwan-a)" marker-start="url(#dg-sdwan-a)"/>
+<path class="dg-e dg-tunnel" d="M357.0,203.3 L417.0,196.3" marker-end="url(#dg-sdwan-a)" marker-start="url(#dg-sdwan-a)"/>
+<path class="dg-e dg-flow" d="M590.0,56.0 L617.0,56.0" marker-end="url(#dg-sdwan-a)"/>
+<path class="dg-e dg-flow" d="M590.0,186.0 L617.0,186.0" marker-end="url(#dg-sdwan-a)"/>
+<path class="dg-e dg-mgmt" d="M420.0,294.4 L193.0,273.9" marker-end="url(#dg-sdwan-a)"/>
+<rect class="dg-n dg-pan" x="20" y="30" width="170" height="52" rx="7"/>
+<text class="dg-t" x="105.0" y="50.0">Branch ION</text><text class="dg-s" x="105.0" y="66.0">basic branch</text>
+<rect class="dg-n dg-pan" x="20" y="130" width="170" height="52" rx="7"/>
+<text class="dg-t" x="105.0" y="150.0">Branch ION</text><text class="dg-s" x="105.0" y="166.0">basic branch</text>
+<rect class="dg-n dg-pan" x="20" y="240" width="170" height="52" rx="7"/>
+<text class="dg-t" x="105.0" y="260.0">Branch gateway</text><text class="dg-s" x="105.0" y="276.0">regional hub</text>
+<rect class="dg-n dg-ext" x="245" y="60" width="110" height="40" rx="7"/>
+<text class="dg-t" x="300.0" y="84.0">MPLS</text>
+<rect class="dg-n dg-ext" x="245" y="190" width="110" height="40" rx="7"/>
+<text class="dg-t" x="300.0" y="214.0">Internet / LTE</text>
+<rect class="dg-n dg-pan" x="420" y="30" width="170" height="52" rx="7"/>
+<text class="dg-t" x="505.0" y="50.0">DC ION cluster</text><text class="dg-s" x="505.0" y="66.0">data-center hub</text>
+<rect class="dg-n dg-ext" x="620" y="30" width="120" height="52" rx="7"/>
+<text class="dg-t" x="680.0" y="50.0">Data-center</text><text class="dg-s" x="680.0" y="66.0">apps</text>
+<rect class="dg-n dg-pan" x="420" y="160" width="170" height="52" rx="7"/>
+<text class="dg-t" x="505.0" y="180.0">Prisma Access</text><text class="dg-s" x="505.0" y="196.0">remote network</text>
+<rect class="dg-n dg-ext" x="620" y="160" width="120" height="52" rx="7"/>
+<text class="dg-t" x="680.0" y="180.0">Internet</text><text class="dg-s" x="680.0" y="196.0">and SaaS</text>
+<rect class="dg-n dg-pan" x="420" y="280" width="170" height="44" rx="7"/>
+<text class="dg-t" x="505.0" y="296.0">Strata Cloud Manager</text><text class="dg-s" x="505.0" y="312.0">controller</text>
+<rect class="dg-elb" x="352.2" y="61.8" width="69.6" height="16" rx="3"/><text class="dg-el" x="387.0" y="73.8">overlay VPN</text>
+<rect class="dg-elb" x="349.4" y="191.8" width="75.2" height="16" rx="3"/><text class="dg-el" x="387.0" y="203.8">IPsec (auto)</text>
+</svg>
+<figcaption><strong>Prisma SD-WAN with Prisma Access.</strong> Branch ION devices build overlay VPNs across every WAN transport to data-center ION clusters (the hubs) and connect to Prisma Access remote networks automatically for internet and SaaS. A branch gateway site is a spoke that also acts as a regional hub for the branches near it. Strata Cloud Manager is the controller.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-tunnel" d="M1,4 L25,4"/></svg>Tunnel / encrypted link</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span></span></figcaption></figure>
 <ul>
   <li>Size each ION device by the branch's WAN bandwidth (ingress plus egress) and interface needs, using the ION specifications datasheet.</li>
   <li>Decide on HA per site, because it changes which license model is cheapest.</li>
   <li>Pick <strong>one</strong> branch license model for the whole tenant. Mixing models isn't allowed, so do it during initial sizing.</li>
   <li>Data center ION devices need DC-mode-capable models and a DC subscription.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>Site types: <em>basic branch</em>, <em>branch gateway</em> (a spoke that also acts as a regional hub), and the <em>data center</em> with an ION cluster sized for aggregate branch traffic.</li>
+  <li>Remote-network connections to Prisma Access are Layer 3 routed IPsec. With ECMP links on a remote-network SPN, no other remote networks share that SPN.</li>
+  <li>Separate solution guides extend Prisma SD-WAN into AWS and Azure for private app access.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> A subscription per ION device (data center or branch). Branch subscriptions can be per device, per site, or aggregate bandwidth; terms run 1–5 years.</p>
 <div class="table-wrap"><table><thead><tr><th>Branch model</th><th>How it counts</th><th>Tiers / rules</th><th>Best for</th></tr></thead><tbody>
@@ -67,8 +115,14 @@ security checkpoint the GPS routes everyone through.</p></div></section>
   <li>Every ION device needs a subscription (minimum 1 year, maximum 5 years).</li>
   <li>With per-device licensing, the WAN Clarity Reporting and Clarity Network DVR add-ons are enabled tenant-wide, so they must be bought for <em>every</em> branch device.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-enterprise-connectivity-prisma-sdwan-design" target="_blank" rel="noopener"><span>Secure and Resilient Enterprise Connectivity Using Prisma SD-WAN and Prisma Access</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-enterprise-connectivity-prisma-sdwan-deployment" target="_blank" rel="noopener"><span>Secure and Resilient Enterprise Connectivity Using Prisma SD-WAN and Prisma Access</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/extending-sdwan-into-aws-for-private-apps-solution-guide" target="_blank" rel="noopener"><span>Extending Prisma SD-WAN into AWS for Private Application Access</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/extending-sdwan-into-azure-for-private-apps-solution-guide" target="_blank" rel="noopener"><span>Extending Prisma SD-WAN into Azure for Private Application Access</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/branch-network-security-architecture-guide" target="_blank" rel="noopener"><span>On-Premises Network Security and SD-WAN for the Branch</span><span class="gt">Design guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="prisma-access.html">Prisma Access</a><a class="chip" href="adem.html">Autonomous DEM (ADEM)</a><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/extending-sdwan-into-aws-for-private-apps-solution-guide" target="_blank" rel="noopener"><span class="title">Extending Prisma SD-WAN into AWS for Private Application Access: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/extending-sdwan-into-azure-for-private-apps-solution-guide" target="_blank" rel="noopener"><span class="title">Extending Prisma SD-WAN into Azure for Private Application Access: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/branch-network-security-architecture-guide" target="_blank" rel="noopener"><span class="title">On-Premises Network Security and SD-WAN for the Branch: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-enterprise-connectivity-prisma-sdwan-deployment" target="_blank" rel="noopener"><span class="title">Secure and Resilient Enterprise Connectivity Using Prisma SD-WAN and Prisma Access: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-enterprise-connectivity-prisma-sdwan-design" target="_blank" rel="noopener"><span class="title">Secure and Resilient Enterprise Connectivity Using Prisma SD-WAN and Prisma Access: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/activation-and-onboarding/your-prisma-sd-wan-license" target="_blank" rel="noopener"><span class="title">Your Prisma SD-WAN License</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="prisma-access.html"><span class="dir">← Previous</span>Prisma Access</a><a class="next" href="prisma-browser.html"><span class="dir">Next →</span>Prisma Browser</a></nav>
@@ -77,6 +131,7 @@ security checkpoint the GPS routes everyone through.</p></div></section>
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -84,7 +139,8 @@ security checkpoint the GPS routes everyone through.</p></div></section>
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

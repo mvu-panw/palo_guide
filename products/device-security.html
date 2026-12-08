@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -51,11 +52,44 @@ policy recommendations back to the firewall so it can enforce least-privilege ac
 is a security camera, that one is an MRI scanner, and that one is a factory controller, then prints each a badge that only opens the doors it
 needs.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-device-security">
+<svg viewBox="0 0 760 310" role="img" aria-labelledby="dg-device-security-t dg-device-security-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-device-security-t">Device Security data flow</title>
+<desc id="dg-device-security-d">NGFWs, Prisma Access and Prisma SD-WAN IONs see device traffic and send logs to Strata Logging Service. Device Security profiles each device with machine learning, scores its risk, and returns Device-ID attributes and policy recommendations for the firewalls to enforce.</desc>
+<defs><marker id="dg-device-security-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<path class="dg-e dg-flow" d="M190.0,82.9 L256.3,64.8" marker-end="url(#dg-device-security-a)"/>
+<path class="dg-e dg-flow" d="M190.0,104.6 L247.0,103.6" marker-end="url(#dg-device-security-a)"/>
+<path class="dg-e dg-flow" d="M190.0,126.3 L247.1,139.9" marker-end="url(#dg-device-security-a)"/>
+<path class="dg-e dg-log" d="M430.0,60.6 L520.7,79.4" marker-end="url(#dg-device-security-a)"/>
+<path class="dg-e dg-log" d="M430.0,102.0 L517.0,102.0" marker-end="url(#dg-device-security-a)"/>
+<path class="dg-e dg-log" d="M430.0,143.4 L520.7,124.6" marker-end="url(#dg-device-security-a)"/>
+<path class="dg-e dg-log" d="M594.2,124.0 L414.8,234.4" marker-end="url(#dg-device-security-a)"/>
+<path class="dg-e dg-mgmt" d="M250.0,262.0 L215.0,262.0 L215.0,42.0 L247.0,42.0" marker-end="url(#dg-device-security-a)"/>
+<rect class="dg-n dg-ext" x="20" y="80" width="170" height="52" rx="7"/>
+<text class="dg-t" x="105.0" y="100.0">IoT, OT and medical</text><text class="dg-s" x="105.0" y="116.0">devices</text>
+<rect class="dg-n dg-pan" x="250" y="20" width="180" height="44" rx="7"/>
+<text class="dg-t" x="340.0" y="36.0">NGFW</text><text class="dg-s" x="340.0" y="52.0">Device-ID</text>
+<rect class="dg-n dg-pan" x="250" y="80" width="180" height="44" rx="7"/>
+<text class="dg-t" x="340.0" y="106.0">Prisma Access</text>
+<rect class="dg-n dg-pan" x="250" y="140" width="180" height="44" rx="7"/>
+<text class="dg-t" x="340.0" y="166.0">Prisma SD-WAN ION</text>
+<rect class="dg-n dg-pan" x="520" y="80" width="220" height="44" rx="7"/>
+<text class="dg-t" x="630.0" y="106.0">Strata Logging Service</text>
+<rect class="dg-n dg-pan" x="250" y="236" width="240" height="52" rx="7"/>
+<text class="dg-t" x="370.0" y="256.0">Device Security</text><text class="dg-s" x="370.0" y="272.0">profiles, risk, policy recommendations</text>
+<rect class="dg-elb" x="163.4" y="144.0" width="103.2" height="16" rx="3"/><text class="dg-el" x="215.0" y="156.0">Device-ID, policy</text>
+</svg>
+<figcaption><strong>Device Security data flow.</strong> NGFWs, Prisma Access and Prisma SD-WAN IONs see device traffic and send logs to Strata Logging Service. Device Security profiles each device with machine learning, scores its risk, and returns Device-ID attributes and policy recommendations for the firewalls to enforce.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-log" d="M1,4 L25,4"/></svg>Logs and telemetry</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span></span></figcaption></figure>
 <ul>
   <li>Firewalls must run PAN-OS 10.2 or later (with the OpenConfig plugin) to provide visibility and automatic Device-ID enforcement.</li>
   <li>Coverage depends on the firewall seeing the traffic, so place sensors or firewalls where device traffic actually flows (for example, using a VM-Series metadata collector where there's no firewall in path).</li>
   <li>Requires a Strata Cloud Manager instance in the same tenant (Essentials is created automatically if missing).</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>Turn on Device-ID and logging on every sensor that sees device traffic: NGFWs, Prisma Access SPNs and Prisma SD-WAN IONs. The solution guide walks through checking each one.</li>
+  <li>Where decryption is used, endpoints must trust the NGFW or Prisma Access root CA.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Per firewall (Enterprise, Medical, OT editions), or per device learned (Device Security X).</p>
 <ul>
@@ -65,10 +99,12 @@ needs.</p></div></section>
   <li>There's a <strong>90-day activation grace period</strong>: the term starts at activation, or 90 days after purchase, whichever comes first.</li>
   <li>Also available through ELAs, Software NGFW credits on VM-Series, and the Precision AI Pro Bundle.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-iot" target="_blank" rel="noopener"><span>Managing Risk in Connected Assets by Using Device Security</span><span class="gt">Solution guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="ngfw-hardware.html">Hardware NGFWs (PA-Series)</a><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a><a class="chip" href="strata-logging-service.html">Strata Logging Service</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/iot/activation-and-onboarding/licenses-and-activation-for-iot-security/iot-security-prerequisites" target="_blank" rel="noopener"><span class="title">Device Security Prerequisites</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/common-services/subscription-and-tenant-management/enterprise-license-agreement-add-on-activation" target="_blank" rel="noopener"><span class="title">Enterprise License Agreement Add-on Activation</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-iot" target="_blank" rel="noopener"><span class="title">Managing Risk in Connected Assets by Using Device Security: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="advanced-dns-security.html"><span class="dir">← Previous</span>Advanced DNS Security</a><a class="next" href="enterprise-dlp.html"><span class="dir">Next →</span>Enterprise DLP</a></nav>
       </div>
@@ -76,6 +112,7 @@ needs.</p></div></section>
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -83,7 +120,8 @@ needs.</p></div></section>
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

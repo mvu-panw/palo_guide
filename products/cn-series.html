@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -50,13 +51,61 @@ platform teams App-ID and threat prevention for east-west container traffic, whi
 <strong>security desk on every floor</strong> (DaemonSet), or a shared security office that scales its staff up and down as needed
 (Kubernetes Service). Either way, it checks what is passing between apartments, not just what comes through the front door.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-k8s-container-fw">
+<svg viewBox="0 0 760 380" role="img" aria-labelledby="dg-k8s-container-fw-t dg-k8s-container-fw-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-k8s-container-fw-t">Container firewall in Kubernetes</title>
+<desc id="dg-k8s-container-fw-d">The PAN-CNI plugin redirects pod traffic to a container firewall pod on each node (a DaemonSet), so flows between namespaces and out of the cluster are inspected. The guides offer two models: Dedicated Container Firewall, for clusters that rely on active/standby stateful failover, and Combined Perimeter and Container Firewall, which adds a perimeter firewall for inbound traffic and suits environments that rely on load balancers.</desc>
+<defs><marker id="dg-k8s-container-fw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-zone" x="20" y="20" width="560" height="340" rx="10"/><text class="dg-zl" x="30" y="36">Kubernetes cluster</text>
+<rect class="dg-zone" x="40" y="50" width="250" height="290" rx="10"/><text class="dg-zl" x="50" y="66">Worker node 1</text>
+<rect class="dg-zone" x="310" y="50" width="250" height="290" rx="10"/><text class="dg-zl" x="320" y="66">Worker node 2</text>
+<path class="dg-e dg-flow" d="M125.7,120.0 L147.4,147.6" marker-end="url(#dg-k8s-container-fw-a)"/>
+<path class="dg-e dg-flow" d="M204.3,120.0 L182.6,147.6" marker-end="url(#dg-k8s-container-fw-a)"/>
+<path class="dg-e dg-flow" d="M165.0,192.0 L165.0,227.0" marker-end="url(#dg-k8s-container-fw-a)" marker-start="url(#dg-k8s-container-fw-a)"/>
+<path class="dg-e dg-flow" d="M395.7,120.0 L417.4,147.6" marker-end="url(#dg-k8s-container-fw-a)"/>
+<path class="dg-e dg-flow" d="M474.3,120.0 L452.6,147.6" marker-end="url(#dg-k8s-container-fw-a)"/>
+<path class="dg-e dg-flow" d="M435.0,192.0 L435.0,227.0" marker-end="url(#dg-k8s-container-fw-a)" marker-start="url(#dg-k8s-container-fw-a)"/>
+<path class="dg-e dg-mgmt" d="M675.0,112.0 L675.0,180.0 L560.0,180.0 L475.8,228.5" marker-end="url(#dg-k8s-container-fw-a)"/>
+<path class="dg-e dg-flow" d="M675.0,310.0 L675.0,255.0" marker-end="url(#dg-k8s-container-fw-a)"/>
+<path class="dg-e dg-flow" d="M600.0,234.1 L543.0,240.3" marker-end="url(#dg-k8s-container-fw-a)"/>
+<rect class="dg-n dg-ext" x="60" y="80" width="100" height="40" rx="7"/>
+<text class="dg-t" x="110.0" y="104.0">App pod</text>
+<rect class="dg-n dg-ext" x="170" y="80" width="100" height="40" rx="7"/>
+<text class="dg-t" x="220.0" y="104.0">App pod</text>
+<rect class="dg-n dg-pan" x="60" y="150" width="210" height="40" rx="7"/>
+<text class="dg-t" x="165.0" y="164.0">PAN-CNI plugin</text><text class="dg-s" x="165.0" y="180.0">redirects pod traffic</text>
+<rect class="dg-n dg-pan" x="60" y="230" width="210" height="44" rx="7"/>
+<text class="dg-t" x="165.0" y="246.0">Container firewall</text><text class="dg-s" x="165.0" y="262.0">DaemonSet pod</text>
+<rect class="dg-n dg-ext" x="330" y="80" width="100" height="40" rx="7"/>
+<text class="dg-t" x="380.0" y="104.0">App pod</text>
+<rect class="dg-n dg-ext" x="440" y="80" width="100" height="40" rx="7"/>
+<text class="dg-t" x="490.0" y="104.0">App pod</text>
+<rect class="dg-n dg-pan" x="330" y="150" width="210" height="40" rx="7"/>
+<text class="dg-t" x="435.0" y="174.0">PAN-CNI plugin</text>
+<rect class="dg-n dg-pan" x="330" y="230" width="210" height="44" rx="7"/>
+<text class="dg-t" x="435.0" y="246.0">Container firewall</text><text class="dg-s" x="435.0" y="262.0">DaemonSet pod</text>
+<rect class="dg-n dg-pan" x="600" y="60" width="150" height="52" rx="7"/>
+<text class="dg-t" x="675.0" y="80.0">SCM or Panorama</text><text class="dg-s" x="675.0" y="96.0">config + logs</text>
+<rect class="dg-n dg-pan" x="600" y="200" width="150" height="52" rx="7"/>
+<text class="dg-t" x="675.0" y="220.0">Perimeter firewall</text><text class="dg-s" x="675.0" y="236.0">combined model</text>
+<rect class="dg-n dg-ext" x="600" y="310" width="150" height="40" rx="7"/>
+<text class="dg-t" x="675.0" y="334.0">Internet / LB</text>
+<rect class="dg-elb" x="651.4" y="274.5" width="47.2" height="16" rx="3"/><text class="dg-el" x="675.0" y="286.5">inbound</text>
+</svg>
+<figcaption><strong>Container firewall in Kubernetes.</strong> The PAN-CNI plugin redirects pod traffic to a container firewall pod on each node (a DaemonSet), so flows between namespaces and out of the cluster are inspected. The guides offer two models: Dedicated Container Firewall, for clusters that rely on active/standby stateful failover, and Combined Perimeter and Container Firewall, which adds a perimeter firewall for inbound traffic and suits environments that rely on load balancers.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span></span></figcaption></figure>
 <ul>
   <li><strong>Kubernetes Service mode</strong> (recommended): the firewall data-plane pods scale independently of the nodes, which uses fewer vCPUs in large clusters.</li>
   <li><strong>DaemonSet mode:</strong> one firewall pod per node. Simple, but every node costs firewall vCPUs.</li>
   <li>Size by the vCPUs you give the CN-NGFW pods, because that's what's licensed.</li>
   <li>Panorama (with the Kubernetes plugin) is required. A deployment profile can provision a virtual Panorama.</li>
   <li>For AI workloads in Kubernetes, there's a documented migration path from CN-Series to <a href="prisma-airs.html">Prisma AIRS</a> network intercept.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>The newest Kubernetes guides deliver the container firewall as part of Prisma AIRS (AI Runtime Security), using the same PAN-CNI plugin plus DaemonSet approach.</li>
+  <li>Pick <strong>Dedicated Container Firewall</strong> when the cluster relies on active/standby stateful failover to keep existing connections; pick <strong>Combined Perimeter and Container Firewall</strong> when it relies on load balancers for inbound traffic.</li>
+  <li>The reference application puts each microservice in its own namespace, so policy can treat each one as a separate segment.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Software NGFW credits: one token for each vCPU used by CN-NGFW pods, assigned through a deployment profile.</p>
 <ul>
@@ -65,10 +114,16 @@ platform teams App-ID and threat prevention for east-west container traffic, whi
   <li><strong>Over-allocation grace period:</strong> 30 days in Kubernetes Service mode (after that, every CN-Series firewall in the cluster is delicensed); 4 hours in DaemonSet mode (after that, unlicensed pods stop passing traffic).</li>
   <li>Subscriptions can be added to or removed from the deployment profile after creation.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-containerized-apps-prisma-airs-des" target="_blank" rel="noopener"><span>Securing Containerized Applications in Kubernetes by Using Prisma AIRS</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-containerized-apps-prisma-airs-dedicated-dep" target="_blank" rel="noopener"><span>Securing Containerized Applications in Kubernetes by Using Prisma AIRS—Dedicated Container Firewall Design</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-containerized-apps-prisma-airs-combined-dep" target="_blank" rel="noopener"><span>Securing Containerized Applications in Kubernetes by Using Prisma AIRS—Combined Perimeter and Container Firewall Design</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-containerized-applications-in-kubernetes-design-guide" target="_blank" rel="noopener"><span>Securing Containerized Applications in Kubernetes</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-containerized-applications-in-kubernetes-deployment-guide" target="_blank" rel="noopener"><span>Securing Containerized Applications in Kubernetes</span><span class="gt">Deployment guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="vm-series.html">VM-Series</a><a class="chip" href="panorama.html">Panorama</a><a class="chip" href="prisma-airs.html">Prisma AIRS</a><a class="chip" href="cortex-cloud.html">Cortex Cloud</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/cn-series/deployment/cn-deployment/deployment-modes-of-cn-series-firewalls" target="_blank" rel="noopener"><span class="title">Deployment Modes of CN-Series Firewalls</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/cn-series/activation-and-onboarding/license-the-cn-series-firewall" target="_blank" rel="noopener"><span class="title">License the CN-Series Firewall</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-containerized-apps-prisma-airs-des" target="_blank" rel="noopener"><span class="title">Securing Containerized Applications in Kubernetes by Using Prisma AIRS: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-containerized-apps-prisma-airs-combined-dep" target="_blank" rel="noopener"><span class="title">Securing Containerized Applications in Kubernetes by Using Prisma AIRS—Combined Perimeter and Container Firewall Design: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-containerized-apps-prisma-airs-dedicated-dep" target="_blank" rel="noopener"><span class="title">Securing Containerized Applications in Kubernetes by Using Prisma AIRS—Dedicated Container Firewall Design: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-containerized-applications-in-kubernetes-deployment-guide" target="_blank" rel="noopener"><span class="title">Securing Containerized Applications in Kubernetes: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-containerized-applications-in-kubernetes-design-guide" target="_blank" rel="noopener"><span class="title">Securing Containerized Applications in Kubernetes: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="vm-series.html"><span class="dir">← Previous</span>VM-Series</a><a class="next" href="cloud-ngfw.html"><span class="dir">Next →</span>Cloud NGFW for AWS and Azure</a></nav>
       </div>
@@ -76,6 +131,7 @@ platform teams App-ID and threat prevention for east-west container traffic, whi
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -83,7 +139,8 @@ platform teams App-ID and threat prevention for east-west container traffic, whi
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

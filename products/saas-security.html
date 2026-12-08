@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -55,7 +56,11 @@ who has copies of the keys, and whether any unit's door was left open to the pub
   <li>Inline discovery needs traffic logs in Strata Logging Service.</li>
   <li>API coverage depends on each SaaS app's API, so check the supported-apps list for the customer's apps.</li>
   <li>Use both together: inline controls data <em>in motion</em>, and the API secures data <em>at rest</em>.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>Reference designs cover Next-Generation CASB for SaaS (inline plus API) and a Microsoft 365-specific design.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Data Security is per user (1- or 3-year terms); Public Cloud Storage is by volume; Inline comes in bundles (CASB-X, CASB-PA) or as a standalone add-on.</p>
 <ul>
@@ -64,10 +69,13 @@ who has copies of the keys, and whether any unit's door was left open to the pub
   <li><strong>SaaS Security Inline:</strong> through CASB-X (Prisma Access + NGFW; VM-Series needs additional credits), CASB-PA, or a standalone add-on per enforcement point.</li>
   <li>SSPM and SaaS Security Inline are included in Prisma Pro.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-saas-with-casb" target="_blank" rel="noopener"><span>Securing SaaS with the Next-Generation CASB</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sase-for-securing-microsoft-365-solution-guide" target="_blank" rel="noopener"><span>Securing Microsoft 365</span><span class="gt">Solution guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="enterprise-dlp.html">Enterprise DLP</a><a class="chip" href="ai-access-security.html">AI Access Security</a><a class="chip" href="prisma-access.html">Prisma Access</a><a class="chip" href="strata-logging-service.html">Strata Logging Service</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/ai-access-security/activation-and-onboarding/ai-access-security-licenses" target="_blank" rel="noopener"><span class="title">AI Access Security Licenses (Prisma Pro contents)</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/saas-security/activation-and-onboarding/license-types" target="_blank" rel="noopener"><span class="title">SaaS Security License Types</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sase-for-securing-microsoft-365-solution-guide" target="_blank" rel="noopener"><span class="title">Securing Microsoft 365: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-saas-with-casb" target="_blank" rel="noopener"><span class="title">Securing SaaS with the Next-Generation CASB: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="enterprise-dlp.html"><span class="dir">← Previous</span>Enterprise DLP</a><a class="next" href="next-gen-trust-security.html"><span class="dir">Next →</span>Next-Generation Trust Security</a></nav>
       </div>
@@ -75,6 +83,7 @@ who has copies of the keys, and whether any unit's door was left open to the pub
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -82,7 +91,8 @@ who has copies of the keys, and whether any unit's door was left open to the pub
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

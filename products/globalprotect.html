@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -51,11 +52,47 @@ Information Profile (HIP) lets policy check device posture such as disk encrypti
 <strong>health check at the tunnel entrance</strong> (HIP). Devices with an expired vaccination record, such as missing patches, get
 sent to the side room.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-mobile-user-modes">
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="dg-mobile-user-modes-t dg-mobile-user-modes-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-mobile-user-modes-t">Mobile-user connection options</title>
+<desc id="dg-mobile-user-modes-d">Tunnel mode: the GlobalProtect app (or Prisma Access Agent) gets its configuration and HIP checks from the portal, then tunnels all traffic to a gateway, a Prisma Access mobile-user location or an NGFW. Explicit proxy: the browser follows a PAC file and sends only web traffic to the Prisma Access proxy, with no agent needed. Both use Cloud Identity Engine for user and group information.</desc>
+<defs><marker id="dg-mobile-user-modes-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<path class="dg-e dg-flow" d="M210.0,55.6 L267.0,49.3" marker-end="url(#dg-mobile-user-modes-a)"/>
+<path class="dg-e dg-tunnel" d="M210.0,89.8 L267.1,104.2" marker-end="url(#dg-mobile-user-modes-a)"/>
+<path class="dg-e dg-flow" d="M470.0,148.9 L547.1,163.5" marker-end="url(#dg-mobile-user-modes-a)"/>
+<path class="dg-e dg-flow" d="M470.0,105.3 L553.1,84.7" marker-end="url(#dg-mobile-user-modes-a)"/>
+<path class="dg-e dg-flow" d="M210.0,252.0 L267.0,252.0" marker-end="url(#dg-mobile-user-modes-a)"/>
+<path class="dg-e dg-flow" d="M470.0,226.5 L555.7,204.7" marker-end="url(#dg-mobile-user-modes-a)"/>
+<rect class="dg-n dg-ext" x="20" y="40" width="190" height="52" rx="7"/>
+<text class="dg-t" x="115.0" y="60.0">Laptop</text><text class="dg-s" x="115.0" y="76.0">GlobalProtect / Prisma Agent</text>
+<rect class="dg-n dg-pan" x="270" y="16" width="200" height="44" rx="7"/>
+<text class="dg-t" x="370.0" y="32.0">Portal</text><text class="dg-s" x="370.0" y="48.0">config + HIP profile</text>
+<rect class="dg-n dg-pan" x="270" y="104" width="200" height="52" rx="7"/>
+<text class="dg-t" x="370.0" y="124.0">Gateway</text><text class="dg-s" x="370.0" y="140.0">Prisma Access or NGFW</text>
+<rect class="dg-n dg-ext" x="550" y="40" width="190" height="44" rx="7"/>
+<text class="dg-t" x="645.0" y="66.0">Private apps</text>
+<rect class="dg-n dg-ext" x="550" y="160" width="190" height="44" rx="7"/>
+<text class="dg-t" x="645.0" y="186.0">Internet and SaaS</text>
+<rect class="dg-n dg-ext" x="20" y="226" width="190" height="52" rx="7"/>
+<text class="dg-t" x="115.0" y="246.0">Browser</text><text class="dg-s" x="115.0" y="262.0">PAC file (explicit proxy)</text>
+<rect class="dg-n dg-pan" x="270" y="226" width="200" height="52" rx="7"/>
+<text class="dg-t" x="370.0" y="246.0">Explicit proxy</text><text class="dg-s" x="370.0" y="262.0">Prisma Access</text>
+<rect class="dg-elb" x="209.3" y="44.4" width="58.4" height="16" rx="3"/><text class="dg-el" x="238.5" y="56.4">1. config</text>
+<rect class="dg-elb" x="209.3" y="89.0" width="58.4" height="16" rx="3"/><text class="dg-el" x="238.5" y="101.0">2. tunnel</text>
+<rect class="dg-elb" x="212.1" y="244.0" width="52.8" height="16" rx="3"/><text class="dg-el" x="238.5" y="256.0">web only</text>
+</svg>
+<figcaption><strong>Mobile-user connection options.</strong> Tunnel mode: the GlobalProtect app (or Prisma Access Agent) gets its configuration and HIP checks from the portal, then tunnels all traffic to a gateway, a Prisma Access mobile-user location or an NGFW. Explicit proxy: the browser follows a PAC file and sends only web traffic to the Prisma Access proxy, with no agent needed. Both use Cloud Identity Engine for user and group information.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-tunnel" d="M1,4 L25,4"/></svg>Tunnel / encrypted link</span></span></figcaption></figure>
 <ul>
   <li>Size firewall gateways for the number of concurrent tunnels and their IPsec/SSL throughput, using the model's datasheet.</li>
   <li>Use internal gateways to apply User-ID and HIP policy to users in the office too.</li>
   <li>At large scale, or for a global workforce, consider moving the gateways to <a href="prisma-access.html">Prisma Access</a>.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>Tunnel mode (GlobalProtect app) and explicit proxy (PAC file) each have their own design and deployment guide. The choice usually comes down to whether the device can run an agent and whether non-web traffic needs protecting.</li>
+  <li>PAC files must be reachable without going through the proxy. WPAD can't verify PAC file integrity, which is a risk on public networks.</li>
+  <li>Prisma Access Agent extends mobile-user security to the endpoint, adding always-on protection and endpoint data controls.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Basic remote-access VPN on the NGFW needs no license. A GlobalProtect subscription per gateway firewall unlocks advanced features. With Prisma Access it's covered by the mobile-user license.</p>
 <ul>
@@ -64,8 +101,14 @@ sent to the side room.</p></div></section>
   <li>Clientless VPN needs a gateway license on the hosting firewall plus the Clientless VPN dynamic updates. HIP redistribution agents and collectors need gateway licenses too (Panorama excepted).</li>
   <li><strong>Prisma Access:</strong> covered by the Prisma Access mobile-user license plus Strata Logging Service.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/sase-sec-int-mobile-users-tm-design" target="_blank" rel="noopener"><span>Securing Internet Access for Mobile Users by Using Tunnel Mode</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sase-sec-int-mobile-users-tm-deployment" target="_blank" rel="noopener"><span>Securing Internet Access for Mobile Users by Using Tunnel Mode</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sase-sec-int-mobile-users-ep-design" target="_blank" rel="noopener"><span>Securing Internet Access for Mobile Users by Using Explicit Proxy</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sase-sec-int-mobile-users-ep-deployment" target="_blank" rel="noopener"><span>Securing Internet Access for Mobile Users by Using Explicit Proxy</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-data-endpoints-using-prisma-access-agent-solution-guide" target="_blank" rel="noopener"><span>Extending Mobile-User Security to the Endpoint with Prisma Agent</span><span class="gt">Solution guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="prisma-access.html">Prisma Access</a><a class="chip" href="ngfw-hardware.html">Hardware NGFWs (PA-Series)</a><a class="chip" href="adem.html">Autonomous DEM (ADEM)</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-data-endpoints-using-prisma-access-agent-solution-guide" target="_blank" rel="noopener"><span class="title">Extending Mobile-User Security to the Endpoint with Prisma Agent: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sase-sec-int-mobile-users-ep-deployment" target="_blank" rel="noopener"><span class="title">Securing Internet Access for Mobile Users by Using Explicit Proxy: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sase-sec-int-mobile-users-ep-design" target="_blank" rel="noopener"><span class="title">Securing Internet Access for Mobile Users by Using Explicit Proxy: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sase-sec-int-mobile-users-tm-deployment" target="_blank" rel="noopener"><span class="title">Securing Internet Access for Mobile Users by Using Tunnel Mode: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sase-sec-int-mobile-users-tm-design" target="_blank" rel="noopener"><span class="title">Securing Internet Access for Mobile Users by Using Tunnel Mode: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/globalprotect/activation-and-onboarding/your-globalprotect-license" target="_blank" rel="noopener"><span class="title">Your GlobalProtect License</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="prisma-browser.html"><span class="dir">← Previous</span>Prisma Browser</a><a class="next" href="adem.html"><span class="dir">Next →</span>Autonomous DEM (ADEM)</a></nav>
@@ -74,6 +117,7 @@ sent to the side room.</p></div></section>
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -81,7 +125,8 @@ sent to the side room.</p></div></section>
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

@@ -17,13 +17,15 @@ The [licensing page](licensing.html) compares the licensing patterns across the 
 The HTML is generated from Python content modules and committed as-is, so GitHub Pages needs no build step.
 
 ```bash
-python3 src/build.py            # regenerate index.html, the area pages, licensing.html and products/*.html
+python3 src/build.py            # regenerate index.html, the area pages, licensing.html, reference-architectures.html and products/*.html
 python3 -m http.server 8080     # preview at http://localhost:8080
 ```
 
 Edit `src/content/*.py`, not the generated HTML.
 
 ## Sources
+
+Diagrams are simplified logical drawings made for this site from the public reference-architecture guides.
 
 Content is summarized from public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages and from public
 datasheets, checked December 8, 2026. This is not an official Palo Alto Networks publication and is not a quote.

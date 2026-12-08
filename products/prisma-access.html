@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -53,13 +54,55 @@ DNS security and DLP, without hardware at the branch.</p>
 every lane runs the same screening rules. The branches only need a road (IPsec tunnel) to the nearest airport.</p>
 <p class="map">Lanes = compute locations · travelers = mobile users · bus routes = remote-network tunnels · private terminal = service connection to the data center.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-prisma-access">
+<svg viewBox="0 0 760 360" role="img" aria-labelledby="dg-prisma-access-t dg-prisma-access-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-prisma-access-t">Prisma Access building blocks</title>
+<desc id="dg-prisma-access-d">Mobile users connect to mobile-user locations; branches connect to remote-network security processing nodes over IPsec (or automatically from Prisma SD-WAN). Private apps are reached through service connections (routed IPsec with BGP, two-way traffic) or ZTNA Connectors (automated tunnels, app targets defined by FQDN or subnet). Strata Cloud Manager, Cloud Identity Engine and Strata Logging Service sit alongside.</desc>
+<defs><marker id="dg-prisma-access-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-zone" x="250" y="104" width="260" height="176" rx="10"/><text class="dg-zl" x="260" y="120">Prisma Access (cloud)</text>
+<path class="dg-e dg-mgmt" d="M380.0,72.0 L380.0,131.0" marker-end="url(#dg-prisma-access-a)"/>
+<path class="dg-e dg-tunnel" d="M210.0,142.5 L267.0,146.3" marker-end="url(#dg-prisma-access-a)"/>
+<path class="dg-e dg-tunnel" d="M210.0,210.4 L267.0,208.3" marker-end="url(#dg-prisma-access-a)"/>
+<path class="dg-e dg-flow" d="M439.8,134.0 L586.4,85.0" marker-end="url(#dg-prisma-access-a)"/>
+<path class="dg-e dg-tunnel" d="M492.0,239.0 L567.0,230.2" marker-end="url(#dg-prisma-access-a)" marker-start="url(#dg-prisma-access-a)"/>
+<path class="dg-e dg-tunnel" d="M570.0,320.0 L380.0,320.0 L380.0,273.0" marker-end="url(#dg-prisma-access-a)"/>
+<path class="dg-e dg-flow" d="M655.0,296.0 L655.0,247.0" marker-end="url(#dg-prisma-access-a)"/>
+<rect class="dg-n dg-pan" x="250" y="20" width="260" height="52" rx="7"/>
+<text class="dg-t" x="380.0" y="40.0">SCM + Cloud Identity Engine</text><text class="dg-s" x="380.0" y="56.0">+ Strata Logging Service</text>
+<rect class="dg-n dg-pan" x="270" y="134" width="220" height="40" rx="7"/>
+<text class="dg-t" x="380.0" y="158.0">Mobile-user locations</text>
+<rect class="dg-n dg-pan" x="270" y="184" width="220" height="40" rx="7"/>
+<text class="dg-t" x="380.0" y="208.0">Remote-network SPNs</text>
+<rect class="dg-n dg-pan" x="270" y="234" width="220" height="36" rx="7"/>
+<text class="dg-t" x="380.0" y="256.0">Service connections</text>
+<rect class="dg-n dg-ext" x="20" y="110" width="190" height="52" rx="7"/>
+<text class="dg-t" x="115.0" y="130.0">Mobile users</text><text class="dg-s" x="115.0" y="146.0">GlobalProtect, agent, proxy</text>
+<rect class="dg-n dg-ext" x="20" y="190" width="190" height="48" rx="7"/>
+<text class="dg-t" x="115.0" y="208.0">Branches</text><text class="dg-s" x="115.0" y="224.0">IPsec or Prisma SD-WAN</text>
+<rect class="dg-n dg-ext" x="570" y="40" width="170" height="44" rx="7"/>
+<text class="dg-t" x="655.0" y="66.0">Internet and SaaS</text>
+<rect class="dg-n dg-ext" x="570" y="196" width="170" height="48" rx="7"/>
+<text class="dg-t" x="655.0" y="214.0">Data center / cloud</text><text class="dg-s" x="655.0" y="230.0">private apps</text>
+<rect class="dg-n dg-pan" x="570" y="296" width="170" height="48" rx="7"/>
+<text class="dg-t" x="655.0" y="314.0">ZTNA Connector</text><text class="dg-s" x="655.0" y="330.0">VM next to the apps</text>
+<rect class="dg-elb" x="494.7" y="226.6" width="69.6" height="16" rx="3"/><text class="dg-el" x="529.5" y="238.6">IPsec + BGP</text>
+<rect class="dg-elb" x="437.4" y="312.0" width="75.2" height="16" rx="3"/><text class="dg-el" x="475.0" y="324.0">auto tunnels</text>
+</svg>
+<figcaption><strong>Prisma Access building blocks.</strong> Mobile users connect to mobile-user locations; branches connect to remote-network security processing nodes over IPsec (or automatically from Prisma SD-WAN). Private apps are reached through service connections (routed IPsec with BGP, two-way traffic) or ZTNA Connectors (automated tunnels, app targets defined by FQDN or subnet). Strata Cloud Manager, Cloud Identity Engine and Strata Logging Service sit alongside.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-tunnel" d="M1,4 L25,4"/></svg>Tunnel / encrypted link</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span></span></figcaption></figure>
 <ul>
   <li>Choose <strong>compute locations</strong> close to users and branches. For remote networks, bandwidth is allocated per compute location from the licensed pool.</li>
   <li>Plan the <strong>infrastructure IP subnet</strong>, the mobile-user IP pools, and routing between service connections and data centers early. Overlaps are the common deployment blocker.</li>
   <li>Pick the connection method per user population: GlobalProtect or Prisma Access Agent for full-tunnel managed devices, explicit proxy for web-only, <a href="prisma-browser.html">Prisma Browser</a> for unmanaged devices.</li>
   <li>Decide the management plane first: Strata Cloud Manager (the modern default) or Panorama (Cloud Services plugin). Switching later is a project.</li>
   <li>Add <a href="prisma-sd-wan.html">Prisma SD-WAN</a> at branches for path selection and simplified onboarding, and <a href="adem.html">ADEM</a> for end-to-end experience monitoring.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li><strong>Service connection or ZTNA Connector?</strong> Use a service connection when apps must start connections to users or branches (two-way traffic), or when routing should do the work. Use ZTNA Connector for automated, app-by-app access. They can coexist, but check for asymmetric routing (especially with hot-potato routing).</li>
+  <li>Each ZTNA Connector VM supports up to 2 Gbps, and a connector group holds up to 4 connectors. ZTNA Connector doesn't support dynamic-port apps (FTP active mode, VoIP) or server-initiated traffic.</li>
+  <li>Prisma Access can also connect to AWS, Azure and Google Cloud directly, through service connections that terminate on a transit gateway or the cloud's VPN service.</li>
+  <li>Branch and remote-site internet can use remote networks (IPsec) or explicit proxy, including in networks with no default route.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Units: 1 mobile user or 1 Mbps of remote-network bandwidth, in editions (SWG, ZTNA, Enterprise) and tiers (Core, Pro, Platinum), plus add-ons.</p>
 <div class="table-wrap"><table><thead><tr><th>Edition</th><th>Secures</th><th>Tier choices</th></tr></thead><tbody>
@@ -75,9 +118,20 @@ every lane runs the same screening rules. The branches only need a road (IPsec t
   <li>Multi-tenant deployments need a minimum of 200 units (users or Mbps) per tenant.</li>
   <li>Features outside your edition are removed from configuration and not enforced until the license supports them.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-private-app-access-mobile-users-overview" target="_blank" rel="noopener"><span>Securing Private Application Access for Mobile Users</span><span class="gt">Overview</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-private-app-access-using-service-connections-design-guide" target="_blank" rel="noopener"><span>Securing Private Application Access by Using Service Connections</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-private-app-access-with-ztna-connector-design-guide" target="_blank" rel="noopener"><span>Securing Private Application Access with ZTNA Connector</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sase-sec-int-mobile-users-overview" target="_blank" rel="noopener"><span>Securing Internet for Mobile Users</span><span class="gt">Overview</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sase-segmentation-solution-guide" target="_blank" rel="noopener"><span>SASE Network Segmentation</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-apps-aws-using-service-connections" target="_blank" rel="noopener"><span>Securing Applications in AWS by Using Service Connections</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-int-remote-users-explicit-proxy" target="_blank" rel="noopener"><span>Securing Internet Access for Remote-Site Users by Using Explicit Proxy</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-internet-access-using-explicit-proxy-no-default-route" target="_blank" rel="noopener"><span>Securing Internet Access by Using Explicit Proxy in a No-Default-Route Environment</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/identity-for-sase" target="_blank" rel="noopener"><span>Identity-Based and Posture-Based Security for SASE</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sase-for-securing-ai-apps-solution-guide" target="_blank" rel="noopener"><span>Securing Access to GenAI Applications</span><span class="gt">Solution guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="prisma-sd-wan.html">Prisma SD-WAN</a><a class="chip" href="prisma-browser.html">Prisma Browser</a><a class="chip" href="globalprotect.html">GlobalProtect</a><a class="chip" href="adem.html">Autonomous DEM (ADEM)</a><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a><a class="chip" href="enterprise-dlp.html">Enterprise DLP</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/ai-access-security/activation-and-onboarding/ai-access-security-licenses" target="_blank" rel="noopener"><span class="title">AI Access Security Licenses (Prisma Core / Pro contents)</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/identity-for-sase" target="_blank" rel="noopener"><span class="title">Identity-Based and Posture-Based Security for SASE: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sase-segmentation-solution-guide" target="_blank" rel="noopener"><span class="title">SASE Network Segmentation: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sase-for-securing-ai-apps-solution-guide" target="_blank" rel="noopener"><span class="title">Securing Access to GenAI Applications: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-apps-aws-using-service-connections" target="_blank" rel="noopener"><span class="title">Securing Applications in AWS by Using Service Connections: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-internet-access-using-explicit-proxy-no-default-route" target="_blank" rel="noopener"><span class="title">Securing Internet Access by Using Explicit Proxy in a No-Default-Route Environment: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-int-remote-users-explicit-proxy" target="_blank" rel="noopener"><span class="title">Securing Internet Access for Remote-Site Users by Using Explicit Proxy: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sase-sec-int-mobile-users-overview" target="_blank" rel="noopener"><span class="title">Securing Internet for Mobile Users: Overview</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-private-app-access-using-service-connections-design-guide" target="_blank" rel="noopener"><span class="title">Securing Private Application Access by Using Service Connections: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-private-app-access-mobile-users-overview" target="_blank" rel="noopener"><span class="title">Securing Private Application Access for Mobile Users: Overview</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-private-app-access-with-ztna-connector-design-guide" target="_blank" rel="noopener"><span class="title">Securing Private Application Access with ZTNA Connector: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/globalprotect/activation-and-onboarding/your-globalprotect-license" target="_blank" rel="noopener"><span class="title">Your GlobalProtect License (Prisma Access)</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/prisma-access/activation-and-onboarding/your-prisma-access-license" target="_blank" rel="noopener"><span class="title">Your Prisma Access License</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
 </ul></section>
@@ -87,6 +141,7 @@ every lane runs the same screening rules. The branches only need a road (IPsec t
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -94,7 +149,8 @@ every lane runs the same screening rules. The branches only need a road (IPsec t
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

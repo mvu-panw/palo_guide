@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -56,7 +57,11 @@ ATP Plus adds a team that finds the <em>unlocked windows</em> in your software b
   <li>Without decryption, it can't see inside encrypted traffic, so pair it with a decryption policy.</li>
   <li>Inline cloud analysis requires the device certificate and outbound connectivity to the Palo Alto Networks cloud.</li>
   <li>Required for DNS Security (both tiers rely on the threat prevention subsystem).</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li><strong>Frontier Virtual Patching</strong> (NGFWs with Advanced Threat Prevention) blocks exploits for vulnerabilities that Palo Alto Networks found or that vendor partners shared before public disclosure, without revealing the flaw. It buys time to test and deploy the real patch; it doesn't replace patching.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Per-firewall subscription (or included with Prisma Access), in ATP and ATP Plus tiers; also part of the Precision AI Pro Bundle.</p>
 <ul>
@@ -64,10 +69,13 @@ ATP Plus adds a team that finds the <em>unlocked windows</em> in your software b
   <li><strong>ATP Plus</strong> can be bought as an upgrade from ATP, with credit for the ATP time remaining. It is also a Prisma Access add-on.</li>
   <li>Bought individually or in bundles such as the Precision AI Pro Bundle.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/protect-systems-frontier-virtual-patching-solution" target="_blank" rel="noopener"><span>Protecting Vulnerable Systems by Using Frontier Virtual Patching</span><span class="gt">Solution guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/enhanced-internet-security-ssl-forward-proxy-decryption" target="_blank" rel="noopener"><span>Enhancing Internet Security with SSL Forward-Proxy Decryption</span><span class="gt">Solution guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="advanced-wildfire.html">Advanced WildFire</a><a class="chip" href="advanced-dns-security.html">Advanced DNS Security</a><a class="chip" href="advanced-url-filtering.html">Advanced URL Filtering</a><a class="chip" href="ngfw-hardware.html">Hardware NGFWs (PA-Series)</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/advanced-threat-prevention/activation-and-onboarding/threat-prevention-license-options" target="_blank" rel="noopener"><span class="title">Advanced Threat Prevention License Options</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/enhanced-internet-security-ssl-forward-proxy-decryption" target="_blank" rel="noopener"><span class="title">Enhancing Internet Security with SSL Forward-Proxy Decryption: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><span class="item"><span class="title">Precision AI Pro Bundle datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/protect-systems-frontier-virtual-patching-solution" target="_blank" rel="noopener"><span class="title">Protecting Vulnerable Systems by Using Frontier Virtual Patching: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="strata-logging-service.html"><span class="dir">← Previous</span>Strata Logging Service</a><a class="next" href="advanced-wildfire.html"><span class="dir">Next →</span>Advanced WildFire</a></nav>
       </div>
@@ -75,6 +83,7 @@ ATP Plus adds a team that finds the <em>unlocked windows</em> in your software b
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -82,7 +91,8 @@ ATP Plus adds a team that finds the <em>unlocked windows</em> in your software b
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

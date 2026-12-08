@@ -18,7 +18,7 @@ Summarize in your own words and link the public docs page.
 The HTML is generated, then committed:
 
 ```bash
-python3 src/build.py          # writes index.html, <area>.html, licensing.html, products/<slug>.html
+python3 src/build.py          # writes index.html, <area>.html, licensing.html, reference-architectures.html, products/<slug>.html
 python3 -m http.server 8080
 ```
 
@@ -31,7 +31,20 @@ python3 -m http.server 8080
 - `license_model` is one line. It appears on the product page, the product cards, and the licensing-page table.
 - `build.py` asserts that every `related` slug exists, and it deletes `products/*.html` files for removed products.
 - Product page sections always appear in this order: What it does, The analogy, Design and sizing, How it's licensed,
-  Related products, Sources.
+  Reference architectures, Related products, Sources.
+
+## Reference architectures and diagrams
+
+- `src/content/guides.py` is the public reference-architecture catalog (144 guides), generated from the feed behind
+  paloaltonetworks.com/resources/reference-architectures. Guide URLs are `https://www.paloaltonetworks.com/resources/guides/<slug>`;
+  a missing slug returns 404, so the HTTP status is enough to verify one.
+- `src/content/architectures.py` holds `DIAGRAMS` (logical diagram specs), `ARCH` (per product: diagram ids, design notes
+  summarized from the guides, guide slugs, extra sources) and `PATTERNS` (cross-product diagrams for
+  `reference-architectures.html`). Guides listed for a product are added to its Sources automatically.
+- `src/diagram.py` renders a spec to inline SVG themed by CSS variables (light and dark). It prints a warning when a
+  label is likely to overflow its box; fix those before committing. Draw diagrams ourselves: never copy figures or
+  images from the guide PDFs. To check layout, screenshot a page with headless Chrome
+  (`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --screenshot=out.png file://...`).
 
 ## Content rules
 

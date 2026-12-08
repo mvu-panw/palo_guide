@@ -15,6 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from content import CATEGORIES, PRODUCTS, CHECKED  # noqa: E402
 from content.licensing import LICENSING_PAGE  # noqa: E402
+from content.architectures import ARCH, DIAGRAMS, PATTERNS  # noqa: E402
+from content.guides import GUIDES, URL as GUIDE_URL  # noqa: E402
+from diagram import render as render_diagram  # noqa: E402
 
 SITE = "PANW Portfolio Guide"
 BY_SLUG = {p["slug"]: p for p in PRODUCTS}
@@ -23,6 +26,14 @@ CAT = {c["slug"]: c for c in CATEGORIES}
 
 for p in PRODUCTS:
     assert p["cat"] in CAT, p["slug"]
+for slug, a in ARCH.items():
+    assert slug in BY_SLUG, f"architectures: unknown product {slug}"
+    for d in a["diagrams"]:
+        assert d in DIAGRAMS, f"{slug} -> unknown diagram {d}"
+    for g in a["guides"]:
+        assert g in GUIDES, f"{slug} -> unknown guide {g}"
+for d, _, gs in PATTERNS:
+    assert d in DIAGRAMS and all(g in GUIDES for g in gs), d
     for r in p.get("related", []):
         assert r in BY_SLUG, f"{p['slug']} -> unknown related {r}"
 
@@ -42,6 +53,7 @@ def page(title, body, current, depth=0, description=""):
         for c in CATEGORIES
     )
     lic_cur = ' aria-current="page"' if current == "licensing" else ""
+    ra_cur = ' aria-current="page"' if current == "architectures" else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -62,6 +74,7 @@ def page(title, body, current, depth=0, description=""):
     </div>
     <nav class="topics" aria-label="Portfolio areas">
 {nav}
+      <a href="{up}reference-architectures.html"{ra_cur}>Architectures</a>
       <a href="{up}licensing.html"{lic_cur}>Licensing</a>
     </nav>
   </header>
@@ -71,7 +84,8 @@ def page(title, body, current, depth=0, description=""):
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked {CHECKED}.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked {CHECKED}. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({{block: 'nearest', inline: 'center'}});</script>
@@ -104,6 +118,26 @@ def source_list(sources):
     return '<ul class="links">\n' + "\n".join(out) + "\n</ul>"
 
 
+def dedupe(srcs):
+    seen, out = set(), []
+    for t, u in srcs:
+        key = u or t
+        if key not in seen:
+            seen.add(key)
+            out.append((t, u))
+    return out
+
+
+def guide_list(slugs, up=""):
+    items = []
+    for g in slugs:
+        title, gtype, _, _ = GUIDES[g]
+        name = title.rsplit(": ", 1)[0]  # the guide type is shown separately
+        items.append(f'<li><a href="{GUIDE_URL}{g}" target="_blank" rel="noopener"><span>{esc(name)}</span>'
+                     f'<span class="gt">{esc(gtype)}</span></a></li>')
+    return '<ul class="ra-list">' + "".join(items) + "</ul>"
+
+
 def card(p, up=""):
     return (f'<a class="card" href="{up}products/{p["slug"]}.html"><span class="card-title">{esc(p["name"])}</span>'
             f'<span class="card-text">{p["tagline"]}</span>'
@@ -114,10 +148,14 @@ def product_page(p):
     cat = CAT[p["cat"]]
     sibs = BY_CAT[p["cat"]]
     i = sibs.index(p)
+    arch = ARCH.get(p["slug"], {"diagrams": [], "notes": [], "guides": []})
     sections = [("summary", "What it does"), ("analogy", "The analogy"), ("design", "Design and sizing"),
-                ("licensing", "How it's licensed"), ("related", "Related products"), ("sources", "Sources")]
+                ("licensing", "How it's licensed"), ("architectures", "Reference architectures"),
+                ("related", "Related products"), ("sources", "Sources")]
     if not p.get("related"):
         sections = [s for s in sections if s[0] != "related"]
+    if not arch["guides"]:
+        sections = [s for s in sections if s[0] != "architectures"]
     toc = "\n".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in sections)
 
     parts = [f'<section id="summary"><h2>What it does</h2><div class="prose">{p["summary"]}']
@@ -126,18 +164,29 @@ def product_page(p):
     parts.append("</div></section>")
     parts.append(f'<section id="analogy"><h2>The analogy</h2><div class="analogy prose">{p["analogy"]}</div></section>')
     parts.append('<section id="design"><h2>Design and sizing</h2><div class="prose">')
+    for d in arch["diagrams"]:
+        parts.append(render_diagram(DIAGRAMS[d], f"dg-{d}"))
     if p.get("sizing_table"):
         parts.append(table(p["sizing_table"]))
-    parts.append(bullets(p["design"]) + "</div></section>")
+    parts.append(bullets(p["design"]))
+    if arch["notes"]:
+        parts.append("<h3>From the reference architectures</h3>" + bullets(arch["notes"]))
+    parts.append("</div></section>")
     parts.append('<section id="licensing"><h2>How it\'s licensed</h2><div class="prose">')
     parts.append(f'<p class="callout"><strong>In one line:</strong> {p["license_model"]}</p>')
     if p.get("license_table"):
         parts.append(table(p["license_table"]))
     parts.append(bullets(p["licensing"]) + "</div></section>")
+    if arch["guides"]:
+        parts.append('<section id="architectures"><h2>Reference architectures</h2>'
+                     '<p class="note">Public design, deployment and solution guides that cover this product.</p>'
+                     + guide_list(arch["guides"]) + "</section>")
     if p.get("related"):
         rel = "".join(f'<a class="chip" href="{r}.html">{esc(BY_SLUG[r]["name"])}</a>' for r in p["related"])
         parts.append(f'<section id="related"><h2>Related products</h2><div class="chips">{rel}</div></section>')
-    parts.append(f'<section id="sources"><h2>Sources</h2>{source_list(p["sources"])}</section>')
+    srcs = list(p["sources"]) + list(arch.get("sources", []))
+    srcs += [(GUIDES[g][0], GUIDE_URL + g) for g in arch["guides"]]
+    parts.append(f'<section id="sources"><h2>Sources</h2>{source_list(dedupe(srcs))}</section>')
 
     pager = ['<nav class="pager" aria-label="More in this area">']
     if i > 0:
@@ -204,7 +253,9 @@ def index_page():
       <h1>The whole portfolio, condensed</h1>
       <p class="lede">{len(PRODUCTS)} products across {len(CATEGORIES)} areas, from firewalls to Unit 42. Each page gives the same four things:
       what the product does, an analogy that makes it stick, design and sizing considerations, and how it is licensed.
-      The <a href="licensing.html">licensing page</a> compares every licensing model side by side.</p>
+      Design sections include logical diagrams and notes from the public reference architectures, collected on the
+      <a href="reference-architectures.html">architectures page</a>. The <a href="licensing.html">licensing page</a> compares
+      every licensing model side by side.</p>
     </section>
 {chr(10).join(blocks)}"""
     return page(SITE, body, "home", description="Plain-language study guide to the Palo Alto Networks portfolio.")
@@ -232,9 +283,53 @@ def licensing_page():
     return page(f"Licensing · {SITE}", body, "licensing", description="How licensing works across the Palo Alto Networks portfolio.")
 
 
+def architectures_page():
+    used_by = {}
+    for slug, a in ARCH.items():
+        for g in a["guides"]:
+            used_by.setdefault(g, []).append(slug)
+    pats = []
+    for d, notes, gs in PATTERNS:
+        pats.append(render_diagram(DIAGRAMS[d], f"dg-{d}") + (f"<p>{notes}</p>" if notes else "")
+                    + (guide_list(gs) if gs else ""))
+    areas = {}
+    for g, (title, gtype, sols, ind) in GUIDES.items():
+        for a in (sols or ["Other"]):
+            areas.setdefault(a, []).append(g)
+    blocks = []
+    for area in sorted(areas):
+        main_ = [g for g in areas[area] if not GUIDES[g][3]]
+        ind = [g for g in areas[area] if GUIDES[g][3]]
+        rows = []
+        for g in sorted(main_, key=lambda g: GUIDES[g][0].lower()):
+            title, gtype, _, _ = GUIDES[g]
+            prods = ", ".join(f'<a href="products/{s}.html">{esc(BY_SLUG[s]["name"])}</a>' for s in used_by.get(g, []))
+            rows.append([f'<a href="{GUIDE_URL}{g}" target="_blank" rel="noopener">{esc(title)}</a>', esc(gtype), prods or "—"])
+        extra = ""
+        if ind:
+            extra = ('<details><summary>Industry editions (' + str(len(ind)) + ')</summary>'
+                     + guide_list(sorted(ind, key=lambda g: GUIDES[g][0].lower())) + "</details>")
+        blocks.append(f'<section><h2>{esc(area)} <span class="count">{len(areas[area])}</span></h2>'
+                      + table({"head": ["Guide", "Type", "Products on this site"], "rows": rows}) + extra + "</section>")
+    body = f"""    <section class="hero">
+      <p class="eyebrow">Reference architectures</p>
+      <h1>Design patterns and the reference-architecture library</h1>
+      <p class="lede">Palo Alto Networks publishes {len(GUIDES)} validated design, deployment, overview and solution guides.
+      The diagrams below are simplified logical drawings of the designs that span several products; each product page has its
+      own diagrams and design notes. The catalog lists every public guide by solution area, with links to the official pages.</p>
+    </section>
+    <section id="patterns"><h2>Cross-product designs</h2>
+{chr(10).join(pats)}
+    </section>
+{chr(10).join(blocks)}"""
+    return page(f"Reference architectures · {SITE}", body, "architectures",
+                description="Logical diagrams and the full Palo Alto Networks reference-architecture catalog.")
+
+
 def main():
     (ROOT / "products").mkdir(exist_ok=True)
-    written = {"index.html": index_page(), "licensing.html": licensing_page()}
+    written = {"index.html": index_page(), "licensing.html": licensing_page(),
+               "reference-architectures.html": architectures_page()}
     for c in CATEGORIES:
         written[f"{c['slug']}.html"] = category_page(c)
     for p in PRODUCTS:

@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -49,11 +50,54 @@ to have it.</p>
 <section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Strata Logging Service is the <strong>flight recorder in the cloud</strong> for the network security fleet. Every firewall's
 black box streams to one recorder, which is where investigators, dashboards and AI analysis go to replay what happened.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-mgmt-plane">
+<svg viewBox="0 0 760 350" role="img" aria-labelledby="dg-mgmt-plane-t dg-mgmt-plane-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-mgmt-plane-t">Management and logging plane</title>
+<desc id="dg-mgmt-plane-d">Strata Cloud Manager is the single cloud console for NGFWs, VM-Series, Prisma Access, Prisma SD-WAN and Prisma Browser. Every enforcement point sends logs to Strata Logging Service, and Cloud Identity Engine supplies users and groups for policy. Panorama remains an on-premises or cloud-VM alternative for firewalls, and SCM can also give visibility into Panorama-managed firewalls.</desc>
+<defs><marker id="dg-mgmt-plane-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<path class="dg-e dg-mgmt" d="M200.0,46.0 L247.0,46.0" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M331.5,72.0 L132.5,178.6" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M355.3,72.0 L254.9,177.8" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M379.2,72.0 L375.9,177.0" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M403.0,72.0 L496.7,177.8" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M427.7,72.0 L623.3,178.6" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M112.4,290.0 L93.5,230.9" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M144.0,290.0 L203.9,230.1" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-log" d="M150.0,217.1 L517.1,291.2" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-log" d="M295.0,221.9 L539.8,289.2" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-log" d="M430.6,228.0 L571.6,288.8" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-log" d="M544.0,228.0 L603.9,287.9" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-log" d="M661.3,228.0 L639.8,287.2" marker-end="url(#dg-mgmt-plane-a)"/>
+<rect class="dg-n dg-pan" x="20" y="20" width="180" height="52" rx="7"/>
+<text class="dg-t" x="110.0" y="40.0">Cloud Identity Engine</text><text class="dg-s" x="110.0" y="56.0">users and groups</text>
+<rect class="dg-n dg-pan" x="250" y="20" width="260" height="52" rx="7"/>
+<text class="dg-t" x="380.0" y="40.0">Strata Cloud Manager</text><text class="dg-s" x="380.0" y="56.0">policy, config, AIOps, dashboards</text>
+<rect class="dg-n dg-pan" x="20" y="180" width="130" height="48" rx="7"/>
+<text class="dg-t" x="85.0" y="198.0">NGFW</text><text class="dg-s" x="85.0" y="214.0">hardware</text>
+<rect class="dg-n dg-pan" x="165" y="180" width="130" height="48" rx="7"/>
+<text class="dg-t" x="230.0" y="208.0">VM-Series</text>
+<rect class="dg-n dg-pan" x="310" y="180" width="130" height="48" rx="7"/>
+<text class="dg-t" x="375.0" y="208.0">Prisma Access</text>
+<rect class="dg-n dg-pan" x="455" y="180" width="130" height="48" rx="7"/>
+<text class="dg-t" x="520.0" y="198.0">Prisma SD-WAN</text><text class="dg-s" x="520.0" y="214.0">ION devices</text>
+<rect class="dg-n dg-pan" x="600" y="180" width="140" height="48" rx="7"/>
+<text class="dg-t" x="670.0" y="208.0">Prisma Browser</text>
+<rect class="dg-n dg-pan" x="20" y="290" width="200" height="48" rx="7"/>
+<text class="dg-t" x="120.0" y="308.0">Panorama (alternative)</text><text class="dg-s" x="120.0" y="324.0">for firewalls</text>
+<rect class="dg-n dg-pan" x="520" y="290" width="220" height="48" rx="7"/>
+<text class="dg-t" x="630.0" y="308.0">Strata Logging Service</text><text class="dg-s" x="630.0" y="324.0">cloud log store</text>
+<rect class="dg-elb" x="197.1" y="38.0" width="52.8" height="16" rx="3"/><text class="dg-el" x="223.5" y="50.0">identity</text>
+</svg>
+<figcaption><strong>Management and logging plane.</strong> Strata Cloud Manager is the single cloud console for NGFWs, VM-Series, Prisma Access, Prisma SD-WAN and Prisma Browser. Every enforcement point sends logs to Strata Logging Service, and Cloud Identity Engine supplies users and groups for policy. Panorama remains an on-premises or cloud-VM alternative for firewalls, and SCM can also give visibility into Panorama-managed firewalls.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-log" d="M1,4 L25,4"/></svg>Logs and telemetry</span></span></figcaption></figure>
 <ul>
   <li>Under the current license (since October 2024), storage is unlimited and retention is one year, so there's usually no storage to size.</li>
   <li>Legacy sized-storage sizing used the log rate, an average large-log size of about 5,000 bytes (traffic, threat, URL), Prisma Access users and throughput, and the retention target. The SLS Estimator did the math.</li>
   <li>Pick the region to meet data-residency needs, because it can't easily move later.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>In every SCM-based reference design, firewalls, Prisma Access, Prisma Browser and AI Runtime instances send logs to SLS over TLS, which then feeds SCM dashboards and Cortex.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Included in Strata Cloud Manager Pro (unlimited storage, 1-year retention); otherwise a standalone license or an add-on to SCM Essentials.</p>
 <ul>
@@ -61,8 +105,11 @@ black box streams to one recorder, which is where investigators, dashboards and 
   <li>Customers with pre-October 2024 sized-storage licenses migrate automatically (from March 2025) to the new model: unlimited storage and one-year retention, with a 7-day notice.</li>
   <li>Prisma Access requires a Strata Logging Service license. Some Device Security subscriptions require one and others don't.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-oci-design" target="_blank" rel="noopener"><span>Securing Applications in OCI</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-int-and-private-apps-pb-design" target="_blank" rel="noopener"><span>Securing Internet and Private Applications by Using Prisma Browser</span><span class="gt">Design guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a><a class="chip" href="panorama.html">Panorama</a><a class="chip" href="prisma-access.html">Prisma Access</a><a class="chip" href="device-security.html">Device Security (IoT/OT)</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-oci-design" target="_blank" rel="noopener"><span class="title">Securing Applications in OCI: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-int-and-private-apps-pb-design" target="_blank" rel="noopener"><span class="title">Securing Internet and Private Applications by Using Prisma Browser: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/strata-logging-service/activation-and-onboarding/planning/sizing" target="_blank" rel="noopener"><span class="title">Sizing for Strata Logging Service Storage</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/strata-logging-service/activation-and-onboarding/license-overview" target="_blank" rel="noopener"><span class="title">Strata Logging Service License</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
 </ul></section>
@@ -72,6 +119,7 @@ black box streams to one recorder, which is where investigators, dashboards and 
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -79,7 +127,8 @@ black box streams to one recorder, which is where investigators, dashboards and 
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

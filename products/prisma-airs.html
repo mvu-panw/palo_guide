@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -57,13 +58,81 @@ a <strong>background check</strong> before hiring (model scanning), a <strong>su
 them from leaking secrets or following a stranger's instructions (runtime security), and a <strong>mystery shopper</strong> who keeps
 trying to trick them into misbehaving (red teaming).</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-airs-network">
+<svg viewBox="0 0 760 370" role="img" aria-labelledby="dg-airs-network-t dg-airs-network-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-airs-network-t">Prisma AIRS AI Runtime Firewall in AWS</title>
+<desc id="dg-airs-network-d">AI Runtime Security instances sit in a dedicated security VPC behind a Gateway Load Balancer, in an Auto Scaling group spread across availability zones. The transit gateway sends spoke-to-spoke, spoke-to-enterprise and outbound traffic from AI apps and agents through them, so prompts, model responses and tool calls are inspected. The Azure and Google Cloud guides follow the same hub-and-spoke idea with their own load balancers.</desc>
+<defs><marker id="dg-airs-network-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-zone" x="250" y="20" width="260" height="150" rx="10"/><text class="dg-zl" x="260" y="36">Security VPC</text>
+<rect class="dg-zone" x="20" y="180" width="200" height="170" rx="10"/><text class="dg-zl" x="30" y="196">Application VPCs</text>
+<path class="dg-e dg-flow" d="M202.0,237.0 L267.0,239.3" marker-end="url(#dg-airs-network-a)" marker-start="url(#dg-airs-network-a)"/>
+<path class="dg-e dg-flow" d="M201.9,280.9 L267.1,262.5" marker-end="url(#dg-airs-network-a)" marker-start="url(#dg-airs-network-a)"/>
+<path class="dg-e dg-flow" d="M335.9,218.0 L317.3,109.0" marker-end="url(#dg-airs-network-a)" marker-start="url(#dg-airs-network-a)"/>
+<path class="dg-e dg-flow" d="M360.0,75.7 L377.0,72.7" marker-end="url(#dg-airs-network-a)" marker-start="url(#dg-airs-network-a)"/>
+<path class="dg-e dg-flow" d="M359.9,101.3 L377.2,107.7" marker-end="url(#dg-airs-network-a)" marker-start="url(#dg-airs-network-a)"/>
+<path class="dg-e dg-flow" d="M495.0,60.4 L557.0,58.6" marker-end="url(#dg-airs-network-a)"/>
+<path class="dg-e dg-flow" d="M495.0,133.2 L557.0,136.7" marker-end="url(#dg-airs-network-a)"/>
+<path class="dg-e dg-tunnel" d="M558.0,236.4 L413.0,240.1" marker-end="url(#dg-airs-network-a)" marker-start="url(#dg-airs-network-a)"/>
+<path class="dg-e dg-mgmt" d="M510.0,328.0 L530.0,328.0 L530.0,130.0 L498.0,130.0" marker-end="url(#dg-airs-network-a)"/>
+<rect class="dg-n dg-ext" x="268" y="62" width="90" height="44" rx="7"/>
+<text class="dg-t" x="313.0" y="88.0">GWLB</text>
+<rect class="dg-n dg-pan" x="380" y="40" width="115" height="44" rx="7"/>
+<text class="dg-t" x="437.5" y="56.0">AI Runtime</text><text class="dg-s" x="437.5" y="72.0">instance AZ a</text>
+<rect class="dg-n dg-pan" x="380" y="108" width="115" height="44" rx="7"/>
+<text class="dg-t" x="437.5" y="124.0">AI Runtime</text><text class="dg-s" x="437.5" y="140.0">instance AZ b</text>
+<rect class="dg-n dg-ext" x="270" y="220" width="140" height="44" rx="7"/>
+<text class="dg-t" x="340.0" y="246.0">Transit gateway</text>
+<rect class="dg-n dg-ext" x="40" y="210" width="160" height="48" rx="7"/>
+<text class="dg-t" x="120.0" y="228.0">GenAI app</text><text class="dg-s" x="120.0" y="244.0">VMs or containers</text>
+<rect class="dg-n dg-ext" x="40" y="280" width="160" height="48" rx="7"/>
+<text class="dg-t" x="120.0" y="298.0">AI agents</text><text class="dg-s" x="120.0" y="314.0">tools, MCP</text>
+<rect class="dg-n dg-ext" x="560" y="30" width="180" height="52" rx="7"/>
+<text class="dg-t" x="650.0" y="50.0">Model endpoints</text><text class="dg-s" x="650.0" y="66.0">Bedrock, SageMaker, APIs</text>
+<rect class="dg-n dg-ext" x="560" y="120" width="180" height="44" rx="7"/>
+<text class="dg-t" x="650.0" y="146.0">Internet and SaaS tools</text>
+<rect class="dg-n dg-ext" x="560" y="210" width="180" height="48" rx="7"/>
+<text class="dg-t" x="650.0" y="228.0">Enterprise</text><text class="dg-s" x="650.0" y="244.0">VPN, Direct Connect, SASE</text>
+<rect class="dg-n dg-pan" x="270" y="306" width="240" height="44" rx="7"/>
+<text class="dg-t" x="390.0" y="322.0">SCM + Strata Logging Service</text><text class="dg-s" x="390.0" y="338.0">config and AI security logs</text>
+</svg>
+<figcaption><strong>Prisma AIRS AI Runtime Firewall in AWS.</strong> AI Runtime Security instances sit in a dedicated security VPC behind a Gateway Load Balancer, in an Auto Scaling group spread across availability zones. The transit gateway sends spoke-to-spoke, spoke-to-enterprise and outbound traffic from AI apps and agents through them, so prompts, model responses and tool calls are inspected. The Azure and Google Cloud guides follow the same hub-and-spoke idea with their own load balancers.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-tunnel" d="M1,4 L25,4"/></svg>Tunnel / encrypted link</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span></span></figcaption></figure>
+<figure class="diagram" id="dg-airs-api">
+<svg viewBox="0 0 760 280" role="img" aria-labelledby="dg-airs-api-t dg-airs-api-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-airs-api-t">Prisma AIRS AI Runtime API</title>
+<desc id="dg-airs-api-d">The application calls the AI Runtime API (directly or through the Python SDK) before sending a prompt to the model and again before returning the response: sync_scan for real-time paths, async_scan for batches and large payloads. Verdicts, session metadata and transaction IDs flow to Strata Cloud Manager and Strata Logging Service.</desc>
+<defs><marker id="dg-airs-api-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<path class="dg-e dg-flow" d="M162.0,82.0 L217.0,82.0" marker-end="url(#dg-airs-api-a)" marker-start="url(#dg-airs-api-a)"/>
+<path class="dg-e dg-flow" d="M422.0,82.0 L557.0,82.0" marker-end="url(#dg-airs-api-a)" marker-start="url(#dg-airs-api-a)"/>
+<path class="dg-e dg-flow" d="M320.0,116.0 L320.0,193.0" marker-end="url(#dg-airs-api-a)" marker-start="url(#dg-airs-api-a)"/>
+<path class="dg-e dg-log" d="M420.0,224.0 L497.0,224.0" marker-end="url(#dg-airs-api-a)"/>
+<rect class="dg-n dg-ext" x="20" y="60" width="140" height="44" rx="7"/>
+<text class="dg-t" x="90.0" y="86.0">User</text>
+<rect class="dg-n dg-ext" x="220" y="50" width="200" height="64" rx="7"/>
+<text class="dg-t" x="320.0" y="76.0">Your AI app or agent</text><text class="dg-s" x="320.0" y="92.0">AI Runtime SDK</text>
+<rect class="dg-n dg-ext" x="560" y="50" width="180" height="64" rx="7"/>
+<text class="dg-t" x="650.0" y="76.0">LLM</text><text class="dg-s" x="650.0" y="92.0">any provider</text>
+<rect class="dg-n dg-pan" x="220" y="196" width="200" height="56" rx="7"/>
+<text class="dg-t" x="320.0" y="218.0">AI Runtime API</text><text class="dg-s" x="320.0" y="234.0">sync_scan / async_scan</text>
+<rect class="dg-n dg-pan" x="500" y="196" width="240" height="56" rx="7"/>
+<text class="dg-t" x="620.0" y="218.0">SCM + Strata Logging Service</text><text class="dg-s" x="620.0" y="234.0">verdicts, transaction IDs</text>
+<rect class="dg-elb" x="168.7" y="74.0" width="41.6" height="16" rx="3"/><text class="dg-el" x="189.5" y="86.0">prompt</text>
+<rect class="dg-elb" x="446.3" y="74.0" width="86.4" height="16" rx="3"/><text class="dg-el" x="489.5" y="86.0">allowed prompt</text>
+<rect class="dg-elb" x="248.8" y="146.5" width="142.4" height="16" rx="3"/><text class="dg-el" x="320.0" y="158.5">scan prompt and response</text>
+</svg>
+<figcaption><strong>Prisma AIRS AI Runtime API.</strong> The application calls the AI Runtime API (directly or through the Python SDK) before sending a prompt to the model and again before returning the response: sync_scan for real-time paths, async_scan for batches and large payloads. Verdicts, session metadata and transaction IDs flow to Strata Cloud Manager and Strata Logging Service.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-log" d="M1,4 L25,4"/></svg>Logs and telemetry</span></span></figcaption></figure>
 <ul>
   <li><strong>Network intercept vs. API intercept:</strong> network intercept protects AI traffic without code changes and adds network segmentation (VMs and containers, east-west). API intercept suits developers who want protection inside the app, any model, or SaaS and low-code agents. Many customers use both.</li>
   <li>Network intercept is sized like a software NGFW: vCPUs per instance times the number of instances in the deployment profile.</li>
   <li>API intercept is sized by monthly tokens, in billions; one token equals four characters of scanned text.</li>
   <li>Start with discovery to map which apps call which models and data, then place intercepts where the risk is.</li>
   <li>Securing <em>employee use</em> of public GenAI apps is a different problem; that's <a href="ai-access-security.html">AI Access Security</a>. AI coding agents on laptops are covered by <a href="cortex-aes.html">Agentic Endpoint Security</a>.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li><strong>Network intercept (AI Runtime Firewall)</strong> needs no code changes; it works where AI traffic crosses a network you control. <strong>API intercept</strong> is for apps you build, and it also covers serverless or SaaS hosting where you can't place a firewall.</li>
+  <li>In AWS the guides deploy everything in one account: a security VPC with GWLB, an Auto Scaling group of two instances (one per zone) with TCP 443 health checks, and SCM's deployment workflow generating Terraform and Helm.</li>
+  <li>API intercept: use a consistent application name and the <code>tr_id</code> field so scans are easy to filter in SCM, and handle the SDK's exception types so a scan failure doesn't break the app.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Bring-your-own license funded by Software NGFW credits: deployment profiles for network intercept (vCPUs × instances) and monthly token quotas for API intercept.</p>
 <ul>
@@ -72,11 +141,18 @@ trying to trick them into misbehaving (red teaming).</p></div></section>
   <li>Per the activation guide, the network intercept instance license bundles CDSS (Advanced Threat Prevention, Advanced URL Filtering, Advanced WildFire, Advanced DNS Security, Enterprise DLP), Cloud Identity Engine and Strata Cloud Manager Pro. The API license includes SCM Pro, Enterprise DLP and Strata Logging Service.</li>
   <li>Existing CN-Series credits can be moved to a Prisma AIRS deployment profile; there's a documented migration path.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-generative-ai-overview" target="_blank" rel="noopener"><span>Securing AI Applications and Agents</span><span class="gt">Overview</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-gen-ai-apps-in-aws-design-guide" target="_blank" rel="noopener"><span>Securing AI Applications in AWS by Using AI Runtime Firewall</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-gen-ai-apps-in-azure-design-guide" target="_blank" rel="noopener"><span>Securing AI Applications in Azure by Using AI Runtime Firewall</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/gcp-ai-runtime-security-design-guide" target="_blank" rel="noopener"><span>Securing AI Applications in Google Cloud by Using AI Runtime Firewall</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-ai-apps-ai-runtime-api-design" target="_blank" rel="noopener"><span>Securing AI Applications with AI Runtime API</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/sec-containerized-apps-prisma-airs-des" target="_blank" rel="noopener"><span>Securing Containerized Applications in Kubernetes by Using Prisma AIRS</span><span class="gt">Design guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="ai-access-security.html">AI Access Security</a><a class="chip" href="cortex-aes.html">Agentic Endpoint Security (AES)</a><a class="chip" href="vm-series.html">VM-Series</a><a class="chip" href="cn-series.html">CN-Series</a><a class="chip" href="cortex-cloud.html">Cortex Cloud</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/cn-series/activation-and-onboarding/license-the-cn-series-firewall/migrate-cn-series-firewall-to-prisma-airs" target="_blank" rel="noopener"><span class="title">Migrate Your CN-Series Firewall to Prisma AIRS Network Intercept</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><span class="item"><span class="title">Prisma AIRS AI Runtime Security datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
   <li><a href="https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/prisma-airs-licenses" target="_blank" rel="noopener"><span class="title">Prisma AIRS Licenses</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-generative-ai-overview" target="_blank" rel="noopener"><span class="title">Securing AI Applications and Agents: Overview</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-gen-ai-apps-in-aws-design-guide" target="_blank" rel="noopener"><span class="title">Securing AI Applications in AWS by Using AI Runtime Firewall: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-gen-ai-apps-in-azure-design-guide" target="_blank" rel="noopener"><span class="title">Securing AI Applications in Azure by Using AI Runtime Firewall: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/gcp-ai-runtime-security-design-guide" target="_blank" rel="noopener"><span class="title">Securing AI Applications in Google Cloud by Using AI Runtime Firewall: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-ai-apps-ai-runtime-api-design" target="_blank" rel="noopener"><span class="title">Securing AI Applications with AI Runtime API: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/sec-containerized-apps-prisma-airs-des" target="_blank" rel="noopener"><span class="title">Securing Containerized Applications in Kubernetes by Using Prisma AIRS: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="next" href="ai-access-security.html"><span class="dir">Next →</span>AI Access Security</a></nav>
       </div>
@@ -84,6 +160,7 @@ trying to trick them into misbehaving (red teaming).</p></div></section>
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -91,7 +168,8 @@ trying to trick them into misbehaving (red teaming).</p></div></section>
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

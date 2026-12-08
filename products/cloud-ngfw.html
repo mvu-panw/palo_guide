@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -50,12 +51,80 @@ get App-ID, threat prevention and URL filtering, managed through the Cloud NGFW 
 you need protection and pay by the hour and by the distance (gigabytes). Someone else handles the oil changes, spare tires and
 extra cars at rush hour.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-cloudngfw-aws">
+<svg viewBox="0 0 760 420" role="img" aria-labelledby="dg-cloudngfw-aws-t dg-cloudngfw-aws-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-cloudngfw-aws-t">Cloud NGFW for AWS: combined model</title>
+<desc id="dg-cloudngfw-aws-d">Cloud NGFW runs in a Palo Alto Networks-managed account, and you steer traffic to it through NGFW endpoints (GWLB endpoints) in your VPCs over AWS PrivateLink. In the combined model, inbound traffic is inspected by an endpoint in each application VPC, while east-west and outbound traffic go through the transit gateway to endpoints in an inspection VPC. The centralized model instead brings inbound traffic into the security VPC first.</desc>
+<defs><marker id="dg-cloudngfw-aws-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-zone" x="20" y="70" width="330" height="150" rx="10"/><text class="dg-zl" x="30" y="86">Application VPC</text>
+<rect class="dg-zone" x="420" y="16" width="320" height="120" rx="10"/><text class="dg-zl" x="430" y="32">Palo Alto Networks-managed</text>
+<rect class="dg-zone" x="420" y="190" width="320" height="110" rx="10"/><text class="dg-zl" x="430" y="206">Inspection VPC</text>
+<path class="dg-e dg-flow" d="M265.0,50.0 L265.0,107.0" marker-end="url(#dg-cloudngfw-aws-a)"/>
+<path class="dg-e dg-flow" d="M200.0,132.0 L183.0,132.0" marker-end="url(#dg-cloudngfw-aws-a)"/>
+<path class="dg-e dg-tunnel" d="M332.0,117.6 L447.1,92.9" marker-end="url(#dg-cloudngfw-aws-a)" marker-start="url(#dg-cloudngfw-aws-a)"/>
+<path class="dg-e dg-flow" d="M133.9,155.4 L240.4,259.9" marker-end="url(#dg-cloudngfw-aws-a)" marker-start="url(#dg-cloudngfw-aws-a)"/>
+<path class="dg-e dg-flow" d="M162.0,284.0 L197.0,284.0" marker-end="url(#dg-cloudngfw-aws-a)" marker-start="url(#dg-cloudngfw-aws-a)"/>
+<path class="dg-e dg-flow" d="M332.0,276.8 L447.0,264.4" marker-end="url(#dg-cloudngfw-aws-a)" marker-start="url(#dg-cloudngfw-aws-a)"/>
+<path class="dg-e dg-tunnel" d="M573.9,226.1 L541.9,100.9" marker-end="url(#dg-cloudngfw-aws-a)" marker-start="url(#dg-cloudngfw-aws-a)"/>
+<path class="dg-e dg-mgmt" d="M710.0,382.0 L730.0,382.0 L730.0,74.0 L623.0,74.0" marker-end="url(#dg-cloudngfw-aws-a)"/>
+<rect class="dg-n dg-ext" x="200" y="14" width="130" height="36" rx="7"/>
+<text class="dg-t" x="265.0" y="36.0">Internet</text>
+<rect class="dg-n dg-ext" x="40" y="110" width="140" height="44" rx="7"/>
+<text class="dg-t" x="110.0" y="126.0">App subnet</text><text class="dg-s" x="110.0" y="142.0">LB + workloads</text>
+<rect class="dg-n dg-pan" x="200" y="110" width="130" height="44" rx="7"/>
+<text class="dg-t" x="265.0" y="136.0">NGFW endpoint</text>
+<rect class="dg-n dg-pan" x="450" y="50" width="170" height="48" rx="7"/>
+<text class="dg-t" x="535.0" y="68.0">Cloud NGFW resource</text><text class="dg-s" x="535.0" y="84.0">scales automatically</text>
+<rect class="dg-n dg-pan" x="450" y="228" width="260" height="44" rx="7"/>
+<text class="dg-t" x="580.0" y="244.0">NGFW endpoints</text><text class="dg-s" x="580.0" y="260.0">east-west and outbound</text>
+<rect class="dg-n dg-ext" x="200" y="262" width="130" height="44" rx="7"/>
+<text class="dg-t" x="265.0" y="288.0">Transit gateway</text>
+<rect class="dg-n dg-ext" x="20" y="262" width="140" height="44" rx="7"/>
+<text class="dg-t" x="90.0" y="288.0">Other VPCs</text>
+<rect class="dg-n dg-pan" x="450" y="360" width="260" height="44" rx="7"/>
+<text class="dg-t" x="580.0" y="376.0">Rulestacks, Panorama or SCM</text><text class="dg-s" x="580.0" y="392.0">policy management</text>
+<rect class="dg-elb" x="241.4" y="70.5" width="47.2" height="16" rx="3"/><text class="dg-el" x="265.0" y="82.5">inbound</text>
+<rect class="dg-elb" x="354.7" y="97.3" width="69.6" height="16" rx="3"/><text class="dg-el" x="389.5" y="109.3">PrivateLink</text>
+<rect class="dg-elb" x="523.1" y="155.5" width="69.6" height="16" rx="3"/><text class="dg-el" x="557.9" y="167.5">PrivateLink</text>
+</svg>
+<figcaption><strong>Cloud NGFW for AWS: combined model.</strong> Cloud NGFW runs in a Palo Alto Networks-managed account, and you steer traffic to it through NGFW endpoints (GWLB endpoints) in your VPCs over AWS PrivateLink. In the combined model, inbound traffic is inspected by an endpoint in each application VPC, while east-west and outbound traffic go through the transit gateway to endpoints in an inspection VPC. The centralized model instead brings inbound traffic into the security VPC first.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-tunnel" d="M1,4 L25,4"/></svg>Tunnel / encrypted link</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span></span></figcaption></figure>
+<figure class="diagram" id="dg-cloudngfw-azure">
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="dg-cloudngfw-azure-t dg-cloudngfw-azure-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-cloudngfw-azure-t">Cloud NGFW for Azure: Virtual WAN and VNet designs</title>
+<desc id="dg-cloudngfw-azure-d">In the Virtual WAN design, Cloud NGFW sits in the vWAN hub and routing intent sends private and internet traffic through it. In the VNet design, it sits in a hub VNet (at least a /25 with two /26 subnets, one public and one private) and user-defined routes on spoke subnets point to its private IP. The two designs are alternatives, chosen by whether the customer runs Virtual WAN.</desc>
+<defs><marker id="dg-cloudngfw-azure-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-zone" x="230" y="30" width="300" height="170" rx="10"/><text class="dg-zl" x="240" y="46">Virtual WAN hub (or hub VNet)</text>
+<path class="dg-e dg-flow" d="M182.0,75.5 L267.0,89.4" marker-end="url(#dg-cloudngfw-azure-a)" marker-start="url(#dg-cloudngfw-azure-a)"/>
+<path class="dg-e dg-flow" d="M182.0,132.0 L267.0,121.7" marker-end="url(#dg-cloudngfw-azure-a)" marker-start="url(#dg-cloudngfw-azure-a)"/>
+<path class="dg-e dg-tunnel" d="M147.8,219.1 L318.8,137.3" marker-end="url(#dg-cloudngfw-azure-a)" marker-start="url(#dg-cloudngfw-azure-a)"/>
+<path class="dg-e dg-flow" d="M490.0,97.8 L577.0,89.7" marker-end="url(#dg-cloudngfw-azure-a)"/>
+<path class="dg-e dg-mgmt" d="M598.3,200.0 L449.2,137.2" marker-end="url(#dg-cloudngfw-azure-a)"/>
+<rect class="dg-n dg-ext" x="20" y="40" width="160" height="44" rx="7"/>
+<text class="dg-t" x="100.0" y="66.0">Spoke VNet 1</text>
+<rect class="dg-n dg-ext" x="20" y="120" width="160" height="44" rx="7"/>
+<text class="dg-t" x="100.0" y="146.0">Spoke VNet 2</text>
+<rect class="dg-n dg-ext" x="20" y="220" width="160" height="44" rx="7"/>
+<text class="dg-t" x="100.0" y="236.0">Branches</text><text class="dg-s" x="100.0" y="252.0">VPN, ExpressRoute</text>
+<rect class="dg-n dg-pan" x="270" y="80" width="220" height="56" rx="7"/>
+<text class="dg-t" x="380.0" y="102.0">Cloud NGFW</text><text class="dg-s" x="380.0" y="118.0">routing intent or UDRs</text>
+<rect class="dg-n dg-ext" x="580" y="60" width="160" height="44" rx="7"/>
+<text class="dg-t" x="660.0" y="86.0">Internet</text>
+<rect class="dg-n dg-pan" x="580" y="200" width="160" height="52" rx="7"/>
+<text class="dg-t" x="660.0" y="220.0">Panorama or Azure</text><text class="dg-s" x="660.0" y="236.0">policy + Log Analytics</text>
+</svg>
+<figcaption><strong>Cloud NGFW for Azure: Virtual WAN and VNet designs.</strong> In the Virtual WAN design, Cloud NGFW sits in the vWAN hub and routing intent sends private and internet traffic through it. In the VNet design, it sits in a hub VNet (at least a /25 with two /26 subnets, one public and one private) and user-defined routes on spoke subnets point to its private IP. The two designs are alternatives, chosen by whether the customer runs Virtual WAN.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-flow" d="M1,4 L25,4"/></svg>Traffic</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-tunnel" d="M1,4 L25,4"/></svg>Tunnel / encrypted link</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span></span></figcaption></figure>
 <ul>
   <li>Choose it when the customer is cloud-first and wants the firewall to behave like a native cloud service. Choose VM-Series when they need full control of instances, custom routing, or a feature only VM-Series has.</li>
   <li>Deploy either centrally (one inspection point for many VPCs/VNets) or distributed (per VPC/VNet). The cloud's networking design drives the choice.</li>
   <li>Estimate cost with the official AWS and Azure <strong>pricing estimators</strong>. Cost is driven by resource-hours, gigabytes processed, and which add-ons are on.</li>
   <li>Logging to Strata Logging Service scales automatically with Cloud NGFW on AWS; there's no storage to size.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li><strong>AWS combined vs. centralized:</strong> combined inspects inbound traffic in each app VPC (less transit gateway traffic, and few changes for existing apps that have an internet gateway); centralized gives one entry point for all inbound traffic, which some compliance rules require.</li>
+  <li>NGFW endpoints are per availability zone, can live in a different VPC or account from the firewall, and reach it over PrivateLink. You can also protect an isolated VPC with endpoints alone.</li>
+  <li><strong>Azure:</strong> choose the Virtual WAN design (routing intent) if the customer runs vWAN; otherwise use the hub VNet design with UDRs. The hub VNet needs at least a /25, with /26 public and private subnets.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Pay-as-you-go through the AWS or Azure marketplace (resource-hours plus per-GB traffic, plus add-ons), or prepaid Software NGFW credits with PAYG for overage.</p>
 <ul>
@@ -66,12 +135,18 @@ extra cars at rush hour.</p></div></section>
   <li><strong>Cloud NGFW for AWS change:</strong> from September 1, 2026, standard DNS Security and WildFire can't be bought for new deployments. Advanced WildFire and Advanced DNS Security are billed as integrated add-ons at 30% of the base firewall credits.</li>
   <li>Advanced URL Filtering capabilities are included with Cloud NGFW for AWS; on Azure it's a subscription.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/cloud-ngfw-for-aws-design-guide" target="_blank" rel="noopener"><span>Securing Applications with Cloud NGFW for AWS</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/cloud-ngfw-for-aws-deployment-guide" target="_blank" rel="noopener"><span>Securing Applications with Cloud NGFW for AWS</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-apps-with-cloud-ngfw-for-azure-design-guide" target="_blank" rel="noopener"><span>Securing Applications with Cloud NGFW for Azure</span><span class="gt">Design guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-apps-with-cloud-ngfw-for-azure-dep-guide-vnet" target="_blank" rel="noopener"><span>Securing Applications with Cloud NGFW for Azure—Virtual Network Design</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-apps-with-cloud-ngfw-for-azure-dep-guide-vwan" target="_blank" rel="noopener"><span>Securing Applications with Cloud NGFW for Azure—Virtual WAN Design</span><span class="gt">Deployment guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="vm-series.html">VM-Series</a><a class="chip" href="strata-cloud-manager.html">Strata Cloud Manager</a><a class="chip" href="panorama.html">Panorama</a><a class="chip" href="advanced-wildfire.html">Advanced WildFire</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
   <li><a href="https://docs.paloaltonetworks.com/advanced-url-filtering/administration/configuring-url-filtering/activate-url-filtering-license" target="_blank" rel="noopener"><span class="title">Activate Advanced URL Filtering License</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/cloud-ngfw-aws/reference/pricing" target="_blank" rel="noopener"><span class="title">Cloud NGFW for AWS Pricing</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/cloud-ngfw-azure/reference/cloud-ngfw-for-azure-pricing" target="_blank" rel="noopener"><span class="title">Cloud NGFW for Azure Pricing</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
   <li><a href="https://docs.paloaltonetworks.com/cloud-ngfw-aws/reference/credit-distribution/cloud-ngfw-procurement-and-management-with-software-ngfw-credits" target="_blank" rel="noopener"><span class="title">Cloud NGFW Procurement and Management with Software NGFW Credits</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/cloud-ngfw-for-aws-deployment-guide" target="_blank" rel="noopener"><span class="title">Securing Applications with Cloud NGFW for AWS: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/cloud-ngfw-for-aws-design-guide" target="_blank" rel="noopener"><span class="title">Securing Applications with Cloud NGFW for AWS: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-apps-with-cloud-ngfw-for-azure-design-guide" target="_blank" rel="noopener"><span class="title">Securing Applications with Cloud NGFW for Azure: Design Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-apps-with-cloud-ngfw-for-azure-dep-guide-vnet" target="_blank" rel="noopener"><span class="title">Securing Applications with Cloud NGFW for Azure—Virtual Network Design: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-apps-with-cloud-ngfw-for-azure-dep-guide-vwan" target="_blank" rel="noopener"><span class="title">Securing Applications with Cloud NGFW for Azure—Virtual WAN Design: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="cn-series.html"><span class="dir">← Previous</span>CN-Series</a><a class="next" href="panorama.html"><span class="dir">Next →</span>Panorama</a></nav>
       </div>
@@ -79,6 +154,7 @@ extra cars at rush hour.</p></div></section>
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -86,7 +162,8 @@ extra cars at rush hour.</p></div></section>
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

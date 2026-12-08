@@ -24,6 +24,7 @@
       <a href="../security-operations.html">Security Operations</a>
       <a href="../identity-security.html">Identity Security</a>
       <a href="../unit-42.html">Unit 42</a>
+      <a href="../reference-architectures.html">Architectures</a>
       <a href="../licensing.html">Licensing</a>
     </nav>
   </header>
@@ -54,12 +55,56 @@ migrated to SCM licenses automatically.</p>
 built-in operations analyst</strong>: someone who notices a store's freezer is about to fail (health forecasting), points out
 policies that break best practice, and tells you which software version each branch should upgrade to.</p></div></section>
 <section id="design"><h2>Design and sizing</h2><div class="prose">
+<figure class="diagram" id="dg-mgmt-plane">
+<svg viewBox="0 0 760 350" role="img" aria-labelledby="dg-mgmt-plane-t dg-mgmt-plane-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-mgmt-plane-t">Management and logging plane</title>
+<desc id="dg-mgmt-plane-d">Strata Cloud Manager is the single cloud console for NGFWs, VM-Series, Prisma Access, Prisma SD-WAN and Prisma Browser. Every enforcement point sends logs to Strata Logging Service, and Cloud Identity Engine supplies users and groups for policy. Panorama remains an on-premises or cloud-VM alternative for firewalls, and SCM can also give visibility into Panorama-managed firewalls.</desc>
+<defs><marker id="dg-mgmt-plane-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<path class="dg-e dg-mgmt" d="M200.0,46.0 L247.0,46.0" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M331.5,72.0 L132.5,178.6" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M355.3,72.0 L254.9,177.8" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M379.2,72.0 L375.9,177.0" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M403.0,72.0 L496.7,177.8" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M427.7,72.0 L623.3,178.6" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M112.4,290.0 L93.5,230.9" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-mgmt" d="M144.0,290.0 L203.9,230.1" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-log" d="M150.0,217.1 L517.1,291.2" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-log" d="M295.0,221.9 L539.8,289.2" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-log" d="M430.6,228.0 L571.6,288.8" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-log" d="M544.0,228.0 L603.9,287.9" marker-end="url(#dg-mgmt-plane-a)"/>
+<path class="dg-e dg-log" d="M661.3,228.0 L639.8,287.2" marker-end="url(#dg-mgmt-plane-a)"/>
+<rect class="dg-n dg-pan" x="20" y="20" width="180" height="52" rx="7"/>
+<text class="dg-t" x="110.0" y="40.0">Cloud Identity Engine</text><text class="dg-s" x="110.0" y="56.0">users and groups</text>
+<rect class="dg-n dg-pan" x="250" y="20" width="260" height="52" rx="7"/>
+<text class="dg-t" x="380.0" y="40.0">Strata Cloud Manager</text><text class="dg-s" x="380.0" y="56.0">policy, config, AIOps, dashboards</text>
+<rect class="dg-n dg-pan" x="20" y="180" width="130" height="48" rx="7"/>
+<text class="dg-t" x="85.0" y="198.0">NGFW</text><text class="dg-s" x="85.0" y="214.0">hardware</text>
+<rect class="dg-n dg-pan" x="165" y="180" width="130" height="48" rx="7"/>
+<text class="dg-t" x="230.0" y="208.0">VM-Series</text>
+<rect class="dg-n dg-pan" x="310" y="180" width="130" height="48" rx="7"/>
+<text class="dg-t" x="375.0" y="208.0">Prisma Access</text>
+<rect class="dg-n dg-pan" x="455" y="180" width="130" height="48" rx="7"/>
+<text class="dg-t" x="520.0" y="198.0">Prisma SD-WAN</text><text class="dg-s" x="520.0" y="214.0">ION devices</text>
+<rect class="dg-n dg-pan" x="600" y="180" width="140" height="48" rx="7"/>
+<text class="dg-t" x="670.0" y="208.0">Prisma Browser</text>
+<rect class="dg-n dg-pan" x="20" y="290" width="200" height="48" rx="7"/>
+<text class="dg-t" x="120.0" y="308.0">Panorama (alternative)</text><text class="dg-s" x="120.0" y="324.0">for firewalls</text>
+<rect class="dg-n dg-pan" x="520" y="290" width="220" height="48" rx="7"/>
+<text class="dg-t" x="630.0" y="308.0">Strata Logging Service</text><text class="dg-s" x="630.0" y="324.0">cloud log store</text>
+<rect class="dg-elb" x="197.1" y="38.0" width="52.8" height="16" rx="3"/><text class="dg-el" x="223.5" y="50.0">identity</text>
+</svg>
+<figcaption><strong>Management and logging plane.</strong> Strata Cloud Manager is the single cloud console for NGFWs, VM-Series, Prisma Access, Prisma SD-WAN and Prisma Browser. Every enforcement point sends logs to Strata Logging Service, and Cloud Identity Engine supplies users and groups for policy. Panorama remains an on-premises or cloud-VM alternative for firewalls, and SCM can also give visibility into Panorama-managed firewalls.<span class="legend"><span class="lg"><span class="sw dg-pan"></span>Palo Alto Networks</span><span class="lg"><span class="sw dg-ext"></span>Customer or third party</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-mgmt" d="M1,4 L25,4"/></svg>Management / config</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><path class="dg-e dg-log" d="M1,4 L25,4"/></svg>Logs and telemetry</span></span></figcaption></figure>
 <ul>
   <li>SCM works per tenant (tenant service group). Choose the <strong>region</strong> for logs and data at activation.</li>
   <li>It can manage firewalls directly, or give AIOps visibility to firewalls that are still managed by Panorama, so the move from Panorama can be gradual.</li>
   <li>Prisma Access managed by SCM <em>requires</em> SCM (Essentials at minimum) and Strata Logging Service.</li>
   <li>Some features (Command Center visibility, many analytics) need firewall logs in Strata Logging Service. That's included with Pro and a paid add-on with Essentials.</li>
-</ul></div></section>
+</ul>
+<h3>From the reference architectures</h3><ul>
+  <li>The newer reference architectures (AWS, Azure, Google Cloud, OCI, branch, SASE, AI Runtime) default to SCM, with Panorama as the alternative. VM-Series bootstrap data tells a new firewall which SCM folder to join.</li>
+  <li>SCM also hosts Next-Gen Trust Security (certificate lifecycle) and the AI Runtime Security deployment workflow, which generates Terraform templates and Helm charts.</li>
+</ul>
+</div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> Essentials is free with NGFW and Prisma Access; Pro is a paid upgrade that adds AIOps, ADEM and Strata Logging Service with 1-year retention.</p>
 <div class="table-wrap"><table><thead><tr><th></th><th>Essentials</th><th>Pro</th></tr></thead><tbody>
@@ -73,8 +118,13 @@ policies that break best practice, and tells you which software version each bra
   <li>Activating Device Security automatically creates an SCM Essentials instance if the tenant doesn't have one.</li>
   <li>VM-Series funded by Software NGFW credits can be licensed for SCM through the credit pool.</li>
 </ul></div></section>
+<section id="architectures"><h2>Reference architectures</h2><p class="note">Public design, deployment and solution guides that cover this product.</p><ul class="ra-list"><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-in-aws-centralized-scm-deployment-guide" target="_blank" rel="noopener"><span>Securing Applications in AWS—Centralized Design with Strata Cloud Manager</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/securing-branch-ons-security-and-SCM-deployment-guide" target="_blank" rel="noopener"><span>Securing the Branch with On-Premises Network Security and Strata Cloud Manager</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/azure-strata-cm-deployment-guide" target="_blank" rel="noopener"><span>Securing Applications in Azure with VM-Series Firewalls and Strata Cloud Manager</span><span class="gt">Deployment guide</span></a></li><li><a href="https://www.paloaltonetworks.com/resources/guides/cert-lifecycle-mgmt-using-next-gen-trust-security" target="_blank" rel="noopener"><span>Certificate Lifecycle Management Using Next-Generation Trust Security</span><span class="gt">Solution guide</span></a></li></ul></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="panorama.html">Panorama</a><a class="chip" href="strata-logging-service.html">Strata Logging Service</a><a class="chip" href="adem.html">Autonomous DEM (ADEM)</a><a class="chip" href="next-gen-trust-security.html">Next-Generation Trust Security</a><a class="chip" href="prisma-access.html">Prisma Access</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/cert-lifecycle-mgmt-using-next-gen-trust-security" target="_blank" rel="noopener"><span class="title">Certificate Lifecycle Management Using Next-Generation Trust Security: Solution Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-applications-in-aws-centralized-scm-deployment-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in AWS—Centralized Design with Strata Cloud Manager: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/azure-strata-cm-deployment-guide" target="_blank" rel="noopener"><span class="title">Securing Applications in Azure with VM-Series Firewalls and Strata Cloud Manager: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/guides/securing-branch-ons-security-and-SCM-deployment-guide" target="_blank" rel="noopener"><span class="title">Securing the Branch with On-Premises Network Security and Strata Cloud Manager: Deployment Guide</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><span class="item"><span class="title">Strata Cloud Manager datasheet</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
   <li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/activation-and-onboarding/strata-cloud-manager-licenses-and-support" target="_blank" rel="noopener"><span class="title">Strata Cloud Manager Licenses</span><span class="meta">docs.paloaltonetworks.com</span></a></li>
 </ul></section>
@@ -84,6 +134,7 @@ policies that break best practice, and tells you which software version each bra
 <li><a href="#analogy">The analogy</a></li>
 <li><a href="#design">Design and sizing</a></li>
 <li><a href="#licensing">How it's licensed</a></li>
+<li><a href="#architectures">Reference architectures</a></li>
 <li><a href="#related">Related products</a></li>
 <li><a href="#sources">Sources</a></li></ol></aside>
     </div>
@@ -91,7 +142,8 @@ policies that break best practice, and tells you which software version each bra
   <footer>
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
-    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages plus public datasheets, checked December 8, 2026.
+    <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
+    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>
