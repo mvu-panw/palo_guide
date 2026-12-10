@@ -46,9 +46,11 @@ td.c, th.c { text-align: center; }
 .banner { background: #b3261e; color: #fff; font-weight: 700; text-align: center; padding: 4px; margin-bottom: 8px;
           font-size: 9pt; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.src { font-size: 7.8pt; color: #444; columns: 2; column-gap: 18px; }
+.src { font-size: 7.8pt; color: #333; padding-left: 20px; }
 .src a { color: #0b4f8a; }
+.src .u { color: #555; word-break: break-all; }
 .src li { margin: 0; }
+.cite { font-size: 6.5pt; color: #0b4f8a; margin-left: 1px; }
 .foot { font-size: 7.5pt; color: #667; margin-top: 8px; }
 .pb { break-before: page; }
 """
@@ -75,7 +77,7 @@ SOURCES = [
     ("Unit 42 Managed Threat Hunting", W + "unit42/respond/managed-threat-hunting"),
     ("Unit 42 Managed XSIAM solution brief", W + "resources/datasheets/unit42-managed-xsiam"),
     ("Unit 42 Managed Agentic Endpoint Security", W + "unit42/respond/managed-agentic-endpoint-security"),
-    ("Cortex XDR datasheet (XDR Prevent vs. XDR Pro add-on table)", None),
+    ("Cortex XDR datasheet (XDR Prevent vs. XDR Pro add-on table)", W + "content/dam/pan/en_US/assets/pdf/datasheets/cortex-xdr.pdf"),
     ("Managed threat hunting (Cortex XDR docs)", D + "cortex-xdr/insights-and-tips-cortex-xdr/security-operations-and-response/managed-threat-hunting"),
     ("About managed threat hunting (Cortex XSIAM docs)", D + "cortex-xsiam/configure-cortex-xsiam/multi-tenant/about-managed-threat-hunting"),
     ("Managed Services in Cortex XDR", D + "cortex-xdr/detect-investigate-and-respond-to-threats/managed-services-in-cortex-xdr"),
@@ -102,7 +104,7 @@ def build(i, extra=None):
 <h1>Unit 42 Managed Services cheat sheet: MDR, MTH and Managed XSIAM</h1>
 <p class="sub">What each service includes, how it's licensed, what a customer needs before starting, and how it relates
 to third-party SOC tools. {"Public and internal sources" if i else "Built from public Palo Alto Networks sources"};
-checked December 2026. Commercial terms change, so confirm SKUs and terms with the account team before quoting.</p>
+checked December 2026. Numbers in brackets point to the sources on the last page. Service details change, so confirm specifics with your Palo Alto Networks account team or the current service description.</p>
 
 <h2>1. The portfolio at a glance</h2>
 """)
@@ -112,24 +114,24 @@ checked December 2026. Commercial terms change, so confirm SKUs and terms with t
             ["<strong>Managed Threat Hunting (MTH)</strong>", "Cortex XDR or XSIAM (add-on)",
              "24/7 proactive hunting by Unit 42 across endpoint, network, cloud and identity data (third-party telemetry "
              "included). Threat reports, impact reports on emerging threats, direct access to hunters. Hunting and "
-             "reporting; managed response comes with MDR.",
+             "reporting; managed response comes with MDR.<sup class=cite>[3]</sup><sup class=cite>[7]</sup>",
              "Teams that run their own SOC but want expert hunting on top"],
             ["<strong>Managed Detection and Response (MDR)</strong>", "Cortex XDR Pro (add-on); also offered on XSIAM",
              "Everything in MTH, plus 24/7 monitoring, triage, investigation, containment and remediation, threat and "
-             "posture reporting.",
+             "posture reporting.<sup class=cite>[1]</sup><sup class=cite>[2]</sup>",
              "XDR customers without 24/7 SOC coverage"],
             ["<strong>Managed XSIAM Pro</strong>", "Cortex XSIAM",
              "MDR plus full-cycle response across <em>all</em> data sources in XSIAM (including third-party EDR), "
              "monitoring of customer-created correlation rules, rule deployment for emerging threats, data health "
-             "checks and tuning, 250-hour Breach Response Guarantee.",
+             "checks and tuning, 250-hour Breach Response Guarantee.<sup class=cite>[4]</sup>",
              "XSIAM customers with many third-party sources or custom rules"],
             ["<strong>Managed XSIAM Premium</strong>", "Cortex XSIAM",
              "Pro plus a designated threat hunter and a designated SOC engineer: data-source mapping, custom correlation "
-             "rules, custom playbooks.",
+             "rules, custom playbooks.<sup class=cite>[4]</sup>",
              "XSIAM customers who need SOC engineering, not just monitoring"],
             ["<strong>Managed Agentic Endpoint Security</strong>", "Cortex Agentic Endpoint Security (AES)",
              "24/7 monitoring, investigation and response for AI agents and tools on endpoints, AI-focused hunting, "
-             "AI posture and threat impact reports, policy guidance.",
+             "AI posture and threat impact reports, policy guidance.<sup class=cite>[5]</sup>",
              "Customers rolling out AI agents and coding assistants on endpoints"],
         ], center_from=9))
     parts.append(internal(extra.get("portfolio", ""), i))
@@ -137,7 +139,7 @@ checked December 2026. Commercial terms change, so confirm SKUs and terms with t
     parts.append("""
 <h2>2. What each MDR service includes</h2>
 <div class="cols"><div>
-<h3>Unit 42 MDR on Cortex XDR</h3>
+<h3>Unit 42 MDR on Cortex XDR<sup class=cite>[1]</sup><sup class=cite>[2]</sup></h3>
 <ul>
 <li><strong>24/7 monitoring</strong> of the customer's Cortex XDR environment, driven by service-level objectives (SLOs).</li>
 <li><strong>Alert management and triage:</strong> automated and analyst review of alerts and incidents, plus BIOC/IOC rules
@@ -156,11 +158,11 @@ the console's <em>Managed Services</em> page.</li>
 <h3>Coverage options</h3>
 <p>Coverage starts with endpoints (workstations and servers) and can add <strong>network</strong> (firewall data for network traffic
 analysis and network intrusion detection), <strong>cloud</strong> (host, traffic and audit logs) and <strong>identity</strong> (for
-example AD and Workday analytics).</p>
+example AD and Workday analytics).<sup class=cite>[2]</sup></p>
 </div><div>
 <h3>How the customer controls response</h3>
 <p>Under <em>Settings → Configuration → Managed Services</em>, the customer sets a permission for each response action,
-separately for <strong>Servers</strong> and <strong>Workstations</strong>:</p>
+separately for <strong>Servers</strong> and <strong>Workstations</strong>:<sup class=cite>[11]</sup><sup class=cite>[12]</sup></p>
 """)
     parts.append(table(["Permission", "Meaning"], [
         ["<strong>Yes</strong>", "Unit 42 acts without asking first"],
@@ -171,12 +173,12 @@ separately for <strong>Servers</strong> and <strong>Workstations</strong>:</p>
 <p>The eight governed actions are: retrieve endpoint files, initiate live terminal, isolate endpoint, run endpoint script,
 destroy file, retrieve technical support files, terminate process and quarantine files.</p>
 <p>The same page also holds an ordered <strong>escalation contact</strong> list (contacts are tried in order) and the <strong>report
-email</strong> distribution list.</p>
+email</strong> distribution list.<sup class=cite>[11]</sup><sup class=cite>[13]</sup></p>
 """)
     parts.append(internal(extra.get("includes", ""), i))
     parts.append("</div></div>")
 
-    parts.append("<h3>MDR vs. Managed XSIAM Pro vs. Premium</h3>")
+    parts.append('<h3>MDR vs. Managed XSIAM Pro vs. Premium<sup class=cite>[2]</sup><sup class=cite>[4]</sup></h3>')
     parts.append(table(["Capability", "MDR", "MSIAM Pro", "MSIAM Premium"], [
         ["Threat and zero-day hunting, high-fidelity threat intel, threat impact reports", Y, Y, Y],
         ["Designated threat hunter", N, N, Y],
@@ -196,17 +198,17 @@ email</strong> distribution list.</p>
 <h3>How it's licensed</h3>
 <ul>
 <li>Managed services are <strong>subscriptions on top of the Cortex license</strong>. The Cortex licenses are still required;
-the service adds the people.</li>
-<li><strong>MDR and MTH are add-ons to Cortex XDR Pro</strong> (per endpoint). They aren't available on XDR Prevent.</li>
-<li><strong>MTH</strong> needs an MTH license <em>and</em> a Cortex license covering at least <strong>500 endpoints</strong> (XDR or XSIAM).</li>
-<li><strong>Managed XSIAM</strong> is sold in <strong>Pro</strong> and <strong>Premium</strong> tiers on top of an XSIAM license.</li>
-<li><strong>Managed AES</strong> runs on Cortex Agentic Endpoint Security, which comes with XDR ONE or a standalone AES license.</li>
-<li>The <em>Managed Services</em> console pages appear only when the tenant subscribes to MTH, MDR or Managed XSIAM.</li>
+the service adds the people.<sup class=cite>[6]</sup></li>
+<li><strong>MDR and MTH are add-ons to Cortex XDR Pro</strong> (per endpoint). They aren't available on XDR Prevent.<sup class=cite>[6]</sup></li>
+<li><strong>MTH</strong> needs an MTH license <em>and</em> a Cortex license covering at least <strong>500 endpoints</strong> (XDR or XSIAM).<sup class=cite>[7]</sup><sup class=cite>[8]</sup></li>
+<li><strong>Managed XSIAM</strong> is sold in <strong>Pro</strong> and <strong>Premium</strong> tiers on top of an XSIAM license.<sup class=cite>[4]</sup></li>
+<li><strong>Managed AES</strong> runs on Cortex Agentic Endpoint Security, which comes with XDR ONE or a standalone AES license.<sup class=cite>[5]</sup><sup class=cite>[14]</sup></li>
+<li>The <em>Managed Services</em> console pages appear only when the tenant subscribes to MTH, MDR or Managed XSIAM.<sup class=cite>[9]</sup><sup class=cite>[10]</sup></li>
 </ul>
 """)
     parts.append(internal(extra.get("licensing", ""), i))
     parts.append("""</div><div>
-<h3>What the customer needs before MDR can start</h3>
+<h3>What the customer needs before MDR can start<sup class=cite>[9]</sup><sup class=cite>[11]</sup><sup class=cite>[12]</sup><sup class=cite>[13]</sup></h3>
 <ol style="padding-left:16px;margin:2px 0 6px">
 <li>An active <strong>Cortex XDR Pro</strong> (or XSIAM) tenant with the MDR subscription.</li>
 <li><strong>Cortex agents deployed</strong> on the endpoints in scope, plus the network, cloud and identity sources the
@@ -227,31 +229,31 @@ and close reports.</li>
 customer's Cortex XDR or XSIAM console, with no separate third-party SOC tool layered on top. It can <em>use</em> third-party
 <strong>data</strong> ingested into Cortex (firewall, cloud and identity logs), but it isn't a managed service for another vendor's
 EDR console. For a customer that wants to keep CrowdStrike, there are two routes: <strong>Managed XSIAM</strong>, with CrowdStrike
-telemetry ingested, or a <strong>partner MSSP</strong>.</div>
+telemetry ingested, or a <strong>partner MSSP</strong>.<sup class=cite>[1]</sup><sup class=cite>[2]</sup><sup class=cite>[4]</sup><sup class=cite>[17]</sup></div>
 """)
     parts.append(table(["Customer situation", "Option", "How it works"], [
         ["On Cortex XDR, wants a managed service", "<strong>Unit 42 MDR</strong>",
-         "Cortex XDR Pro plus MDR. Third-party firewall, cloud and identity data can be in scope once ingested into XDR."],
+         "Cortex XDR Pro plus MDR. Third-party firewall, cloud and identity data can be in scope once ingested into XDR.<sup class=cite>[2]</sup>"],
         ["Keeping CrowdStrike (or another EDR) and willing to adopt XSIAM", "<strong>Unit 42 Managed XSIAM Pro or Premium</strong>",
          "XSIAM ingests CrowdStrike data (for example through the CrowdStrike APIs or Falcon Data Replicator connectors). "
          "Managed XSIAM covers native <em>and third-party EDR</em> telemetry mapped into XSIAM, with full extended response "
-         "on third-party sources."],
+         "on third-party sources.<sup class=cite>[4]</sup><sup class=cite>[15]</sup>"],
         ["Wants a VAR or MSSP to run the SOC, possibly multi-vendor", "<strong>Palo Alto Networks MSSP partner</strong>",
          "Accredited MSSPs build their own managed services on Cortex. XSIAM supports MSSP multi-tenant setups, with either "
          "central licensing (the MSSP buys and allocates) or customer-owned licenses paired to the MSSP's main tenant. The "
-         "partner sets its own scope, tools, SLAs and pricing."],
+         "partner sets its own scope, tools, SLAs and pricing.<sup class=cite>[16]</sup><sup class=cite>[17]</sup>"],
         ["Only wants hunting on top of an existing provider", "<strong>Unit 42 MTH</strong>",
-         "Hunting and reports on the customer's Cortex data; the existing provider keeps response."],
+         "Hunting and reports on the customer's Cortex data; the existing provider keeps response.<sup class=cite>[3]</sup>"],
     ], center_from=9))
     parts.append(internal(extra.get("third_party", ""), i))
 
-    src = "".join(f'<li><a href="{u}">{t}</a></li>' if u else f"<li>{t} (public datasheet)</li>" for t, u in SOURCES)
+    src = "".join(f'<li><a href="{u}">{t}</a><br><span class="u">{u}</span></li>' for t, u in SOURCES)
     if i:
         src += "".join(f"<li>{t}</li>" for t in extra.get("sources", []))
-    parts.append(f'<h3>Sources</h3><ul class="src">{src}</ul>')
-    parts.append('<p class="foot">Study aid summarized in our own words; it is not an official Palo Alto Networks document. '
-                 'Service descriptions and terms change, so confirm with the account team or the current service description.</p>')
-    title = "Unit 42 MDR cheat sheet" + (" (INTERNAL)" if i else "")
+    parts.append(f'<h2>Sources (public)</h2><ol class="src">{src}</ol>')
+    parts.append('<p class="foot">An independent summary of public Palo Alto Networks materials, written in our own words. '
+                 'It is not an official Palo Alto Networks document and does not change any service description or contract.</p>')
+    title = "Unit 42 Managed Services cheat sheet" + (" (INTERNAL)" if i else "")
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title}</title><style>{CSS}</style>'
             f'</head><body>{"".join(parts)}</body></html>')
 
