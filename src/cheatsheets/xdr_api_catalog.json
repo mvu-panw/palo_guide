@@ -1,0 +1,3929 @@
+{
+"source": "Index of the public Cortex XDR 6.x API reference, https://cortex-docs.paloaltonetworks.com/xdr-api/readme",
+"operations": [
+{
+"group": "Cortex Platform",
+"tag": "API Keys",
+"method": "POST",
+"path": "/public_api/v1/api_keys/delete",
+"summary": "Delete API Keys",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/api-keys"
+},
+{
+"group": "Cortex Platform",
+"tag": "API Keys",
+"method": "POST",
+"path": "/public_api/v1/api_keys/generate",
+"summary": "Generate an API Key",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/api-keys"
+},
+{
+"group": "Cortex Platform",
+"tag": "API Keys",
+"method": "POST",
+"path": "/public_api/v1/api_keys/get_api_keys",
+"summary": "Get existing API Keys",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/api-keys"
+},
+{
+"group": "Cortex Platform",
+"tag": "Analytics Rules (ABIOCs)",
+"method": "POST",
+"path": "/public_api/v1/abioc/override",
+"summary": "Override analytics rule severities",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/analytics-rules-abiocs"
+},
+{
+"group": "Cortex Platform",
+"tag": "Asset groups",
+"method": "POST",
+"path": "/public_api/v1/asset-groups",
+"summary": "Get all or filtered asset groups",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/asset-groups"
+},
+{
+"group": "Cortex Platform",
+"tag": "Asset groups",
+"method": "POST",
+"path": "/public_api/v1/asset-groups/create",
+"summary": "Create an Asset Group",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/asset-groups"
+},
+{
+"group": "Cortex Platform",
+"tag": "Asset groups",
+"method": "POST",
+"path": "/public_api/v1/asset-groups/delete/{group_id}",
+"summary": "Delete an Asset Group",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/asset-groups"
+},
+{
+"group": "Cortex Platform",
+"tag": "Asset groups",
+"method": "POST",
+"path": "/public_api/v1/asset-groups/update/{group_id}",
+"summary": "Update an Asset Group",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/asset-groups"
+},
+{
+"group": "Cortex Platform",
+"tag": "Asset inventory",
+"method": "POST",
+"path": "/public_api/v1/assets",
+"summary": "Get all or filtered assets",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/asset-inventory"
+},
+{
+"group": "Cortex Platform",
+"tag": "Asset inventory",
+"method": "GET",
+"path": "/public_api/v1/assets/enum/{field_name}",
+"summary": "Get enum values of specified field",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/asset-inventory"
+},
+{
+"group": "Cortex Platform",
+"tag": "Asset inventory",
+"method": "GET",
+"path": "/public_api/v1/assets/schema",
+"summary": "Get schema of asset inventory",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/asset-inventory"
+},
+{
+"group": "Cortex Platform",
+"tag": "Asset inventory",
+"method": "GET",
+"path": "/public_api/v1/assets/{id}",
+"summary": "Get asset by ID",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/asset-inventory"
+},
+{
+"group": "Cortex Platform",
+"tag": "Asset inventory",
+"method": "GET",
+"path": "/public_api/v1/assets/{id}/raw_fields",
+"summary": "Get raw fields of asset by ID",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/asset-inventory"
+},
+{
+"group": "Cortex Platform",
+"tag": "Attack surface management",
+"method": "POST",
+"path": "/public_api/v1/asm_management/get_attributed_organizations",
+"summary": "Get attributed organizations",
+"license": "Cortex XDR with the ASM add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/attack-surface-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Attack surface management",
+"method": "POST",
+"path": "/public_api/v1/asm_management/remove_asm_data",
+"summary": "Remove Assets",
+"license": "Cortex XDR with the ASM add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/attack-surface-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Attack surface management",
+"method": "POST",
+"path": "/public_api/v1/asm_management/upload_asm_data",
+"summary": "Upload assets to the inventory",
+"license": "Cortex XDR with the ASM add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/attack-surface-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Attack surface management",
+"method": "POST",
+"path": "/public_api/v1/assets/bulk_update_vulnerability_tests",
+"summary": "Bulk Update Vulnerability Tests",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/attack-surface-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Audit log",
+"method": "POST",
+"path": "/public_api/v1/audits/agents_reports",
+"summary": "Get Audit Agent Report",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/audit-log"
+},
+{
+"group": "Cortex Platform",
+"tag": "Audit log",
+"method": "POST",
+"path": "/public_api/v1/audits/management_logs",
+"summary": "Get Audit Management Log",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/audit-log"
+},
+{
+"group": "Cortex Platform",
+"tag": "Authentication settings",
+"method": "POST",
+"path": "/public_api/v1/authentication-settings/create",
+"summary": "Create authentication settings for IdP SSO or metadata URL",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/authentication-settings"
+},
+{
+"group": "Cortex Platform",
+"tag": "Authentication settings",
+"method": "POST",
+"path": "/public_api/v1/authentication-settings/delete",
+"summary": "Delete authentication settings by domain",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/authentication-settings"
+},
+{
+"group": "Cortex Platform",
+"tag": "Authentication settings",
+"method": "POST",
+"path": "/public_api/v1/authentication-settings/get/metadata",
+"summary": "Get IdP metadata",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/authentication-settings"
+},
+{
+"group": "Cortex Platform",
+"tag": "Authentication settings",
+"method": "POST",
+"path": "/public_api/v1/authentication-settings/get/settings",
+"summary": "Get authentication settings for all configured domains",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/authentication-settings"
+},
+{
+"group": "Cortex Platform",
+"tag": "Authentication settings",
+"method": "POST",
+"path": "/public_api/v1/authentication-settings/update",
+"summary": "Update authentication settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/authentication-settings"
+},
+{
+"group": "Cortex Platform",
+"tag": "BIOCs",
+"method": "POST",
+"path": "/public_api/v1/bioc/delete",
+"summary": "Delete BIOCs",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/biocs"
+},
+{
+"group": "Cortex Platform",
+"tag": "BIOCs",
+"method": "POST",
+"path": "/public_api/v1/bioc/get",
+"summary": "Get BIOCs",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/biocs"
+},
+{
+"group": "Cortex Platform",
+"tag": "BIOCs",
+"method": "POST",
+"path": "/public_api/v1/bioc/insert",
+"summary": "Insert or update BIOCs",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/biocs"
+},
+{
+"group": "Cortex Platform",
+"tag": "Correlation Rules",
+"method": "POST",
+"path": "/public_api/v1/correlations/delete",
+"summary": "Delete Correlation Rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/correlation-rules"
+},
+{
+"group": "Cortex Platform",
+"tag": "Correlation Rules",
+"method": "POST",
+"path": "/public_api/v1/correlations/get",
+"summary": "Get Correlation Rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/correlation-rules"
+},
+{
+"group": "Cortex Platform",
+"tag": "Correlation Rules",
+"method": "POST",
+"path": "/public_api/v1/correlations/insert",
+"summary": "Insert or update Correlation Rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/correlation-rules"
+},
+{
+"group": "Cortex Platform",
+"tag": "Cortex CLI",
+"method": "GET",
+"path": "/public_api/v1/cli/releases/version",
+"summary": "Get the latest version of the Cortex CLI",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/cortex-cli"
+},
+{
+"group": "Cortex Platform",
+"tag": "Dashboards",
+"method": "POST",
+"path": "/public_api/v1/dashboards/delete",
+"summary": "Delete dashboards",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/dashboards"
+},
+{
+"group": "Cortex Platform",
+"tag": "Dashboards",
+"method": "POST",
+"path": "/public_api/v1/dashboards/get",
+"summary": "Get dashboards",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/dashboards"
+},
+{
+"group": "Cortex Platform",
+"tag": "Dashboards",
+"method": "POST",
+"path": "/public_api/v1/dashboards/insert",
+"summary": "Insert or update dashboards",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/dashboards"
+},
+{
+"group": "Cortex Platform",
+"tag": "Dataset Management",
+"method": "POST",
+"path": "/public_api/v1/xql/add_dataset",
+"summary": "Add Dataset",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/dataset-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Dataset Management",
+"method": "POST",
+"path": "/public_api/v1/xql/get_datasets",
+"summary": "Get all datasets",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/dataset-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Dataset Management",
+"method": "POST",
+"path": "/public_api/v2/xql/delete_dataset",
+"summary": "Delete a dataset",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/dataset-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/action_center_expiration",
+"summary": "Retrieve action center expiration settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/action_center_expiration/set",
+"summary": "Update action center expiration settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/advanced_analysis",
+"summary": "Retrieve advanced analysis settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/advanced_analysis/set",
+"summary": "Update advanced analysis settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/agent_status",
+"summary": "Retrieve agent status configurations",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/agent_status/set",
+"summary": "Update the Agent license revocation and deletion period",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/auto_upgrade",
+"summary": "Retrieve agent auto-upgrade settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/auto_upgrade/set",
+"summary": "Update agent auto-upgrade settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/content_management",
+"summary": "Retrieve content management settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/content_management/set",
+"summary": "Update content management settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/cortex_xdr_log_collection",
+"summary": "Retrieve log collection settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/cortex_xdr_log_collection/set",
+"summary": "Update log collection settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/critical_environment_versions",
+"summary": "Retrieve critical environment versions settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/critical_environment_versions/set",
+"summary": "Update critical environment versions settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/endpoint_administration_cleanup",
+"summary": "Retrieve endpoint administration cleanup settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/endpoint_administration_cleanup/set",
+"summary": "Update endpoint administration cleanup settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/informative_btp_issues",
+"summary": "Retrieve informative BTP issues settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/informative_btp_issues/set",
+"summary": "Update informative BTP issues settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/wildfire_analysis",
+"summary": "Retrieve WildFire analysis settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/configurations/agent/wildfire_analysis/set",
+"summary": "Update WildFire analysis settings",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/device_control/get_violations",
+"summary": "Get Violations",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/distributions/create",
+"summary": "Create a distribution",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/distributions/delete",
+"summary": "Delete agent installation packages",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/distributions/get_dist_url",
+"summary": "Get Distribution URL",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/distributions/get_distributions",
+"summary": "Get Distributions",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/distributions/get_status",
+"summary": "Get Distribution status",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/distributions/get_versions",
+"summary": "Get Distribution version",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/endpoints/delete",
+"summary": "Delete Endpoints",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/endpoints/downgrade",
+"summary": "Downgrade Agents",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/endpoints/get_endpoint",
+"summary": "Get Endpoint",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/endpoints/get_endpoints",
+"summary": "Get all Endpoints",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/endpoints/get_policy",
+"summary": "Get Policy",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/endpoints/get_profiles",
+"summary": "Get endpoint security profiles",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/endpoints/update_agent_name",
+"summary": "Set an Endpoint Alias",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/endpoints/upgrade",
+"summary": "Upgrade Agents",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/legacy_exceptions/add",
+"summary": "Add Legacy Exception Rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/legacy_exceptions/delete",
+"summary": "Delete Legacy Exception Rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/legacy_exceptions/edit",
+"summary": "Edit Legacy Exception Rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/legacy_exceptions/fetch",
+"summary": "Fetch Legacy Exception Rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/legacy_exceptions/get_modules",
+"summary": "Get Legacy Exceptions Modules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/policies/prevention/edit",
+"summary": "Edit prevention policy rules",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/profiles/add_signer_cn_to_allowlist",
+"summary": "Add Signer CN to Allowlist",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/profiles/prevention/add",
+"summary": "Add Prevention Profile",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/profiles/prevention/edit",
+"summary": "Edit Prevention Profile",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/profiles/prevention/get_modules",
+"summary": "Get Prevention Profile Modules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/tags/agents/assign",
+"summary": "Assign Tags",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/tags/agents/create",
+"summary": "Create Tag",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/tags/agents/delete_permanently",
+"summary": "Delete Tags Permanently",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/tags/agents/remove",
+"summary": "Remove Tags",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Endpoint Management",
+"method": "POST",
+"path": "/public_api/v1/triage_endpoint",
+"summary": "Initiate Forensics Triage",
+"license": "Cortex XDR with the Forensics add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/endpoint-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "IOCs",
+"method": "POST",
+"path": "/public_api/v1/indicators/delete",
+"summary": "Delete Indicators (IOCs)",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/iocs"
+},
+{
+"group": "Cortex Platform",
+"tag": "IOCs",
+"method": "POST",
+"path": "/public_api/v1/indicators/get",
+"summary": "Get Indicators (IOCs)",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/iocs"
+},
+{
+"group": "Cortex Platform",
+"tag": "IOCs",
+"method": "POST",
+"path": "/public_api/v1/indicators/insert",
+"summary": "Insert or update IOCs",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/iocs"
+},
+{
+"group": "Cortex Platform",
+"tag": "Indicator rules",
+"method": "POST",
+"path": "/public_api/v1/indicators/insert_csv",
+"summary": "Insert Simple Indicators, CSV",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/indicator-rules"
+},
+{
+"group": "Cortex Platform",
+"tag": "Indicator rules",
+"method": "POST",
+"path": "/public_api/v1/indicators/insert_jsons",
+"summary": "Insert Simple Indicators, JSON",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/indicator-rules"
+},
+{
+"group": "Cortex Platform",
+"tag": "Lookup Datasets",
+"method": "POST",
+"path": "/public_api/v1/xql/lookups/add_data",
+"summary": "Add or update data in a lookup dataset",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/lookup-datasets"
+},
+{
+"group": "Cortex Platform",
+"tag": "Lookup Datasets",
+"method": "POST",
+"path": "/public_api/v1/xql/lookups/get_data",
+"summary": "Get data from a lookup dataset",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/lookup-datasets"
+},
+{
+"group": "Cortex Platform",
+"tag": "Lookup Datasets",
+"method": "POST",
+"path": "/public_api/v1/xql/lookups/remove_data",
+"summary": "Remove data from a lookup dataset",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/lookup-datasets"
+},
+{
+"group": "Cortex Platform",
+"tag": "Playbooks",
+"method": "POST",
+"path": "/public_api/v1/playbooks/delete",
+"summary": "Delete a playbook",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/playbooks"
+},
+{
+"group": "Cortex Platform",
+"tag": "Playbooks",
+"method": "POST",
+"path": "/public_api/v1/playbooks/get",
+"summary": "Get a playbook",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/playbooks"
+},
+{
+"group": "Cortex Platform",
+"tag": "Playbooks",
+"method": "POST",
+"path": "/public_api/v1/playbooks/insert",
+"summary": "Insert or update playbooks",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/playbooks"
+},
+{
+"group": "Cortex Platform",
+"tag": "Query Library",
+"method": "POST",
+"path": "/public_api/xql_library/delete",
+"summary": "Delete XQL Queries",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/query-library"
+},
+{
+"group": "Cortex Platform",
+"tag": "Query Library",
+"method": "POST",
+"path": "/public_api/xql_library/get",
+"summary": "Get XQL Queries",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/query-library"
+},
+{
+"group": "Cortex Platform",
+"tag": "Query Library",
+"method": "POST",
+"path": "/public_api/xql_library/insert",
+"summary": "Insert or update XQL queries",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/query-library"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/actions/file_retrieval_details",
+"summary": "File Retrieval Details",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/actions/get_action_status",
+"summary": "Get Action Status",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/endpoints/abort_scan",
+"summary": "Cancel Scan Endpoints",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/endpoints/file_retrieval",
+"summary": "Retrieve File",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/endpoints/isolate",
+"summary": "Isolate Endpoints",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/endpoints/quarantine",
+"summary": "Quarantine Files",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/endpoints/restore",
+"summary": "Restore File",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/endpoints/scan",
+"summary": "Scan Endpoints",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/endpoints/unisolate",
+"summary": "Unisolate Endpoints",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/get_triage_presets",
+"summary": "Get triage presets",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/hash_exceptions/allowlist",
+"summary": "Allow List Files",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/hash_exceptions/blocklist",
+"summary": "Block List Files",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Response Action",
+"method": "POST",
+"path": "/public_api/v1/quarantine/status",
+"summary": "Get Quarantine Status",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/response-action"
+},
+{
+"group": "Cortex Platform",
+"tag": "Scheduled Queries",
+"method": "POST",
+"path": "/public_api/v1/scheduled_queries/delete",
+"summary": "Delete a scheduled query",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/scheduled-queries"
+},
+{
+"group": "Cortex Platform",
+"tag": "Scheduled Queries",
+"method": "POST",
+"path": "/public_api/v1/scheduled_queries/insert",
+"summary": "Insert or update scheduled queries",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/scheduled-queries"
+},
+{
+"group": "Cortex Platform",
+"tag": "Scheduled Queries",
+"method": "POST",
+"path": "/public_api/v1/scheduled_queries/list",
+"summary": "Get scheduled queries",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/scheduled-queries"
+},
+{
+"group": "Cortex Platform",
+"tag": "Script execution",
+"method": "POST",
+"path": "/public_api/v1/scripts/get_script_code",
+"summary": "Get Script Code",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/script-execution"
+},
+{
+"group": "Cortex Platform",
+"tag": "Script execution",
+"method": "POST",
+"path": "/public_api/v1/scripts/get_script_execution_results",
+"summary": "Get Script Execution Results",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/script-execution"
+},
+{
+"group": "Cortex Platform",
+"tag": "Script execution",
+"method": "POST",
+"path": "/public_api/v1/scripts/get_script_execution_results_files",
+"summary": "Get Script Execution Result Files",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/script-execution"
+},
+{
+"group": "Cortex Platform",
+"tag": "Script execution",
+"method": "POST",
+"path": "/public_api/v1/scripts/get_script_execution_status",
+"summary": "Get Script Execution Status",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/script-execution"
+},
+{
+"group": "Cortex Platform",
+"tag": "Script execution",
+"method": "POST",
+"path": "/public_api/v1/scripts/get_script_metadata",
+"summary": "Get Script Metadata",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/script-execution"
+},
+{
+"group": "Cortex Platform",
+"tag": "Script execution",
+"method": "POST",
+"path": "/public_api/v1/scripts/get_scripts",
+"summary": "Get Scripts",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/script-execution"
+},
+{
+"group": "Cortex Platform",
+"tag": "Script execution",
+"method": "POST",
+"path": "/public_api/v1/scripts/run_script",
+"summary": "Run Script",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/script-execution"
+},
+{
+"group": "Cortex Platform",
+"tag": "Script execution",
+"method": "POST",
+"path": "/public_api/v1/scripts/run_snippet_code_script",
+"summary": "Run Snippet Code Script",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/script-execution"
+},
+{
+"group": "Cortex Platform",
+"tag": "Scripts",
+"method": "POST",
+"path": "/public_api/v1/scripts/delete",
+"summary": "Delete a script",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/scripts"
+},
+{
+"group": "Cortex Platform",
+"tag": "Scripts",
+"method": "POST",
+"path": "/public_api/v1/scripts/get",
+"summary": "Get a script",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/scripts"
+},
+{
+"group": "Cortex Platform",
+"tag": "Scripts",
+"method": "POST",
+"path": "/public_api/v1/scripts/insert",
+"summary": "Insert or update a script",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/scripts"
+},
+{
+"group": "Cortex Platform",
+"tag": "Syslog servers",
+"method": "POST",
+"path": "/public_api/v1/integrations/syslog/create",
+"summary": "Create a syslog integration",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/syslog-servers"
+},
+{
+"group": "Cortex Platform",
+"tag": "Syslog servers",
+"method": "POST",
+"path": "/public_api/v1/integrations/syslog/delete",
+"summary": "Delete all or filtered syslog integrations",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/syslog-servers"
+},
+{
+"group": "Cortex Platform",
+"tag": "Syslog servers",
+"method": "POST",
+"path": "/public_api/v1/integrations/syslog/get",
+"summary": "Get all or filtered syslog servers",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/syslog-servers"
+},
+{
+"group": "Cortex Platform",
+"tag": "Syslog servers",
+"method": "POST",
+"path": "/public_api/v1/integrations/syslog/test",
+"summary": "Test syslog integration",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/syslog-servers"
+},
+{
+"group": "Cortex Platform",
+"tag": "Syslog servers",
+"method": "POST",
+"path": "/public_api/v1/integrations/syslog/update",
+"summary": "Update a syslog integration",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/syslog-servers"
+},
+{
+"group": "Cortex Platform",
+"tag": "System management",
+"method": "GET",
+"path": "/public_api/v1/healthcheck",
+"summary": "System Health Check",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/system-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "System management",
+"method": "POST",
+"path": "/public_api/v1/rbac/get_roles",
+"summary": "Get Roles",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/system-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "System management",
+"method": "POST",
+"path": "/public_api/v1/rbac/get_user_group",
+"summary": "Get User Groups",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/system-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "System management",
+"method": "POST",
+"path": "/public_api/v1/rbac/get_users",
+"summary": "Get Users",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/system-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "System management",
+"method": "POST",
+"path": "/public_api/v1/rbac/set_user_role",
+"summary": "Set a User Role",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/system-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "System management",
+"method": "POST",
+"path": "/public_api/v1/system/get_tenant_info",
+"summary": "Get Tenant Info",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/system-management"
+},
+{
+"group": "Cortex Platform",
+"tag": "Widgets",
+"method": "POST",
+"path": "/public_api/v1/widgets/delete",
+"summary": "Delete widgets",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/widgets"
+},
+{
+"group": "Cortex Platform",
+"tag": "Widgets",
+"method": "POST",
+"path": "/public_api/v1/widgets/get",
+"summary": "Get widgets",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/widgets"
+},
+{
+"group": "Cortex Platform",
+"tag": "Widgets",
+"method": "POST",
+"path": "/public_api/v1/widgets/insert",
+"summary": "Insert or update widgets",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/widgets"
+},
+{
+"group": "Cortex Platform",
+"tag": "XQL query",
+"method": "POST",
+"path": "/public_api/v1/xql/get_query_results",
+"summary": "Get XQL query results",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/xql-query"
+},
+{
+"group": "Cortex Platform",
+"tag": "XQL query",
+"method": "POST",
+"path": "/public_api/v1/xql/get_query_results_stream",
+"summary": "Get XQL query results Stream",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/xql-query"
+},
+{
+"group": "Cortex Platform",
+"tag": "XQL query",
+"method": "POST",
+"path": "/public_api/v1/xql/get_quota",
+"summary": "Get XQL query Quota",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/xql-query"
+},
+{
+"group": "Cortex Platform",
+"tag": "XQL query",
+"method": "POST",
+"path": "/public_api/v1/xql/start_xql_query",
+"summary": "Start an XQL query",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cortex-platform/xql-query"
+},
+{
+"group": "Cases",
+"tag": "Cases",
+"method": "GET",
+"path": "/public_api/v1/case/artifacts/{case-id}/",
+"summary": "Retrieve case artifacts",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cases-apis/cases"
+},
+{
+"group": "Cases",
+"tag": "Cases",
+"method": "GET",
+"path": "/public_api/v1/case/schema",
+"summary": "Get cases schema",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cases-apis/cases"
+},
+{
+"group": "Cases",
+"tag": "Cases",
+"method": "POST",
+"path": "/public_api/v1/case/search",
+"summary": "Retrieve cases based on filters",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cases-apis/cases"
+},
+{
+"group": "Cases",
+"tag": "Cases",
+"method": "POST",
+"path": "/public_api/v1/case/timeline/{case-id}/",
+"summary": "Retrieve case timeline records",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cases-apis/cases"
+},
+{
+"group": "Cases",
+"tag": "Cases",
+"method": "POST",
+"path": "/public_api/v1/case/timeline/{case-id}/add_record/",
+"summary": "Add a case timeline record",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cases-apis/cases"
+},
+{
+"group": "Cases",
+"tag": "Cases",
+"method": "POST",
+"path": "/public_api/v1/case/update/{case-id}",
+"summary": "Update existing case",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cases-apis/cases"
+},
+{
+"group": "Cases",
+"tag": "Cases",
+"method": "POST",
+"path": "/public_api/v1/entries/get",
+"summary": "Get War Room entries",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cases-apis/cases"
+},
+{
+"group": "Cases",
+"tag": "Cases",
+"method": "POST",
+"path": "/public_api/v1/entries/insert",
+"summary": "Add War Room entries",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cases-apis/cases"
+},
+{
+"group": "Issues",
+"tag": "Issues",
+"method": "POST",
+"path": "/public_api/v1/issue",
+"summary": "Create a new issue",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/issues-apis/issues"
+},
+{
+"group": "Issues",
+"tag": "Issues",
+"method": "POST",
+"path": "/public_api/v1/issue/exclusion_rules/add/",
+"summary": "Add an issue exclusion rule",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/issues-apis/issues"
+},
+{
+"group": "Issues",
+"tag": "Issues",
+"method": "POST",
+"path": "/public_api/v1/issue/exclusion_rules/delete/",
+"summary": "Delete an issue exclusion rule",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/issues-apis/issues"
+},
+{
+"group": "Issues",
+"tag": "Issues",
+"method": "POST",
+"path": "/public_api/v1/issue/exclusion_rules/edit/",
+"summary": "Edit an issue exclusion rule",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/issues-apis/issues"
+},
+{
+"group": "Issues",
+"tag": "Issues",
+"method": "POST",
+"path": "/public_api/v1/issue/exclusion_rules/search/",
+"summary": "Retrieve issue exclusion rules based on filters",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/issues-apis/issues"
+},
+{
+"group": "Issues",
+"tag": "Issues",
+"method": "POST",
+"path": "/public_api/v1/issue/schema/",
+"summary": "Retrieve issue schema",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/issues-apis/issues"
+},
+{
+"group": "Issues",
+"tag": "Issues",
+"method": "POST",
+"path": "/public_api/v1/issue/search",
+"summary": "Retrieve issues based on filters",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/issues-apis/issues"
+},
+{
+"group": "Issues",
+"tag": "Issues",
+"method": "POST",
+"path": "/public_api/v1/issue/{issue-id}",
+"summary": "Update existing issue",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/issues-apis/issues"
+},
+{
+"group": "Issues",
+"tag": "Issues",
+"method": "POST",
+"path": "/public_api/v1/issue_exceptions/",
+"summary": "Create a new issue exception",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/issues-apis/issues"
+},
+{
+"group": "Issues",
+"tag": "Issues",
+"method": "POST",
+"path": "/public_api/v1/issue_exceptions/disable/",
+"summary": "Disable an issue exception",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/issues-apis/issues"
+},
+{
+"group": "Issues",
+"tag": "Issues",
+"method": "POST",
+"path": "/public_api/v1/issue_exceptions/search/",
+"summary": "Retrieve issue exceptions based on filters",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/issues-apis/issues"
+},
+{
+"group": "Alert notification rules",
+"tag": "Alert Notification Rules",
+"method": "GET",
+"path": "/platform/notifications/v1/list-rules",
+"summary": "List all rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/alert-notification-rules/alert-notification-rules"
+},
+{
+"group": "Alert notification rules",
+"tag": "Alert Notification Rules",
+"method": "POST",
+"path": "/platform/notifications/v1/rule",
+"summary": "Create a new rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/alert-notification-rules/alert-notification-rules"
+},
+{
+"group": "Alert notification rules",
+"tag": "Alert Notification Rules",
+"method": "DELETE",
+"path": "/platform/notifications/v1/rule/{rule_uuid}",
+"summary": "Delete an existing Alert Notification Rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/alert-notification-rules/alert-notification-rules"
+},
+{
+"group": "Alert notification rules",
+"tag": "Alert Notification Rules",
+"method": "GET",
+"path": "/platform/notifications/v1/rule/{rule_uuid}",
+"summary": "Retrieve a specific alert notification rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/alert-notification-rules/alert-notification-rules"
+},
+{
+"group": "Alert notification rules",
+"tag": "Alert Notification Rules",
+"method": "PUT",
+"path": "/platform/notifications/v1/rule/{rule_uuid}",
+"summary": "Edit an existing Alert Notification Rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/alert-notification-rules/alert-notification-rules"
+},
+{
+"group": "Alert notification rules",
+"tag": "Alert Notification Rules",
+"method": "PATCH",
+"path": "/platform/notifications/v1/update-rule-status/{rule_uuid}",
+"summary": "Edit the status of an existing Alert Notification Rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/alert-notification-rules/alert-notification-rules"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "GET",
+"path": "/public_api/appsec/v1/application",
+"summary": "Get applications",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "POST",
+"path": "/public_api/appsec/v1/application",
+"summary": "Create an application",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "GET",
+"path": "/public_api/appsec/v1/application/configuration",
+"summary": "Get an application configuration",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "GET",
+"path": "/public_api/appsec/v1/application/csv-template",
+"summary": "Download application import CSV template",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "POST",
+"path": "/public_api/appsec/v1/application/import",
+"summary": "Bulk import applications from CSV",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "DELETE",
+"path": "/public_api/appsec/v1/application/{applicationId}",
+"summary": "Delete an application",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "GET",
+"path": "/public_api/appsec/v1/application/{applicationId}",
+"summary": "Get an application",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "PUT",
+"path": "/public_api/appsec/v1/application/{applicationId}",
+"summary": "Update an application",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "GET",
+"path": "/public_api/appsec/v1/application/{applicationId}/assets/addable",
+"summary": "List addable assets",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "POST",
+"path": "/public_api/appsec/v1/application/{applicationId}/assets/override",
+"summary": "Add or remove assets",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "GET",
+"path": "/public_api/appsec/v1/application/{applicationId}/assets/overrides",
+"summary": "List override actions",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "DELETE",
+"path": "/public_api/appsec/v1/application/{applicationId}/assets/overrides/{actionId}",
+"summary": "Revert asset override action",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Applications",
+"method": "GET",
+"path": "/public_api/appsec/v1/application/{applicationId}/assets/removable",
+"summary": "List removable assets",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/applications"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Attestation pipelines",
+"method": "POST",
+"path": "/public_api/appsec/v1/attestation/pipelines-with-signing",
+"summary": "List pipelines that perform signing",
+"license": "Cortex XDR Pro per Endpoint with either the Cortex XDR Cloud Posture add-on or the Cortex Cloud Runtime Security add-on, together with the Cortex XDR Application Security add-on. Not available for Cortex XDR Prevent or Cortex XDR Pro per GB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/attestation-pipelines"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Attestation pipelines",
+"method": "POST",
+"path": "/public_api/appsec/v1/attestation/verify-keys-for-pipeline",
+"summary": "List keys that verify a pipeline",
+"license": "Cortex XDR Pro per Endpoint with either the Cortex XDR Cloud Posture add-on or the Cortex Cloud Runtime Security add-on, together with the Cortex XDR Application Security add-on. Not available for Cortex XDR Prevent or Cortex XDR Pro per GB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/attestation-pipelines"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Attestation public keys",
+"method": "POST",
+"path": "/public_api/appsec/v1/attestation/public-key/add",
+"summary": "Add a public key",
+"license": "Cortex XDR Pro per Endpoint with either the Cortex XDR Cloud Posture add-on or the Cortex Cloud Runtime Security add-on, together with the Cortex XDR Application Security add-on. Not available for Cortex XDR Prevent or Cortex XDR Pro per GB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/attestation-public-keys"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Attestation public keys",
+"method": "DELETE",
+"path": "/public_api/appsec/v1/attestation/public-key/delete",
+"summary": "Delete a public key",
+"license": "Cortex XDR Pro per Endpoint with either the Cortex XDR Cloud Posture add-on or the Cortex Cloud Runtime Security add-on, together with the Cortex XDR Application Security add-on. Not available for Cortex XDR Prevent or Cortex XDR Pro per GB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/attestation-public-keys"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Attestation public keys",
+"method": "GET",
+"path": "/public_api/appsec/v1/attestation/public-key/get",
+"summary": "Get a public key",
+"license": "Cortex XDR Pro per Endpoint with either the Cortex XDR Cloud Posture add-on or the Cortex Cloud Runtime Security add-on, together with the Cortex XDR Application Security add-on. Not available for Cortex XDR Prevent or Cortex XDR Pro per GB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/attestation-public-keys"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Attestation public keys",
+"method": "GET",
+"path": "/public_api/appsec/v1/attestation/public-key/is-key-exist",
+"summary": "Check whether a public key exists",
+"license": "Cortex XDR Pro per Endpoint with either the Cortex XDR Cloud Posture add-on or the Cortex Cloud Runtime Security add-on, together with the Cortex XDR Application Security add-on. Not available for Cortex XDR Prevent or Cortex XDR Pro per GB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/attestation-public-keys"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Attestation public keys",
+"method": "POST",
+"path": "/public_api/appsec/v1/attestation/public-key/is-key-type-supported",
+"summary": "Check whether a key type is supported",
+"license": "Cortex XDR Pro per Endpoint with either the Cortex XDR Cloud Posture add-on or the Cortex Cloud Runtime Security add-on, together with the Cortex XDR Application Security add-on. Not available for Cortex XDR Prevent or Cortex XDR Pro per GB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/attestation-public-keys"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Attestation public keys",
+"method": "GET",
+"path": "/public_api/appsec/v1/attestation/public-key/list",
+"summary": "List public keys",
+"license": "Cortex XDR Pro per Endpoint with either the Cortex XDR Cloud Posture add-on or the Cortex Cloud Runtime Security add-on, together with the Cortex XDR Application Security add-on. Not available for Cortex XDR Prevent or Cortex XDR Pro per GB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/attestation-public-keys"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Attestation public keys",
+"method": "POST",
+"path": "/public_api/appsec/v1/attestation/public-key/update",
+"summary": "Update a public key",
+"license": "Cortex XDR Pro per Endpoint with either the Cortex XDR Cloud Posture add-on or the Cortex Cloud Runtime Security add-on, together with the Cortex XDR Application Security add-on. Not available for Cortex XDR Prevent or Cortex XDR Pro per GB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/attestation-public-keys"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Billing",
+"method": "GET",
+"path": "/public_api/appsec/v1/billing/contributors",
+"summary": "Get Billing Contributors",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/billing"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Code to Cloud Coverage",
+"method": "GET",
+"path": "/public_api/appsec/v1/code-to-cloud/coverage",
+"summary": "Get Code-to-Cloud Coverage Ratio",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/code-to-cloud-coverage"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Criteria",
+"method": "POST",
+"path": "/public_api/appsec/v1/application/criteria",
+"summary": "Create a Criteria",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/criteria"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Criteria",
+"method": "GET",
+"path": "/public_api/appsec/v1/application/criteria/all",
+"summary": "Get all criteria",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/criteria"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Criteria",
+"method": "DELETE",
+"path": "/public_api/appsec/v1/application/criteria/{criteriaId}",
+"summary": "Delete a Criteria",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/criteria"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Criteria",
+"method": "GET",
+"path": "/public_api/appsec/v1/application/criteria/{criteriaId}",
+"summary": "Get a Criteria by ID",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/criteria"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Data Sources",
+"method": "POST",
+"path": "/public_api/appsec/v1/collectors/{collectorId}",
+"summary": "3rd Party AppSec Collector",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/data-sources"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Data Sources",
+"method": "GET",
+"path": "/public_api/appsec/v1/data_source_instances",
+"summary": "Get all Data Sources",
+"license": ">",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/data-sources"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Data Sources",
+"method": "POST",
+"path": "/public_api/appsec/v1/data_source_instances",
+"summary": "Create AppSec Data Sources",
+"license": ">",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/data-sources"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Data Sources",
+"method": "DELETE",
+"path": "/public_api/appsec/v1/data_source_instances/{id}",
+"summary": "Delete an AppSec Data Source",
+"license": ">",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/data-sources"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Data Sources",
+"method": "GET",
+"path": "/public_api/appsec/v1/data_source_instances/{id}",
+"summary": "Get an AppSec Data Source",
+"license": ">",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/data-sources"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Data Sources",
+"method": "PUT",
+"path": "/public_api/appsec/v1/data_source_instances/{id}",
+"summary": "Update an AppSec Data Source",
+"license": ">",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/data-sources"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Package Explorer",
+"method": "GET",
+"path": "/public_api/appsec/v1/package_explorer/packages/{name}/versions/{version}",
+"summary": "Get Package Version Details",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/package-explorer"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Policies",
+"method": "GET",
+"path": "/public_api/appsec/v1/policies",
+"summary": "List AppSec policies",
+"license": "Cortex XDR Pro per Endpoint with the Cloud Posture add-on, together with the Application Security add-on. Alternatively, a Cloud Runtime Security license together with the Application Security add-on. Available on platform tenants only. Not available for Cortex XDR Prevent, Cortex XDR Pro per GB, or Cortex XDR Pro per TB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/policies"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Policies",
+"method": "POST",
+"path": "/public_api/appsec/v1/policies",
+"summary": "Create an AppSec policy",
+"license": "Cortex XDR Pro per Endpoint with the Cloud Posture add-on, together with the Application Security add-on. Alternatively, a Cloud Runtime Security license together with the Application Security add-on. Available on platform tenants only. Not available for Cortex XDR Prevent, Cortex XDR Pro per GB, or Cortex XDR Pro per TB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/policies"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Policies",
+"method": "DELETE",
+"path": "/public_api/appsec/v1/policies/{policyId}",
+"summary": "Delete an AppSec policy",
+"license": "Cortex XDR Pro per Endpoint with the Cloud Posture add-on, together with the Application Security add-on. Alternatively, a Cloud Runtime Security license together with the Application Security add-on. Available on platform tenants only. Not available for Cortex XDR Prevent, Cortex XDR Pro per GB, or Cortex XDR Pro per TB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/policies"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Policies",
+"method": "GET",
+"path": "/public_api/appsec/v1/policies/{policyId}",
+"summary": "Get an AppSec policy",
+"license": "Cortex XDR Pro per Endpoint with the Cloud Posture add-on, together with the Application Security add-on. Alternatively, a Cloud Runtime Security license together with the Application Security add-on. Available on platform tenants only. Not available for Cortex XDR Prevent, Cortex XDR Pro per GB, or Cortex XDR Pro per TB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/policies"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Policies",
+"method": "PUT",
+"path": "/public_api/appsec/v1/policies/{policyId}",
+"summary": "Update an AppSec policy",
+"license": "Cortex XDR Pro per Endpoint with the Cloud Posture add-on, together with the Application Security add-on. Alternatively, a Cloud Runtime Security license together with the Application Security add-on. Available on platform tenants only. Not available for Cortex XDR Prevent, Cortex XDR Pro per GB, or Cortex XDR Pro per TB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/policies"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Policy Exceptions",
+"method": "GET",
+"path": "/public_api/appsec/v1/policies/exceptions",
+"summary": "List all policy exceptions",
+"license": "Cortex XDR Pro per Endpoint with the Cloud Posture add-on, together with the Application Security add-on. Alternatively, a Cloud Runtime Security license together with the Application Security add-on. Available on platform tenants only. Not available for Cortex XDR Prevent, Cortex XDR Pro per GB, or Cortex XDR Pro per TB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/policy-exceptions"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Policy Exceptions",
+"method": "POST",
+"path": "/public_api/appsec/v1/policies/exceptions",
+"summary": "Create a policy exception",
+"license": "Cortex XDR Pro per Endpoint with the Cloud Posture add-on, together with the Application Security add-on. Alternatively, a Cloud Runtime Security license together with the Application Security add-on. Available on platform tenants only. Not available for Cortex XDR Prevent, Cortex XDR Pro per GB, or Cortex XDR Pro per TB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/policy-exceptions"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Policy Exceptions",
+"method": "DELETE",
+"path": "/public_api/appsec/v1/policies/exceptions/{id}",
+"summary": "Delete a policy exception",
+"license": "Cortex XDR Pro per Endpoint with the Cloud Posture add-on, together with the Application Security add-on. Alternatively, a Cloud Runtime Security license together with the Application Security add-on. Available on platform tenants only. Not available for Cortex XDR Prevent, Cortex XDR Pro per GB, or Cortex XDR Pro per TB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/policy-exceptions"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Policy Exceptions",
+"method": "PATCH",
+"path": "/public_api/appsec/v1/policies/exceptions/{id}",
+"summary": "Update a policy exception",
+"license": "Cortex XDR Pro per Endpoint with the Cloud Posture add-on, together with the Application Security add-on. Alternatively, a Cloud Runtime Security license together with the Application Security add-on. Available on platform tenants only. Not available for Cortex XDR Prevent, Cortex XDR Pro per GB, or Cortex XDR Pro per TB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/policy-exceptions"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Policy Exceptions",
+"method": "POST",
+"path": "/public_api/appsec/v1/policies/exceptions/{id}/status",
+"summary": "Approve or reject a policy exception",
+"license": "Cortex XDR Pro per Endpoint with the Cloud Posture add-on, together with the Application Security add-on. Alternatively, a Cloud Runtime Security license together with the Application Security add-on. Available on platform tenants only. Not available for Cortex XDR Prevent, Cortex XDR Pro per GB, or Cortex XDR Pro per TB",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/policy-exceptions"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Remediations",
+"method": "POST",
+"path": "/public_api/appsec/v1/issues/fix/trigger_fix_pull_request",
+"summary": "Trigger Fix Pull Request",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/remediations"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Remediations",
+"method": "GET",
+"path": "/public_api/appsec/v1/issues/fix/{issueId}/fix_suggestion",
+"summary": "Get Fix Suggestion",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/remediations"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Remediations",
+"method": "GET",
+"path": "/public_api/appsec/v1/issues/fix/{remediationId}",
+"summary": "Get Fix Status",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/remediations"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Repositories",
+"method": "GET",
+"path": "/public_api/appsec/v1/repositories",
+"summary": "Get repositories",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/repositories"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Repositories",
+"method": "GET",
+"path": "/public_api/appsec/v1/repositories/{assetId}",
+"summary": "Get a repository",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/repositories"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Repositories",
+"method": "GET",
+"path": "/public_api/appsec/v1/repositories/{assetId}/branches",
+"summary": "Get AppSec repository branches",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/repositories"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Repositories",
+"method": "PUT",
+"path": "/public_api/appsec/v1/repositories/{assetId}/branches",
+"summary": "Update an AppSec repository branch",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/repositories"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Repositories",
+"method": "GET",
+"path": "/public_api/appsec/v1/repositories/{assetId}/scan-configuration",
+"summary": "Get a repository scan configuration",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/repositories"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Repositories",
+"method": "PUT",
+"path": "/public_api/appsec/v1/repositories/{assetId}/scan-configuration",
+"summary": "Update a repository scan configuration",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/repositories"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Rules",
+"method": "GET",
+"path": "/public_api/appsec/v1/rules",
+"summary": "Get AppSec rules",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/rules"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Rules",
+"method": "POST",
+"path": "/public_api/appsec/v1/rules",
+"summary": "Create an AppSec rule",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/rules"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Rules",
+"method": "GET",
+"path": "/public_api/appsec/v1/rules/rule-labels",
+"summary": "Get AppSec rule labels",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/rules"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Rules",
+"method": "POST",
+"path": "/public_api/appsec/v1/rules/validate",
+"summary": "Create an AppSec rule validation",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/rules"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Rules",
+"method": "DELETE",
+"path": "/public_api/appsec/v1/rules/{ruleId}",
+"summary": "Delete an AppSec rule",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/rules"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Rules",
+"method": "GET",
+"path": "/public_api/appsec/v1/rules/{ruleId}",
+"summary": "Get an AppSec rule",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/rules"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Rules",
+"method": "PATCH",
+"path": "/public_api/appsec/v1/rules/{ruleId}",
+"summary": "Update an AppSec rule",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/rules"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "SBOM management",
+"method": "GET",
+"path": "/public_api/appsec/v1/sbom/organization",
+"summary": "Get all SBOMs for the specified organization",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/sbom-management"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "SBOM management",
+"method": "GET",
+"path": "/public_api/appsec/v1/sbom/repository",
+"summary": "Get an SBOM for the specified repository",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/sbom-management"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Scan management",
+"method": "POST",
+"path": "/public_api/appsec/v1/scan/repository/{repositoryId}",
+"summary": "Rerun a repository scan",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/scan-management"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Scan management",
+"method": "GET",
+"path": "/public_api/appsec/v1/scans/ci",
+"summary": "Get AppSec CI scans",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/scan-management"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Scan management",
+"method": "GET",
+"path": "/public_api/appsec/v1/scans/periodic",
+"summary": "Get AppSec branch periodic scans",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/scan-management"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Scan management",
+"method": "GET",
+"path": "/public_api/appsec/v1/scans/pr",
+"summary": "Get AppSec Pull Request scans",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/scan-management"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Scan management",
+"method": "GET",
+"path": "/public_api/appsec/v1/scans/unscanned-repositories",
+"summary": "Get unscanned AppSec scan management repositories",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/scan-management"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Scan management",
+"method": "GET",
+"path": "/public_api/appsec/v1/scans/{scanId}/findings",
+"summary": "List AppSec scan findings",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/scan-management"
+},
+{
+"group": "Application Security (ASPM / CI/CD)",
+"tag": "Scan management",
+"method": "GET",
+"path": "/public_api/appsec/v1/scans/{scanId}/issues",
+"summary": "List AppSec scan issues",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security Add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/aspm-cicd-and-application-security/scan-management"
+},
+{
+"group": "Asset compliance",
+"tag": "Control Findings",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_asset",
+"summary": "Get asset compliance results",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/asset-compliance/control-findings"
+},
+{
+"group": "Broker VM (on-appliance)",
+"tag": "auth",
+"method": "POST",
+"path": "/public_api/v1/auth/reset-initial-password",
+"summary": "Replace the factory-default admin password",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-on-appliance/auth-bootstrap"
+},
+{
+"group": "Broker VM (on-appliance)",
+"tag": "auth",
+"method": "POST",
+"path": "/public_api/v1/auth/token",
+"summary": "Obtain a 10-minute Bearer token",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-on-appliance/auth-bootstrap"
+},
+{
+"group": "Broker VM (on-appliance)",
+"tag": "logs",
+"method": "POST",
+"path": "/public_api/v1/logs",
+"summary": "Stream the on-appliance log bundle",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-on-appliance/local-log-bundle"
+},
+{
+"group": "Broker VM (on-appliance)",
+"tag": "network",
+"method": "POST",
+"path": "/public_api/v1/network/interface",
+"summary": "Configure (or disable) a physical network interface",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-on-appliance/network-configuration"
+},
+{
+"group": "Broker VM (on-appliance)",
+"tag": "network",
+"method": "POST",
+"path": "/public_api/v1/network/internal_subnet",
+"summary": "Set the Docker internal subnet",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-on-appliance/network-configuration"
+},
+{
+"group": "Broker VM (on-appliance)",
+"tag": "network",
+"method": "POST",
+"path": "/public_api/v1/network/ntp",
+"summary": "Replace the configured NTP servers",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-on-appliance/network-configuration"
+},
+{
+"group": "Broker VM (on-appliance)",
+"tag": "network",
+"method": "POST",
+"path": "/public_api/v1/network/proxy",
+"summary": "Configure the outbound HTTP/SOCKS proxy",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-on-appliance/network-configuration"
+},
+{
+"group": "Broker VM (on-appliance)",
+"tag": "network",
+"method": "POST",
+"path": "/public_api/v1/network/ssl_certificate",
+"summary": "Install a custom SSL serving certificate",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-on-appliance/network-configuration"
+},
+{
+"group": "Broker VM (on-appliance)",
+"tag": "network",
+"method": "POST",
+"path": "/public_api/v1/network/trusted_ca",
+"summary": "Install a custom trusted CA bundle",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-on-appliance/network-configuration"
+},
+{
+"group": "Broker VM (on-appliance)",
+"tag": "registration",
+"method": "POST",
+"path": "/public_api/v1/register",
+"summary": "Activate the broker against the Cortex tenant",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-on-appliance/registration"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "actions",
+"method": "GET",
+"path": "/public_api/v1/brokers/action_status/{action_id}/",
+"summary": "Poll the status of an asynchronous broker action",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/actions"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "applets",
+"method": "POST",
+"path": "/public_api/v1/brokers/{device_id}/applets/network_mapper/scan_now/",
+"summary": "Trigger an immediate Network Mapper scan",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/applets"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "applets",
+"method": "POST",
+"path": "/public_api/v1/brokers/{device_id}/applets/wec/wef_cert/",
+"summary": "Download the WEC/WEF client certificate as a PFX archive",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/applets"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "applets",
+"method": "GET",
+"path": "/public_api/v1/brokers/{device_id}/applets/{applet_name}/",
+"summary": "Get an applet's configuration and status",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/applets"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "applets",
+"method": "POST",
+"path": "/public_api/v1/brokers/{device_id}/applets/{applet_name}/activate/",
+"summary": "Activate an applet with a configuration",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/applets"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "applets",
+"method": "POST",
+"path": "/public_api/v1/brokers/{device_id}/applets/{applet_name}/config/",
+"summary": "Edit an applet's configuration",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/applets"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "applets",
+"method": "POST",
+"path": "/public_api/v1/brokers/{device_id}/applets/{applet_name}/deactivate/",
+"summary": "Deactivate an applet",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/applets"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "brokers",
+"method": "GET",
+"path": "/public_api/v1/brokers/",
+"summary": "List registered Broker VMs",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/brokers"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "brokers",
+"method": "POST",
+"path": "/public_api/v1/brokers/registration_token/",
+"summary": "Generate a Broker VM registration token",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/brokers"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "brokers",
+"method": "POST",
+"path": "/public_api/v1/brokers/{device_id}/",
+"summary": "Edit a Broker VM",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/brokers"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "brokers",
+"method": "POST",
+"path": "/public_api/v1/brokers/{device_id}/delete/",
+"summary": "Remove a Broker VM from the tenant",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/brokers"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "brokers",
+"method": "POST",
+"path": "/public_api/v1/brokers/{device_id}/reboot/",
+"summary": "Reboot a Broker VM",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/brokers"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "brokers",
+"method": "POST",
+"path": "/public_api/v1/brokers/{device_id}/shutdown/",
+"summary": "Shut down a Broker VM",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/brokers"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "brokers",
+"method": "POST",
+"path": "/public_api/v1/brokers/{device_id}/upgrade/",
+"summary": "Upgrade a Broker VM to the latest available version",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/brokers"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "images",
+"method": "GET",
+"path": "/public_api/v1/brokers/images/",
+"summary": "Get a signed URL for a Broker VM install image",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/install-images"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "logs",
+"method": "GET",
+"path": "/public_api/v1/brokers/{device_id}/logs/download/",
+"summary": "Download the most recent log bundle for a broker",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/remote-log-bundle"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "logs",
+"method": "POST",
+"path": "/public_api/v1/brokers/{device_id}/logs/generate/",
+"summary": "Request asynchronous log-bundle collection from a broker",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/remote-log-bundle"
+},
+{
+"group": "Broker VM (tenant-side)",
+"tag": "logs",
+"method": "GET",
+"path": "/public_api/v1/brokers/{device_id}/logs/status/",
+"summary": "Poll the status of a log-bundle request",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/broker-vm-tenant-side/remote-log-bundle"
+},
+{
+"group": "CIEM",
+"tag": "CIEM",
+"method": "GET",
+"path": "/public_api/ciem/v1/access/destination/{destination_uai}",
+"summary": "Retrieve the identities that can access a destination resource",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security add-ons",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-infrastructure-entitlement-management-ciem/ciem"
+},
+{
+"group": "CIEM",
+"tag": "CIEM",
+"method": "GET",
+"path": "/public_api/ciem/v1/access/granter/{granter_uai}",
+"summary": "Retrieve the access conferred by a permission-granting entity",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security add-ons",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-infrastructure-entitlement-management-ciem/ciem"
+},
+{
+"group": "CIEM",
+"tag": "CIEM",
+"method": "GET",
+"path": "/public_api/ciem/v1/access/source/{source_uai}",
+"summary": "Retrieve the resources a source identity can access",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security add-ons",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-infrastructure-entitlement-management-ciem/ciem"
+},
+{
+"group": "CIEM",
+"tag": "CIEM",
+"method": "GET",
+"path": "/public_api/ciem/v1/assets/{assetId}/least-privileged-access",
+"summary": "Least Privilege Access suggestion for an asset",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security add-ons",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-infrastructure-entitlement-management-ciem/ciem"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud account management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/bulk_clear_account_scan_config",
+"summary": "Clear the scan config of multiple cloud accounts",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-account-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud account management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/bulk_set_account_scan_config",
+"summary": "Set the scan config of multiple cloud accounts",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-account-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud account management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/enable_disable_account",
+"summary": "Enable or disable cloud accounts",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-account-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud account management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/get_account_scan_config",
+"summary": "Get the scan config of a cloud account",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-account-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud account management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/get_accounts",
+"summary": "Get accounts in the specified cloud instances",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-account-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud instance management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/create_instance_template",
+"summary": "Create a cloud onboarding integration template",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-instance-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud instance management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/delete_instance",
+"summary": "Delete the specified cloud instances",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-instance-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud instance management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/edit_instance",
+"summary": "Edit a cloud instance",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-instance-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud instance management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/enable_disable_instance",
+"summary": "Enable or disable cloud instances",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-instance-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud instance management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/get_identifiers",
+"summary": "Get identifier roles for cloud instance",
+"license": "In Cortex XSIAM Premium, Cortex XSIAM Enterprise, or Cortex XSIAM NG SIEM, requires the Cortex Cloud Posture Management add-on. In Cortex XSIAM Enterprise Plus, requires the Data Collection add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-instance-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud instance management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/get_instance_details",
+"summary": "Get cloud instance details",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-instance-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Cloud instance management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/get_instances",
+"summary": "Get all or filtered cloud instances",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/cloud-instance-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "General",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/get_azure_approved_tenants",
+"summary": "Get approved Azure tenants",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/general"
+},
+{
+"group": "Cloud onboarding",
+"tag": "General",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/list_regions",
+"summary": "Get available regions for a CSP",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/general"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Manual onboarding",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/create_custom_connector",
+"summary": "Manually connect a cloud instance",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/manual-onboarding"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Manual onboarding",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/create_instance",
+"summary": "Create a manually provisioned cloud integration instance",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/manual-onboarding"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Manual onboarding",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/delete_instance_template",
+"summary": "Delete the specified integration instance template",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/manual-onboarding"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Manual onboarding",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/edit_custom_connector",
+"summary": "Apply a pending edit to a manually connected cloud instance",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/manual-onboarding"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Manual onboarding",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/edit_manual_instance",
+"summary": "Edit a manually provisioned cloud integration instance",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/manual-onboarding"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Manual onboarding",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/get_custom_connector_fields",
+"summary": "Get the fields required to apply a pending edit",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/manual-onboarding"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Manual onboarding",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/get_custom_template_fields",
+"summary": "Get the fields required to connect a deployed template",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/manual-onboarding"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Manual onboarding",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/get_edit_instance_details",
+"summary": "Get the specified integration instance edit details",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/manual-onboarding"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Manual onboarding",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/get_manual_connector_identifiers",
+"summary": "Get identifiers for manual integration instance provisioning",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/manual-onboarding"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Manual onboarding",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/manual_update_and_resolve",
+"summary": "Mark a manual connector as updated/resolved",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/manual-onboarding"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Manual onboarding",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/resolve_connector_security_capabilities",
+"summary": "Resolve the relevant additional security capabilities for a connector",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/manual-onboarding"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Outpost management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/create_outpost_template",
+"summary": "Create an outpost template",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/outpost-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Outpost management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/edit_outpost",
+"summary": "Edit an outpost",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/outpost-management"
+},
+{
+"group": "Cloud onboarding",
+"tag": "Outpost management",
+"method": "POST",
+"path": "/public_api/v1/cloud_onboarding/get_outposts",
+"summary": "Get all or filtered outposts",
+"license": "Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-onboarding/outpost-management"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Policies",
+"method": "GET",
+"path": "/public_api/v1/cwp/policies",
+"summary": "Get CWP Policies (v1)",
+"license": "Requires the Cortex Cloud Runtime Security add-on or the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/policies"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Policies",
+"method": "POST",
+"path": "/public_api/v1/cwp/policies",
+"summary": "Add CWP Policies (v1)",
+"license": "Requires the Cortex Cloud Runtime Security add-on or the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/policies"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Policies",
+"method": "DELETE",
+"path": "/public_api/v1/cwp/policies/{id}",
+"summary": "Delete a CWP Policy by ID (v1)",
+"license": "Requires the Cortex Cloud Runtime Security add-on or the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/policies"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Policies",
+"method": "GET",
+"path": "/public_api/v1/cwp/policies/{id}",
+"summary": "Get a CWP Policy by ID (v1)",
+"license": "Requires the Cortex Cloud Runtime Security add-on or the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/policies"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Policies",
+"method": "PUT",
+"path": "/public_api/v1/cwp/policies/{id}",
+"summary": "Update a CWP Policy by ID (v1)",
+"license": "Requires the Cortex Cloud Runtime Security add-on or the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/policies"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Policies",
+"method": "GET",
+"path": "/public_api/v2/cwp/policies",
+"summary": "Get CWP Policies (v2)",
+"license": "Requires the Cortex Cloud Runtime Security add-on or the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/policies"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Policies",
+"method": "POST",
+"path": "/public_api/v2/cwp/policies",
+"summary": "Add CWP Policies (v2)",
+"license": "Requires the Cortex Cloud Runtime Security add-on or the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/policies"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Policies",
+"method": "GET",
+"path": "/public_api/v2/cwp/policies/{id}",
+"summary": "Get a CWP Policy by ID (v2)",
+"license": "Requires the Cortex Cloud Runtime Security add-on or the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/policies"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Policies",
+"method": "PUT",
+"path": "/public_api/v2/cwp/policies/{id}",
+"summary": "Update a CWP Policy by ID (v2)",
+"license": "Requires the Cortex Cloud Runtime Security add-on or the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/policies"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Registry Onboarding",
+"method": "POST",
+"path": "/public_api/v1/cwp/registry_onboarding/instances",
+"summary": "Create a registry connector",
+"license": ">",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/registry-onboarding"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Registry Onboarding",
+"method": "DELETE",
+"path": "/public_api/v1/cwp/registry_onboarding/instances/{connectorID}",
+"summary": "Delete a registry connector",
+"license": ">",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/registry-onboarding"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Registry Onboarding",
+"method": "GET",
+"path": "/public_api/v1/cwp/registry_onboarding/instances/{connectorID}",
+"summary": "Get a registry connector",
+"license": ">",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/registry-onboarding"
+},
+{
+"group": "Cloud workload protection",
+"tag": "Registry Onboarding",
+"method": "PUT",
+"path": "/public_api/v1/cwp/registry_onboarding/instances/{connectorID}",
+"summary": "Update a registry connector",
+"license": ">",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/registry-onboarding"
+},
+{
+"group": "Cloud workload protection",
+"tag": "SBOM",
+"method": "GET",
+"path": "/public_api/v1/assets/{assetID}/sbom",
+"summary": "Get the SBOM of the specified asset",
+"license": "Requires the Cortex Cloud Runtime Security add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/cloud-workload-protection/sbom"
+},
+{
+"group": "Compliance",
+"tag": "Assessment profiles",
+"method": "POST",
+"path": "/public_api/v1/compliance/add_assessment_profile",
+"summary": "Add assessment profile",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/assessment-profiles"
+},
+{
+"group": "Compliance",
+"tag": "Assessment profiles",
+"method": "POST",
+"path": "/public_api/v1/compliance/delete_assessment_profile",
+"summary": "Delete assessment profile",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/assessment-profiles"
+},
+{
+"group": "Compliance",
+"tag": "Assessment profiles",
+"method": "POST",
+"path": "/public_api/v1/compliance/edit_assessment_profile",
+"summary": "Edit assessment profile",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/assessment-profiles"
+},
+{
+"group": "Compliance",
+"tag": "Assessment profiles",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_assessment_profile",
+"summary": "Get assessment profile by ID",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/assessment-profiles"
+},
+{
+"group": "Compliance",
+"tag": "Assessment profiles",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_assessment_profiles",
+"summary": "Get assessment profiles",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/assessment-profiles"
+},
+{
+"group": "Compliance",
+"tag": "Assessment results",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_assessment_results",
+"summary": "Get assessment profile results",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/assessment-results"
+},
+{
+"group": "Compliance",
+"tag": "Categories",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_control_categories_and_subcategories",
+"summary": "Get categories and subcategories (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/categories"
+},
+{
+"group": "Compliance",
+"tag": "Compliance Assets",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_assets",
+"summary": "Get compliance assets",
+"license": "Cortex Cloud Runtime Security or Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/compliance-assets"
+},
+{
+"group": "Compliance",
+"tag": "Controls",
+"method": "POST",
+"path": "/public_api/v1/compliance/add_control",
+"summary": "Add new control (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/controls"
+},
+{
+"group": "Compliance",
+"tag": "Controls",
+"method": "POST",
+"path": "/public_api/v1/compliance/delete_control",
+"summary": "Delete control (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/controls"
+},
+{
+"group": "Compliance",
+"tag": "Controls",
+"method": "POST",
+"path": "/public_api/v1/compliance/edit_control",
+"summary": "Edit existing control (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/controls"
+},
+{
+"group": "Compliance",
+"tag": "Controls",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_control",
+"summary": "Get compliance control by ID (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/controls"
+},
+{
+"group": "Compliance",
+"tag": "Controls",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_control_by_revision",
+"summary": "Get control by revision (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/controls"
+},
+{
+"group": "Compliance",
+"tag": "Controls",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_controls",
+"summary": "Get compliance controls (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/controls"
+},
+{
+"group": "Compliance",
+"tag": "Reports",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_reports",
+"summary": "Get compliance reports",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/reports"
+},
+{
+"group": "Compliance",
+"tag": "Reports",
+"method": "POST",
+"path": "/public_api/v1/compliance/reports/generate-download-url",
+"summary": "Generate a download link for a compliance report",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/reports"
+},
+{
+"group": "Compliance",
+"tag": "Results",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_control_failed_results",
+"summary": "Get control failed results",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/results"
+},
+{
+"group": "Compliance",
+"tag": "Results",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_rule_failed_results",
+"summary": "Get rule failed results",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/results"
+},
+{
+"group": "Compliance",
+"tag": "Rules",
+"method": "POST",
+"path": "/public_api/v1/compliance/add_rules_to_control",
+"summary": "Add compliance rules to a compliance control",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/rules"
+},
+{
+"group": "Compliance",
+"tag": "Rules",
+"method": "POST",
+"path": "/public_api/v1/compliance/delete_rules_from_control",
+"summary": "Delete rules from control",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/rules"
+},
+{
+"group": "Compliance",
+"tag": "Standards",
+"method": "POST",
+"path": "/public_api/v1/compliance/add_standard",
+"summary": "Add new standard (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/standards"
+},
+{
+"group": "Compliance",
+"tag": "Standards",
+"method": "POST",
+"path": "/public_api/v1/compliance/delete_standard",
+"summary": "Delete standard (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/standards"
+},
+{
+"group": "Compliance",
+"tag": "Standards",
+"method": "POST",
+"path": "/public_api/v1/compliance/edit_standard",
+"summary": "Edit existing standard (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/standards"
+},
+{
+"group": "Compliance",
+"tag": "Standards",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_standard",
+"summary": "Get single standard by ID (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/standards"
+},
+{
+"group": "Compliance",
+"tag": "Standards",
+"method": "POST",
+"path": "/public_api/v1/compliance/get_standards",
+"summary": "Get compliance standards (v1)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/compliance-controls/standards"
+},
+{
+"group": "Data security posture (DSPM)",
+"tag": "Inventory",
+"method": "POST",
+"path": "/public_api/v1/data-security/data-patterns",
+"summary": "Get data pattern inventory",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/data-security-posture-management/inventory"
+},
+{
+"group": "Data security posture (DSPM)",
+"tag": "Inventory",
+"method": "POST",
+"path": "/public_api/v1/data-security/objects/fields",
+"summary": "Get field inventory details",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/data-security-posture-management/inventory"
+},
+{
+"group": "Data security posture (DSPM)",
+"tag": "Inventory",
+"method": "POST",
+"path": "/public_api/v1/data-security/objects/files",
+"summary": "Get file inventory details",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/data-security-posture-management/inventory"
+},
+{
+"group": "Detection rules",
+"tag": "Detection Rules",
+"method": "POST",
+"path": "/public_api/v1/rule",
+"summary": "Create Detection Rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/detection-rules-management/detection-rules"
+},
+{
+"group": "Detection rules",
+"tag": "Detection Rules",
+"method": "POST",
+"path": "/public_api/v1/rule/search",
+"summary": "Get Detection Rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/detection-rules-management/detection-rules"
+},
+{
+"group": "Detection rules",
+"tag": "Detection Rules",
+"method": "DELETE",
+"path": "/public_api/v1/rule/{id}",
+"summary": "Delete Detection Rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/detection-rules-management/detection-rules"
+},
+{
+"group": "Detection rules",
+"tag": "Detection Rules",
+"method": "GET",
+"path": "/public_api/v1/rule/{id}",
+"summary": "Get Rule By Id",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/detection-rules-management/detection-rules"
+},
+{
+"group": "Detection rules",
+"tag": "Detection Rules",
+"method": "PATCH",
+"path": "/public_api/v1/rule/{id}",
+"summary": "Update Detection Rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/detection-rules-management/detection-rules"
+},
+{
+"group": "Disable injection and prevention rules",
+"tag": "",
+"method": "POST",
+"path": "/public_api/v1/disable_injection_prevention_rules/add",
+"summary": "Add Disable Injection and Prevention rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/disable-injection-and-prevention-rules/disable-injection-and-prevention-rules-public-api"
+},
+{
+"group": "Disable injection and prevention rules",
+"tag": "",
+"method": "POST",
+"path": "/public_api/v1/disable_injection_prevention_rules/disable",
+"summary": "Disable Disable Injection and Prevention Rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/disable-injection-and-prevention-rules/disable-injection-and-prevention-rules-public-api"
+},
+{
+"group": "Disable injection and prevention rules",
+"tag": "",
+"method": "POST",
+"path": "/public_api/v1/disable_injection_prevention_rules/fetch",
+"summary": "Get Disable Injection and Prevention rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/disable-injection-and-prevention-rules/disable-injection-and-prevention-rules-public-api"
+},
+{
+"group": "Disable prevention rules",
+"tag": "",
+"method": "POST",
+"path": "/public_api/v1/disable_prevention/add",
+"summary": "Add Disable Prevention Rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/disable-prevention-rule/disable-prevention-rule-public-apis"
+},
+{
+"group": "Disable prevention rules",
+"tag": "",
+"method": "POST",
+"path": "/public_api/v1/disable_prevention/delete",
+"summary": "Delete Disable Prevention Rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/disable-prevention-rule/disable-prevention-rule-public-apis"
+},
+{
+"group": "Disable prevention rules",
+"tag": "",
+"method": "POST",
+"path": "/public_api/v1/disable_prevention/edit",
+"summary": "Edit Disable Prevention Rule",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/disable-prevention-rule/disable-prevention-rule-public-apis"
+},
+{
+"group": "Disable prevention rules",
+"tag": "",
+"method": "POST",
+"path": "/public_api/v1/disable_prevention/fetch",
+"summary": "Get Disable Prevention Rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/disable-prevention-rule/disable-prevention-rule-public-apis"
+},
+{
+"group": "Disable prevention rules",
+"tag": "",
+"method": "POST",
+"path": "/public_api/v1/disable_prevention/get_modules",
+"summary": "Get Disable Prevention Modules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/disable-prevention-rule/disable-prevention-rule-public-apis"
+},
+{
+"group": "External applications",
+"tag": "External Applications",
+"method": "GET",
+"path": "/platform/integration/v1/external-application",
+"summary": "List all applications",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/external-application-management/external-applications"
+},
+{
+"group": "External applications",
+"tag": "External Applications",
+"method": "POST",
+"path": "/platform/integration/v1/external-application",
+"summary": "Create a new application",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/external-application-management/external-applications"
+},
+{
+"group": "External applications",
+"tag": "External Applications",
+"method": "PUT",
+"path": "/platform/integration/v1/external-application/{application_id}",
+"summary": "Update an existing application (full replacement)",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/external-application-management/external-applications"
+},
+{
+"group": "External applications",
+"tag": "External Applications",
+"method": "DELETE",
+"path": "/platform/integration/v1/external-application/{application_type}/id/{application_id}",
+"summary": "Delete an application",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/external-application-management/external-applications"
+},
+{
+"group": "External applications",
+"tag": "External Applications",
+"method": "GET",
+"path": "/platform/integration/v1/external-application/{application_type}/id/{application_id}",
+"summary": "Get External Application details by ID",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/external-application-management/external-applications"
+},
+{
+"group": "Forensics",
+"tag": "Forensics",
+"method": "POST",
+"path": "/public_api/v1/forensics/investigations",
+"summary": "List forensic investigations",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/forensics/forensics"
+},
+{
+"group": "Forensics",
+"tag": "Forensics",
+"method": "POST",
+"path": "/public_api/v1/forensics/investigations/collections",
+"summary": "List collections in an investigation",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/forensics/forensics"
+},
+{
+"group": "Forensics",
+"tag": "Forensics",
+"method": "POST",
+"path": "/public_api/v1/forensics/investigations/collections/get_data",
+"summary": "Get artifact data rows from a collection",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/forensics/forensics"
+},
+{
+"group": "Forensics",
+"tag": "Forensics",
+"method": "POST",
+"path": "/public_api/v1/forensics/investigations/collections/hunt",
+"summary": "List results of a hunt search",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/forensics/forensics"
+},
+{
+"group": "Forensics",
+"tag": "Forensics",
+"method": "POST",
+"path": "/public_api/v1/forensics/investigations/collections/triage",
+"summary": "List triage results for an agent",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/forensics/forensics"
+},
+{
+"group": "Forensics",
+"tag": "Forensics",
+"method": "POST",
+"path": "/public_api/v1/forensics/investigations/collections/triage/get_files",
+"summary": "List files collected by a triage artifact",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/forensics/forensics"
+},
+{
+"group": "Forensics",
+"tag": "Forensics",
+"method": "POST",
+"path": "/public_api/v1/forensics/investigations/collections/triage/host_timeline",
+"summary": "Get host timeline rows for an agent",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/forensics/forensics"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "API Keys",
+"method": "GET",
+"path": "/platform/iam/v1/api-key/{api_key_id}",
+"summary": "Get API Key",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/api-keys"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "API Keys",
+"method": "PUT",
+"path": "/platform/iam/v1/api-key/{api_key_id}",
+"summary": "Edit an API key",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/api-keys"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "Objects",
+"method": "POST",
+"path": "/public_api/v1/object/change_ownership",
+"summary": "Change the owner of an object",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/objects"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "Objects",
+"method": "POST",
+"path": "/public_api/v1/object/get_access",
+"summary": "Get the access settings of an object",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/objects"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "Objects",
+"method": "POST",
+"path": "/public_api/v1/object/set_general_access",
+"summary": "Set the general access of an object",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/objects"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "Objects",
+"method": "POST",
+"path": "/public_api/v1/object/update_access_entries",
+"summary": "Grant, change, or revoke access to an object",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/objects"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "Roles",
+"method": "GET",
+"path": "/platform/iam/v1/role",
+"summary": "List all roles",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/roles"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "Roles",
+"method": "POST",
+"path": "/platform/iam/v1/role",
+"summary": "Create a new role",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/roles"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "Roles",
+"method": "GET",
+"path": "/platform/iam/v1/role/permission-config",
+"summary": "List all permission configs",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/roles"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "Roles",
+"method": "DELETE",
+"path": "/platform/iam/v1/role/{role_id}",
+"summary": "Delete an existing role",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/roles"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "Scopes",
+"method": "GET",
+"path": "/platform/iam/v1/scope/{entity_type}/{entity_id}",
+"summary": "Retrieve an existing scope",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/scopes"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "Scopes",
+"method": "PUT",
+"path": "/platform/iam/v1/scope/{entity_type}/{entity_id}",
+"summary": "Edit an existing scope",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/scopes"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "User",
+"method": "GET",
+"path": "/platform/iam/v1/user",
+"summary": "List all users",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/user"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "User",
+"method": "GET",
+"path": "/platform/iam/v1/user/{user_email}",
+"summary": "Get user",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/user"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "User",
+"method": "PATCH",
+"path": "/platform/iam/v1/user/{user_email}",
+"summary": "Edit an existing user",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/user"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "User",
+"method": "DELETE",
+"path": "/public_api/v1/iam/user",
+"summary": "Delete an SSO user",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/user"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "User",
+"method": "POST",
+"path": "/public_api/v1/iam/user",
+"summary": "Create an SSO user",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/user"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "User Groups",
+"method": "GET",
+"path": "/platform/iam/v1/user-group",
+"summary": "List all user groups",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/user-groups"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "User Groups",
+"method": "POST",
+"path": "/platform/iam/v1/user-group",
+"summary": "Create a new user group",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/user-groups"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "User Groups",
+"method": "DELETE",
+"path": "/platform/iam/v1/user-group/{group_id}",
+"summary": "Delete an existing user group",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/user-groups"
+},
+{
+"group": "Identity and access management (IAM)",
+"tag": "User Groups",
+"method": "PATCH",
+"path": "/platform/iam/v1/user-group/{group_id}",
+"summary": "Edit an existing user group",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/identity-and-access-management-iam/user-groups"
+},
+{
+"group": "Logging and collection service (NGFW)",
+"tag": "CLCS Management",
+"method": "POST",
+"path": "/public_api/v1/clcs/disconnect_devices",
+"summary": "Disconnect NGFW devices from CLCS",
+"license": "This feature is included in XDR with the Cloud Runtime Security or Cloud Posture Security add-ons",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/logging-and-collection-service-management/clcs-management"
+},
+{
+"group": "Logging and collection service (NGFW)",
+"tag": "CLCS Management",
+"method": "GET",
+"path": "/public_api/v1/clcs/get_connected_devices",
+"summary": "List connected NGFW devices",
+"license": "This feature is included in XDR with the Cloud Runtime Security or Cloud Posture Security add-ons",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/logging-and-collection-service-management/clcs-management"
+},
+{
+"group": "Managed services (MTH/MDR reports)",
+"tag": "Assignment",
+"method": "POST",
+"path": "/public_api/v1/mth/child/report/update/assign",
+"summary": "Update report assignment",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/managed-services/assignment"
+},
+{
+"group": "Managed services (MTH/MDR reports)",
+"tag": "Comments",
+"method": "POST",
+"path": "/public_api/v1/mth/child/add_comment",
+"summary": "Add a comment to an MTH/MDR report",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/managed-services/comments"
+},
+{
+"group": "Managed services (MTH/MDR reports)",
+"tag": "Comments",
+"method": "POST",
+"path": "/public_api/v1/mth/child/get_comments",
+"summary": "Get comments for MTH/MDR reports",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/managed-services/comments"
+},
+{
+"group": "Managed services (MTH/MDR reports)",
+"tag": "Reports",
+"method": "POST",
+"path": "/public_api/v1/mth/child/get_all_reports",
+"summary": "Get all MTH/MDR reports",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/managed-services/reports"
+},
+{
+"group": "Managed services (MTH/MDR reports)",
+"tag": "Reports",
+"method": "POST",
+"path": "/public_api/v1/mth/child/get_reports_by_incident_id",
+"summary": "Get reports by incident ID",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/managed-services/reports"
+},
+{
+"group": "Managed services (MTH/MDR reports)",
+"tag": "Reports",
+"method": "POST",
+"path": "/public_api/v1/mth/child/get_reports_by_source_id",
+"summary": "Get reports by source ID",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/managed-services/reports"
+},
+{
+"group": "Managed services (MTH/MDR reports)",
+"tag": "Reports",
+"method": "POST",
+"path": "/public_api/v1/mth/child/get_reports_by_statuses",
+"summary": "Get reports by statuses",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/managed-services/reports"
+},
+{
+"group": "Managed services (MTH/MDR reports)",
+"tag": "Status",
+"method": "POST",
+"path": "/public_api/v1/mth/child/report/update/status",
+"summary": "Update report status",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/managed-services/status"
+},
+{
+"group": "Network vulnerability scans",
+"tag": "Vulnerability Network Scan Management",
+"method": "POST",
+"path": "/public_api/netscan/v1/scan/definition",
+"summary": "Create a scan definition",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/netscan/vulnerability-network-scan-management"
+},
+{
+"group": "Network vulnerability scans",
+"tag": "Vulnerability Network Scan Management",
+"method": "GET",
+"path": "/public_api/netscan/v1/scan/run",
+"summary": "Get scan run status",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/netscan/vulnerability-network-scan-management"
+},
+{
+"group": "Network vulnerability scans",
+"tag": "Vulnerability Network Scan Management",
+"method": "POST",
+"path": "/public_api/netscan/v1/scan/run",
+"summary": "Launch a scan run",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/netscan/vulnerability-network-scan-management"
+},
+{
+"group": "Network vulnerability scans",
+"tag": "Vulnerability Network Scan Management",
+"method": "GET",
+"path": "/public_api/netscan/v1/scan/run/{id}",
+"summary": "Get scan run status by ID",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/netscan/vulnerability-network-scan-management"
+},
+{
+"group": "Network vulnerability scans",
+"tag": "Vulnerability Network Scan Management",
+"method": "POST",
+"path": "/public_api/netscan/v1/scan/run/{id}",
+"summary": "Launch a scan run by definition ID",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/netscan/vulnerability-network-scan-management"
+},
+{
+"group": "Network vulnerability scans",
+"tag": "Vulnerability Network Scan Management",
+"method": "POST",
+"path": "/public_api/netscan/v1/scan/run/{id}/command",
+"summary": "Send a command to a running scan",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/netscan/vulnerability-network-scan-management"
+},
+{
+"group": "Cloud security policies",
+"tag": "Cloud Security Policies",
+"method": "POST",
+"path": "/public_api/v1/policy",
+"summary": "Create Cloud Security Policy",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/policies/cloud-security-policies"
+},
+{
+"group": "Cloud security policies",
+"tag": "Cloud Security Policies",
+"method": "POST",
+"path": "/public_api/v1/policy/search",
+"summary": "List Cloud Security Policies",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/policies/cloud-security-policies"
+},
+{
+"group": "Cloud security policies",
+"tag": "Cloud Security Policies",
+"method": "DELETE",
+"path": "/public_api/v1/policy/{policy_id}",
+"summary": "Delete Cloud Security Policy",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/policies/cloud-security-policies"
+},
+{
+"group": "Cloud security policies",
+"tag": "Cloud Security Policies",
+"method": "GET",
+"path": "/public_api/v1/policy/{policy_id}",
+"summary": "Get Cloud Security Policy",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/policies/cloud-security-policies"
+},
+{
+"group": "Cloud security policies",
+"tag": "Cloud Security Policies",
+"method": "PATCH",
+"path": "/public_api/v1/policy/{policy_id}",
+"summary": "Update Cloud Security Policy",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/policies/cloud-security-policies"
+},
+{
+"group": "Restore distributions",
+"tag": "RestoreDistributions",
+"method": "POST",
+"path": "/public_api/v1/distributions/restore",
+"summary": "Restore a deleted agent installation package",
+"license": "Cortex XDR",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/restore-distributions/restore-distributions"
+},
+{
+"group": "Unified rules",
+"tag": "Unified Rules",
+"method": "GET",
+"path": "/public_api/appsec/v1/unified-rules",
+"summary": "List unified rules",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/unified-rules/unified-rules"
+},
+{
+"group": "Unified rules",
+"tag": "Unified Rules",
+"method": "POST",
+"path": "/public_api/appsec/v1/unified-rules",
+"summary": "Create a unified rule",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/unified-rules/unified-rules"
+},
+{
+"group": "Unified rules",
+"tag": "Unified Rules",
+"method": "DELETE",
+"path": "/public_api/appsec/v1/unified-rules/{ruleId}",
+"summary": "Delete a unified rule",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/unified-rules/unified-rules"
+},
+{
+"group": "Unified rules",
+"tag": "Unified Rules",
+"method": "GET",
+"path": "/public_api/appsec/v1/unified-rules/{ruleId}",
+"summary": "Get a unified rule",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/unified-rules/unified-rules"
+},
+{
+"group": "Unified rules",
+"tag": "Unified Rules",
+"method": "PUT",
+"path": "/public_api/appsec/v1/unified-rules/{ruleId}",
+"summary": "Update a unified rule",
+"license": "Cortex XDR with the Cortex Cloud Posture Management or Cortex Cloud Runtime Security with Application Security add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/unified-rules/unified-rules"
+},
+{
+"group": "Vulnerability intelligence",
+"tag": "Affected software",
+"method": "POST",
+"path": "/public_api/uvem/v1/get_affected_software",
+"summary": "Get affected software",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-intelligence/affected-software"
+},
+{
+"group": "Vulnerability intelligence",
+"tag": "Vulnerabilities",
+"method": "POST",
+"path": "/public_api/uvem/v1/get_vulnerabilities",
+"summary": "Get list of vulnerabilities",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-intelligence/vulnerabilities"
+},
+{
+"group": "Vulnerability intelligence",
+"tag": "Vulnerabilities",
+"method": "GET",
+"path": "/public_api/uvem/v1/vulnerabilities",
+"summary": "Get vulnerability details",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-intelligence/vulnerabilities"
+},
+{
+"group": "Vulnerability management",
+"tag": "Bring Your Own Scanner",
+"method": "POST",
+"path": "/public_api/vulnerability-management/v1/external-scans/assets",
+"summary": "Submit assets and vulnerabilities from an external scanner",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-management/bring-your-own-scanner"
+},
+{
+"group": "Vulnerability management",
+"tag": "Bring Your Own Scanner",
+"method": "GET",
+"path": "/public_api/vulnerability-management/v1/external-scans/assets/jobs/{job_id}",
+"summary": "Poll the status of a BYOS import job",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-management/bring-your-own-scanner"
+},
+{
+"group": "Vulnerability management",
+"tag": "Vulnerability Findings",
+"method": "POST",
+"path": "/vulnerability-management/v1/vulnerability-finding/search",
+"summary": "List vulnerability findings (paginated)",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-management/vulnerability-findings"
+},
+{
+"group": "Vulnerability management",
+"tag": "Vulnerability Findings",
+"method": "POST",
+"path": "/vulnerability-management/v1/vulnerability-finding/{platform_id}",
+"summary": "Get a single vulnerability finding by platform ID",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-management/vulnerability-findings"
+},
+{
+"group": "Vulnerability management",
+"tag": "Vulnerability Findings Snapshot",
+"method": "POST",
+"path": "/vulnerability-management/v1/vulnerability-finding/snapshot",
+"summary": "Bulk export vulnerability findings snapshot",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-management/vulnerability-findings-snapshot"
+},
+{
+"group": "Vulnerability management",
+"tag": "Vulnerability Management",
+"method": "POST",
+"path": "/public_api/uvm_public/v1/create_policy",
+"summary": "Create Policy Public",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-management/vulnerability-management"
+},
+{
+"group": "Vulnerability management",
+"tag": "Vulnerability Management",
+"method": "DELETE",
+"path": "/public_api/uvm_public/v1/delete_policy/{id}",
+"summary": "Delete Policy",
+"license": "Cortex Cloud Runtime Security or Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-management/vulnerability-management"
+},
+{
+"group": "Vulnerability management",
+"tag": "Vulnerability Management",
+"method": "GET",
+"path": "/public_api/uvm_public/v1/get_policy/{id}",
+"summary": "Get Policy By ID",
+"license": "Cortex Cloud Runtime Security or Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-management/vulnerability-management"
+},
+{
+"group": "Vulnerability management",
+"tag": "Vulnerability Management",
+"method": "POST",
+"path": "/public_api/uvm_public/v1/list_policies",
+"summary": "Get Policies List",
+"license": "Requires the Cortex Cloud Posture Management add-on",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-management/vulnerability-management"
+},
+{
+"group": "Vulnerability management",
+"tag": "Vulnerability Management",
+"method": "PUT",
+"path": "/public_api/uvm_public/v1/update_policy/{id}",
+"summary": "Update Policy",
+"license": "Cortex Cloud Runtime Security or Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-management/vulnerability-management"
+},
+{
+"group": "Vulnerability management",
+"tag": "Vulnerability Management",
+"method": "POST",
+"path": "/public_api/vulnerability-management/v1/scan",
+"summary": "Trigger Scan for an AssetId",
+"license": "Cortex Cloud Runtime Security or Cortex Cloud Posture Management",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/vulnerability-management/vulnerability-management"
+},
+{
+"group": "YARA rules and scans",
+"tag": "YARA Rules",
+"method": "POST",
+"path": "/public_api/v1/yara/delete/",
+"summary": "Delete YARA rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/yara-rules-and-scans/yara-rules"
+},
+{
+"group": "YARA rules and scans",
+"tag": "YARA Rules",
+"method": "POST",
+"path": "/public_api/v1/yara/get/",
+"summary": "Get YARA rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/yara-rules-and-scans/yara-rules"
+},
+{
+"group": "YARA rules and scans",
+"tag": "YARA Rules",
+"method": "POST",
+"path": "/public_api/v1/yara/insert/",
+"summary": "Add YARA rules",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/yara-rules-and-scans/yara-rules"
+},
+{
+"group": "YARA rules and scans",
+"tag": "YARA Scans",
+"method": "POST",
+"path": "/public_api/v1/endpoints/abort_yara_scan/",
+"summary": "Abort a YARA scan",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/yara-rules-and-scans/yara-rules/yara-scans"
+},
+{
+"group": "YARA rules and scans",
+"tag": "YARA Scans",
+"method": "POST",
+"path": "/public_api/v1/endpoints/start_yara_scan/",
+"summary": "Start a YARA scan",
+"license": "",
+"page": "https://cortex-docs.paloaltonetworks.com/xdr-api/yara-rules-and-scans/yara-rules/yara-scans"
+}
+]
+}

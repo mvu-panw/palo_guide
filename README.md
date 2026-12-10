@@ -19,6 +19,7 @@ The HTML is generated from Python content modules and committed as-is, so GitHub
 ```bash
 python3 src/build.py            # regenerate index.html, the area pages, licensing.html, reference-architectures.html and products/*.html
 python3 src/cheatsheets/unit42_mdr.py   # regenerate assets/docs/unit42-mdr-cheatsheet.pdf (public facts only)
+python3 src/cheatsheets/xdr_api.py       # regenerate assets/docs/cortex-xdr-api-cheatsheet.pdf (Cortex XDR API + integrations)
 python3 -m http.server 8080     # preview at http://localhost:8080
 ```
 

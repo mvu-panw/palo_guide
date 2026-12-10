@@ -61,4 +61,8 @@ python3 -m http.server 8080
 - The PDF must contain only public, sourced facts. An internal variant is built only with `--internal <blocks.py>`, where the
   blocks file lives outside this repo (`~/palo_guide/Study Guides/`). The script refuses a blocks file inside the repo.
   Never commit internal blocks, internal PDFs, SKUs, pricing or partner-program details here.
+- `src/cheatsheets/xdr_api.py` builds `assets/docs/cortex-xdr-api-cheatsheet.pdf` (linked from the Cortex XDR page). Its
+  appendix comes from `src/cheatsheets/xdr_api_catalog.json`: method, path, one-line summary, stated license and docs URL for
+  each operation in the public Cortex XDR API reference. To refresh it, re-index the `xdr-api` pages of the public docs; never
+  copy the corpus files themselves into the repo.
 
