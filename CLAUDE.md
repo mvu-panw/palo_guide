@@ -53,3 +53,12 @@ python3 -m http.server 8080
   returns 200 for missing pages) before adding it. Update `CHECKED` when you recheck links.
 - No pricing, no partner-only or NDA material, and no customer names other than the public references in datasheets.
 - Where the public sources don't cover licensing (the Idira products), say so rather than guessing.
+
+## Cheat sheet PDFs
+
+- `src/cheatsheets/unit42_mdr.py` builds `assets/docs/unit42-mdr-cheatsheet.pdf` (HTML printed with headless Chrome), which
+  the Unit 42 Managed Services product page links to. Re-run it after editing its content: `python3 src/cheatsheets/unit42_mdr.py`.
+- The PDF must contain only public, sourced facts. An internal variant is built only with `--internal <blocks.py>`, where the
+  blocks file lives outside this repo (`~/palo_guide/Study Guides/`). The script refuses a blocks file inside the repo.
+  Never commit internal blocks, internal PDFs, SKUs, pricing or partner-program details here.
+

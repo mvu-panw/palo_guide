@@ -47,6 +47,8 @@ detection engineering, automation) that gets full value from XSIAM.</p>
   <li>Threat and impact reports with recommendations.</li>
   <li>Managed XSIAM Pro: full-cycle response across all data sources in XSIAM (including third-party EDR), proactive rule deployment, data health checks, and a <strong>breach response guarantee of 250 hours</strong> of IR.</li>
   <li>Managed XSIAM Premium: everything in Pro, plus a designated threat hunter and a designated SOC engineer (data and detection engineering, custom automation).</li>
+  <li>Managed Threat Hunting (MTH): 24/7 hunting and reports only; the customer keeps response.</li>
+  <li>Managed Agentic Endpoint Security: 24/7 monitoring, hunting and response for AI agents and tools on endpoints running Cortex AES.</li>
 </ul>
 </div></section>
 <section id="analogy"><h2>The analogy</h2><div class="analogy prose"><p>Buying XDR or XSIAM is buying a <strong>state-of-the-art security control room</strong>. Managed services <strong>staff the control
@@ -55,22 +57,32 @@ engineer who keeps rewiring the cameras as the building changes.</p></div></sect
 <section id="design"><h2>Design and sizing</h2><div class="prose">
 <ul>
   <li>MDR fits customers on Cortex XDR who lack 24/7 coverage; Managed XSIAM fits XSIAM customers who also lack SOC engineering capacity.</li>
-  <li>Agree on response authority up front: what Unit 42 can contain on its own, and what needs customer approval.</li>
+  <li>Agree on response authority up front. In <em>Settings → Configuration → Managed Services</em> the customer sets Yes, Inform (ask first) or No for eight response actions (such as isolate endpoint, live terminal, run script, destroy file), separately for servers and workstations, plus ordered escalation contacts and a report email list.</li>
+  <li>Unit 42 MDR runs natively in the Cortex console and isn't a service on top of another vendor's EDR. To keep CrowdStrike or another EDR, use Managed XSIAM with that telemetry ingested into XSIAM, or a Palo Alto Networks MSSP partner (XSIAM supports MSSP multi-tenant licensing).</li>
   <li>Use Premium where the customer has many custom data sources or needs custom detections and playbooks.</li>
 </ul>
 </div></section>
 <section id="licensing"><h2>How it's licensed</h2><div class="prose">
 <p class="callout"><strong>In one line:</strong> A managed-service subscription bought alongside the Cortex XDR or XSIAM license (MDR is an XDR add-on; Managed XSIAM has Pro and Premium tiers).</p>
 <ul>
-  <li>MDR and Managed Threat Hunting are listed as add-ons in the Cortex XDR packaging.</li>
+  <li>MDR and Managed Threat Hunting are add-ons to <strong>Cortex XDR Pro</strong> per endpoint; they aren't available on XDR Prevent.</li>
+  <li>MTH needs an MTH license plus a Cortex license covering at least <strong>500 endpoints</strong>.</li>
   <li>Managed XSIAM is sold in <strong>Pro</strong> and <strong>Premium</strong> tiers; Pro includes the 250-hour breach response guarantee.</li>
   <li>The underlying Cortex licenses are still required; the service adds the people.</li>
+  <li><strong>Cheat sheet:</strong> <a href="../assets/docs/unit42-mdr-cheatsheet.pdf">Unit 42 managed services cheat sheet (PDF)</a> covering what each service includes, licensing, prerequisites and third-party EDR options.</li>
 </ul></div></section>
 <section id="related"><h2>Related products</h2><div class="chips"><a class="chip" href="cortex-xdr.html">Cortex XDR</a><a class="chip" href="cortex-xsiam.html">Cortex XSIAM</a><a class="chip" href="unit42-incident-response.html">Unit 42 Incident Response and Retainer</a></div></section>
 <section id="sources"><h2>Sources</h2><ul class="links">
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/configure-cortex-xdr/managed-services-configuration/configure-actions-permissions" target="_blank" rel="noopener"><span class="title">Configure actions permissions</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
   <li><span class="item"><span class="title">Cortex XDR datasheet (add-on list)</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/insights-and-tips-cortex-xdr/security-operations-and-response/managed-threat-hunting" target="_blank" rel="noopener"><span class="title">Managed threat hunting (Cortex XDR docs)</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/multi-tenant/what-is-cortex-xsiam-multi-tenant/mssp-multi-tenant" target="_blank" rel="noopener"><span class="title">MSSP multi-tenant (Cortex XSIAM)</span><span class="meta">cortex-docs.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/partners/managed-security-service-providers" target="_blank" rel="noopener"><span class="title">Palo Alto Networks MSSP partners</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/unit42/respond/managed-agentic-endpoint-security" target="_blank" rel="noopener"><span class="title">Unit 42 Managed Agentic Endpoint Security</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><a href="https://www.paloaltonetworks.com/unit42/respond/managed-detection-response" target="_blank" rel="noopener"><span class="title">Unit 42 Managed Detection and Response</span><span class="meta">www.paloaltonetworks.com</span></a></li>
+  <li><a href="https://www.paloaltonetworks.com/unit42/respond/managed-threat-hunting" target="_blank" rel="noopener"><span class="title">Unit 42 Managed Threat Hunting</span><span class="meta">www.paloaltonetworks.com</span></a></li>
   <li><span class="item"><span class="title">Unit 42 Managed XSIAM solution brief</span><span class="meta"><span class="tag">Datasheet</span></span></span></li>
+  <li><a href="https://www.paloaltonetworks.com/resources/datasheets/unit42-managed-detection-and-response" target="_blank" rel="noopener"><span class="title">Unit 42 MDR Service datasheet</span><span class="meta">www.paloaltonetworks.com</span></a></li>
 </ul></section>
 <nav class="pager" aria-label="More in this area"><a class="prev" href="unit42-incident-response.html"><span class="dir">← Previous</span>Unit 42 Incident Response and Retainer</a><a class="next" href="unit42-threat-intel.html"><span class="dir">Next →</span>Unit 42 Threat Intel Services</a></nav>
       </div>
@@ -86,7 +98,7 @@ engineer who keeps rewiring the cameras as the building changes.</p></div></sect
     <p>An unofficial study guide to the Palo Alto Networks portfolio, written as plain-language notes. It is not an official
     Palo Alto Networks publication and is not a quote: confirm features, SKUs and pricing with the official documentation and price list.</p>
     <p>Sources are public docs.paloaltonetworks.com and cortex-docs.paloaltonetworks.com pages, public datasheets and the public
-    reference-architecture guides, checked December 8, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
+    reference-architecture guides, checked December 10, 2026. Diagrams are simplified logical drawings made for this site, not vendor figures.
     Product names and trademarks belong to Palo Alto Networks.</p>
   </footer>
   <script>document.querySelector('.topics [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});</script>

@@ -9,7 +9,7 @@ Product keys:
 """
 from . import network, sase, ai, cloud, secops, identity, unit42
 
-CHECKED = "December 8, 2026"
+CHECKED = "December 10, 2026"
 
 CATEGORIES = [
     {"slug": "network-security", "name": "Network Security",
